@@ -8,7 +8,7 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
       mix quickslips.mail.preview
 
   It makes `tmp/mail-preview/index.html`, which links to every e-mail (confirm an account, log in, change the
-  address, the two contact e-mails) in every language of the site, as HTML and as plain text. The text of each one
+  address, reset the password, the pause after wrong passwords, the notice to the old address, the two contact e-mails) in every language of the site, as HTML and as plain text. The text of each one
   is the real text of the application, with an example address, an example link and an example message. The files
   hold everything they show (the logo too), so open the index in a browser as it is, with no server. Switch the
   computer to dark mode, or make the window narrow, to see the other looks of the same e-mail.
@@ -29,6 +29,9 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
     {"confirm-account", "Confirm an account"},
     {"log-in", "Log in with a link"},
     {"new-address", "Confirm a new address"},
+    {"reset-password", "Reset the password"},
+    {"lockout", "Password log-in paused"},
+    {"address-changed", "Notice to the old address"},
     {"contact-confirmation", "Contact form: to the sender"}
   ]
 
@@ -71,6 +74,14 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
         site <> "/users/settings/confirm-email/EXAMPLE-LINK",
         locale
       )
+
+  defp letter("reset-password", locale, site),
+    do: Letters.reset_password(email(), site <> "/users/reset-password/EXAMPLE-LINK", locale)
+
+  defp letter("lockout", locale, _site), do: Letters.lockout(email(), 15, locale)
+
+  defp letter("address-changed", locale, _site),
+    do: Letters.change_email_notice(email(), "asha.rao@example.org", locale)
 
   defp letter("contact-confirmation", locale, site),
     do: Notifier.confirmation_letter(message(), context(locale, site))

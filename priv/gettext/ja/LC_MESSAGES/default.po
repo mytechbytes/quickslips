@@ -183,7 +183,7 @@ msgstr "この端末でログイン状態を保持する"
 msgid "Light"
 msgstr "ライト"
 
-#: lib/quickslips/emails/letters.ex:71
+#: lib/quickslips/emails/letters.ex:76
 #: lib/quickslips_web/components/layouts.ex:165
 #: lib/quickslips_web/components/layouts.ex:218
 #: lib/quickslips_web/live/home_live.ex:151
@@ -209,7 +209,7 @@ msgstr "今回だけログイン"
 msgid "Log in or sign up to make more documents."
 msgstr "ログインまたは登録すると、さらに書類を作成できます。"
 
-#: lib/quickslips/emails/letters.ex:64
+#: lib/quickslips/emails/letters.ex:69
 #: lib/quickslips_web/live/user_live/login.ex:18
 #, elixir-autogen, elixir-format
 msgid "Log in to QuickSlips"
@@ -393,7 +393,7 @@ msgstr "リンクが無効か、期限切れです。"
 msgid "Theme"
 msgstr "テーマ"
 
-#: lib/quickslips_web/controllers/locale_controller.ex:73
+#: lib/quickslips_web/controllers/locale_controller.ex:90
 #, elixir-autogen, elixir-format
 msgid "This page is not available in this language yet. Here are the templates that are."
 msgstr "このページはまだこの言語では利用できません。利用できるテンプレートはこちらです。"
@@ -990,9 +990,12 @@ msgid "A confirmation is on its way to %{email}. If it does not arrive, look in 
 msgstr "%{email} 宛てに確認メールをお送りしています。届かない場合は、迷惑メールフォルダーをご確認ください。"
 
 #: lib/quickslips/contact/notifier.ex:169
-#: lib/quickslips/emails/letters.ex:30
-#: lib/quickslips/emails/letters.ex:66
-#: lib/quickslips/emails/letters.ex:97
+#: lib/quickslips/emails/letters.ex:35
+#: lib/quickslips/emails/letters.ex:71
+#: lib/quickslips/emails/letters.ex:102
+#: lib/quickslips/emails/letters.ex:140
+#: lib/quickslips/emails/letters.ex:180
+#: lib/quickslips/emails/letters.ex:226
 #, elixir-autogen, elixir-format
 msgid "Hello,"
 msgstr "こんにちは。"
@@ -1488,40 +1491,40 @@ msgstr "ログインの試行回数が多すぎます。数分待ってから、
 msgid "We couldn't check that you are a person. Reload the page and try again, or continue with Google."
 msgstr "人間によるアクセスであることを確認できませんでした。ページを再読み込みして、もう一度お試しいただくか、Google で続行してください。"
 
-#: lib/quickslips/emails/letters.ex:35
+#: lib/quickslips/emails/letters.ex:40
 #: lib/quickslips_web/live/user_live/confirmation.ex:25
 #, elixir-autogen, elixir-format
 msgid "Confirm my account"
 msgstr "アカウントを確認する"
 
-#: lib/quickslips/emails/letters.ex:102
+#: lib/quickslips/emails/letters.ex:107
 #, elixir-autogen, elixir-format
 msgid "Confirm new email address"
 msgstr "新しいメールアドレスを確認する"
 
-#: lib/quickslips/emails/letters.ex:94
+#: lib/quickslips/emails/letters.ex:99
 #, elixir-autogen, elixir-format
 msgid "Confirm this address to use it for your QuickSlips account."
 msgstr "このアドレスをQuickSlipsのアカウントで使うには、確認が必要です。"
 
-#: lib/quickslips/emails/letters.ex:25
+#: lib/quickslips/emails/letters.ex:30
 #, elixir-autogen, elixir-format
 msgid "Confirm your QuickSlips account"
 msgstr "QuickSlipsのアカウントを確認してください"
 
-#: lib/quickslips/emails/letters.ex:27
+#: lib/quickslips/emails/letters.ex:32
 #: lib/quickslips_web/live/user_live/resend_confirmation.ex:17
 #: lib/quickslips_web/live/user_live/resend_confirmation.ex:65
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address"
 msgstr "メールアドレスを確認してください"
 
-#: lib/quickslips/emails/letters.ex:93
+#: lib/quickslips/emails/letters.ex:98
 #, elixir-autogen, elixir-format
 msgid "Confirm your new QuickSlips email address"
 msgstr "QuickSlipsの新しいメールアドレスを確認してください"
 
-#: lib/quickslips/emails/letters.ex:95
+#: lib/quickslips/emails/letters.ex:100
 #, elixir-autogen, elixir-format
 msgid "Confirm your new email address"
 msgstr "新しいメールアドレスを確認してください"
@@ -1531,12 +1534,12 @@ msgstr "新しいメールアドレスを確認してください"
 msgid "If your email is in our system, you will receive instructions for logging in shortly. If it does not arrive, check your spam folder."
 msgstr "メールアドレスが登録されている場合、まもなくログイン方法をお送りします。届かない場合は、迷惑メールフォルダをご確認ください。"
 
-#: lib/quickslips/emails/letters.ex:134
+#: lib/quickslips/emails/letters.ex:264
 #, elixir-autogen, elixir-format
 msgid "Make your first bill"
 msgstr "最初の書類を作成"
 
-#: lib/quickslips/emails/letters.ex:26
+#: lib/quickslips/emails/letters.ex:31
 #, elixir-autogen, elixir-format
 msgid "One step left: confirm your email address."
 msgstr "あと一歩です。メールアドレスを確認してください。"
@@ -1551,22 +1554,22 @@ msgstr "または、このリンクをブラウザにコピーして貼り付け
 msgid "Questions? Reply to this email and a person will read it."
 msgstr "ご質問は、このメールに返信してください。担当者が読みます。"
 
-#: lib/quickslips/emails/letters.ex:104
+#: lib/quickslips/emails/letters.ex:109
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{days} days. If you didn't ask for this change, ignore this email and your account stays as it is."
 msgstr "このリンクは1回のみ、%{days}日間有効です。この変更に心当たりがない場合は、このメールを無視してください。アカウントはそのままです。"
 
-#: lib/quickslips/emails/letters.ex:73
+#: lib/quickslips/emails/letters.ex:78
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{minutes} minutes. If you didn't ask for it, ignore this email: nobody can log in without it."
 msgstr "このリンクは1回のみ、%{minutes}分間有効です。心当たりがない場合は、このメールを無視してください。リンクがなければ誰もログインできません。"
 
-#: lib/quickslips/emails/letters.ex:68
+#: lib/quickslips/emails/letters.ex:73
 #, elixir-autogen, elixir-format
 msgid "Use the button below to log in to your account. You don't need your password."
 msgstr "下のボタンからアカウントにログインできます。パスワードは必要ありません。"
 
-#: lib/quickslips/emails/letters.ex:61
+#: lib/quickslips/emails/letters.ex:66
 #, elixir-autogen, elixir-format
 msgid "Use this link to log in. It works once, for %{minutes} minutes."
 msgstr "このリンクでログインできます。1回のみ、%{minutes}分間有効です。"
@@ -1576,12 +1579,12 @@ msgstr "このリンクでログインできます。1回のみ、%{minutes}分�
 msgid "We have your message"
 msgstr "メッセージを受け取りました"
 
-#: lib/quickslips/emails/letters.ex:32
+#: lib/quickslips/emails/letters.ex:37
 #, elixir-autogen, elixir-format
 msgid "Welcome to QuickSlips. Confirm your email address to finish creating your account."
 msgstr "QuickSlipsへようこそ。メールアドレスを確認して、アカウントの作成を完了してください。"
 
-#: lib/quickslips/emails/letters.ex:110
+#: lib/quickslips/emails/letters.ex:115
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was entered as the new address of a QuickSlips account."
 msgstr "%{email} がQuickSlipsアカウントの新しいアドレスとして入力されたため、このメールをお送りしています。"
@@ -1591,22 +1594,22 @@ msgstr "%{email} がQuickSlipsアカウントの新しいアドレスとして�
 msgid "You are receiving this email because %{email} was entered in the contact form on QuickSlips."
 msgstr "QuickSlipsのお問い合わせフォームに %{email} が入力されたため、このメールをお送りしています。"
 
-#: lib/quickslips/emails/letters.ex:43
+#: lib/quickslips/emails/letters.ex:48
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was used to create a QuickSlips account."
 msgstr "%{email} がQuickSlipsのアカウント作成に使用されたため、このメールをお送りしています。"
 
-#: lib/quickslips/emails/letters.ex:79
+#: lib/quickslips/emails/letters.ex:84
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because someone asked for a log-in link for %{email} on QuickSlips."
 msgstr "QuickSlipsで %{email} のログインリンクがリクエストされたため、このメールをお送りしています。"
 
-#: lib/quickslips/emails/letters.ex:99
+#: lib/quickslips/emails/letters.ex:104
 #, elixir-autogen, elixir-format
 msgid "You asked to change the email address of your QuickSlips account to this one. Confirm the change with the button below."
 msgstr "QuickSlipsアカウントのメールアドレスをこのアドレスに変更するリクエストを受け付けました。下のボタンで変更を確定してください。"
 
-#: lib/quickslips/emails/letters.ex:59
+#: lib/quickslips/emails/letters.ex:64
 #, elixir-autogen, elixir-format
 msgid "Your QuickSlips log-in link"
 msgstr "QuickSlipsのログインリンク"
@@ -1707,7 +1710,7 @@ msgstr "そのアカウントはすでに別のユーザーに連携されてい
 msgid "The confirmation link is invalid or it has expired."
 msgstr "確認リンクが無効か、有効期限が切れています。"
 
-#: lib/quickslips/emails/letters.ex:37
+#: lib/quickslips/emails/letters.ex:42
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{days} days. If you didn't create a QuickSlips account, ignore this email and nothing will happen."
 msgstr "このリンクは1回のみ、%{days}日間有効です。QuickSlips のアカウントを作成していない場合は、このメールを無視してください。何も起こりません。"
@@ -1753,6 +1756,9 @@ msgstr "ログインに戻る"
 msgid "Back to settings"
 msgstr "設定に戻る"
 
+#: lib/quickslips/emails/letters.ex:145
+#: lib/quickslips/emails/letters.ex:191
+#: lib/quickslips/emails/letters.ex:236
 #: lib/quickslips_web/live/user_live/reset_password.ex:18
 #: lib/quickslips_web/live/user_live/reset_password.ex:64
 #, elixir-autogen, elixir-format
@@ -1941,3 +1947,102 @@ msgstr "メールアドレスはまだ確認されていません。お送りし
 #, elixir-autogen, elixir-format
 msgid "Your password was changed. Log in with the new one."
 msgstr "パスワードを変更しました。新しいパスワードでログインしてください。"
+
+#: lib/quickslips/emails/letters.ex:194
+#, elixir-autogen, elixir-format
+msgid "If it was you, wait and try again, or use the button. If it wasn't you, choose a new password now, so that nobody can guess it."
+msgstr "ご本人の場合は、しばらく待ってからもう一度お試しいただくか、ボタンをご利用ください。ご本人でない場合は、誰にも推測されないよう、今すぐ新しいパスワードを設定してください。"
+
+#: lib/quickslips/emails/letters.ex:171
+#, elixir-autogen, elixir-format
+msgid "Log-in with your QuickSlips password is paused"
+msgstr "QuickSlipsのパスワードでのログインは一時停止されています"
+
+#: lib/quickslips/emails/letters.ex:188
+#, elixir-autogen, elixir-format
+msgid "Meanwhile you can still log in with an email link. If you don't remember the password, choose a new one."
+msgstr "その間も、メールのリンクでログインできます。パスワードを思い出せない場合は、新しいパスワードを設定してください。"
+
+#: lib/quickslips/emails/letters.ex:178
+#, elixir-autogen, elixir-format
+msgid "Password log-in is paused"
+msgstr "パスワードでのログインは一時停止されています"
+
+#: lib/quickslips/emails/letters.ex:131
+#, elixir-autogen, elixir-format
+msgid "Reset your QuickSlips password"
+msgstr "QuickSlipsのパスワードをリセット"
+
+#: lib/quickslips/emails/letters.ex:138
+#, elixir-autogen, elixir-format
+msgid "Reset your password"
+msgstr "パスワードをリセット"
+
+#: lib/quickslips/emails/letters.ex:142
+#, elixir-autogen, elixir-format
+msgid "Someone asked to reset the password of your QuickSlips account. Choose a new password with the button below."
+msgstr "QuickSlipsアカウントのパスワードのリセットが依頼されました。下のボタンから新しいパスワードを設定してください。"
+
+#: lib/quickslips/emails/letters.ex:147
+#, elixir-autogen, elixir-format
+msgid "The link works once and for %{count} hour. If you didn't ask for it, ignore this email: your password stays as it is."
+msgid_plural "The link works once and for %{count} hours. If you didn't ask for it, ignore this email: your password stays as it is."
+msgstr[0] "リンクは1回のみ、%{count}時間有効です。依頼していない場合は、このメールを無視してください。パスワードは変わりません。"
+
+#: lib/quickslips/emails/letters.ex:182
+#, elixir-autogen, elixir-format
+msgid "The wrong password was entered several times in a row for your QuickSlips account. To keep the account safe, logging in with the password is paused for %{count} minute."
+msgid_plural "The wrong password was entered several times in a row for your QuickSlips account. To keep the account safe, logging in with the password is paused for %{count} minutes."
+msgstr[0] "QuickSlipsアカウントで、間違ったパスワードが続けて何度も入力されました。アカウントを守るため、パスワードでのログインを%{count}分間停止しています。"
+
+#: lib/quickslips/emails/letters.ex:173
+#, elixir-autogen, elixir-format
+msgid "Too many wrong passwords. Password log-in is paused for %{count} minute."
+msgid_plural "Too many wrong passwords. Password log-in is paused for %{count} minutes."
+msgstr[0] "パスワードの誤りが続いています。パスワードでのログインは%{count}分間停止されます。"
+
+#: lib/quickslips/emails/letters.ex:133
+#, elixir-autogen, elixir-format
+msgid "Use this link to choose a new password. It works once, for %{count} hour."
+msgid_plural "Use this link to choose a new password. It works once, for %{count} hours."
+msgstr[0] "このリンクから新しいパスワードを設定できます。1回のみ、%{count}時間有効です。"
+
+#: lib/quickslips/emails/letters.ex:199
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because logging in with a password was paused for the QuickSlips account of %{email}."
+msgstr "このメールは、%{email} のQuickSlipsアカウントでパスワードでのログインが一時停止されたためお送りしています。"
+
+#: lib/quickslips/emails/letters.ex:154
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because someone asked to reset the password of the QuickSlips account for %{email}."
+msgstr "このメールは、%{email} のQuickSlipsアカウントのパスワードのリセットが依頼されたためお送りしています。"
+
+#: lib/quickslips/emails/letters.ex:228
+#, elixir-autogen, elixir-format
+msgid "A change of the email address of your QuickSlips account to %{new_email} was requested. Nothing changes until the link we sent to that address is opened."
+msgstr "QuickSlipsアカウントのメールアドレスを %{new_email} に変更するリクエストがありました。そのアドレスに送ったリンクが開かれるまで、何も変わりません。"
+
+#: lib/quickslips/emails/letters.ex:218
+#, elixir-autogen, elixir-format
+msgid "A change of the email address of your QuickSlips account was requested"
+msgstr "QuickSlipsアカウントのメールアドレスの変更がリクエストされました"
+
+#: lib/quickslips/emails/letters.ex:224
+#, elixir-autogen, elixir-format
+msgid "Change of email address requested"
+msgstr "メールアドレスの変更リクエスト"
+
+#: lib/quickslips/emails/letters.ex:233
+#, elixir-autogen, elixir-format
+msgid "If you asked for this, you don't need to do anything here. If you didn't, ignore the link: your address stays as it is. Somebody may know your password, though, so choose a new one now."
+msgstr "ご自身でリクエストした場合は、ここで何もする必要はありません。違う場合は、リンクを無視してください。アドレスはそのままです。ただし、パスワードを知られている可能性があるため、今すぐ新しいパスワードを設定してください。"
+
+#: lib/quickslips/emails/letters.ex:220
+#, elixir-autogen, elixir-format
+msgid "Someone asked to change it to %{new_email}. Nothing changes until that address confirms."
+msgstr "%{new_email} への変更がリクエストされました。そのアドレスで確認されるまで、何も変わりません。"
+
+#: lib/quickslips/emails/letters.ex:240
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because a new email address was asked for the QuickSlips account that uses %{email}."
+msgstr "このメールは、%{email} を使用しているQuickSlipsアカウントの新しいメールアドレスがリクエストされたためお送りしています。"

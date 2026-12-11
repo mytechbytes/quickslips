@@ -77,21 +77,121 @@ defmodule QuickSlips.EmailsTest do
     end
   end
 
-  describe "a kind the site has no letter for" do
-    test "is the text of Dwarpal, in the language of the locale it knows, and in English for one it does not" do
-      assert {subject, text} = Emails.render(:reset_password, assigns(locale: "en-IN"))
-      assert subject != ""
-      assert text =~ @url
+  describe "every kind Dwarpal sends, in every language of the site" do
+    @kinds [
+      confirmation: [],
+      magic_link: [],
+      change_email_instructions: [],
+      reset_password: [],
+      lockout: [minutes: 15],
+      change_email_notice: [new_email: "new.address@example.org"]
+    ]
 
-      assert {_subject, _text} = Emails.render(:reset_password, assigns(locale: "hi-IN"))
-      assert {english, _} = Emails.render(:reset_password, assigns(locale: "ja-JP"))
-      assert english == elem(Emails.render(:reset_password, assigns(locale: "en-IN")), 0)
+    defp render_kind(kind, extra, code),
+      do: Emails.render(kind, assigns([{:locale, code} | extra]))
+
+    for {kind, extra} <- @kinds do
+      test "#{kind} renders as a subject, a text and an HTML in each locale, with nothing left of the keys" do
+        english = elem(render_kind(unquote(kind), unquote(extra), "en-in"), 0)
+
+        for locale <- Locales.live() do
+          {subject, text, html} = render_kind(unquote(kind), unquote(extra), locale.code)
+          where = "#{unquote(kind)} in #{locale.code}"
+
+          assert subject != "", where
+          assert html =~ ~s(<html lang="#{locale.language}"), where
+          assert text =~ "person@example.com", "#{where}: the foot names the address"
+          assert html =~ "person@example.com", where
+
+          # A language other than English does not fall back to the English words
+          if locale.language != "en" do
+            refute subject == english, "#{where} is still in English"
+          end
+
+          for part <- [subject, text, html] do
+            refute part =~ "%{", "#{where} has a placeholder left"
+            refute part =~ "msgid", where
+          end
+        end
+      end
     end
 
-    test "covers the lockout, too" do
-      assert {subject, text} = Emails.render(:lockout, assigns(locale: "en-IN", minutes: 15))
+    for kind <- [:confirmation, :magic_link, :change_email_instructions, :reset_password] do
+      test "#{kind} has its link in the text and as a button, in each locale" do
+        for locale <- Locales.live() do
+          {_subject, text, html} = render_kind(unquote(kind), [], locale.code)
+
+          assert text =~ @url, "#{unquote(kind)} in #{locale.code}"
+          assert html =~ ~s(href="#{@url}"), "#{unquote(kind)} in #{locale.code}"
+        end
+      end
+    end
+
+    test "the reset letter says how long the link works, from Dwarpal's configuration" do
+      hours = Dwarpal.Config.get([:tokens, :reset_password_ttl_hours])
+      {_subject, text, _html} = render_kind(:reset_password, [], "en-in")
+
+      assert text =~ "#{hours} hour"
+    end
+
+    test "the lockout letter says for how many minutes, and sends the reader to reset the password" do
+      {subject, text, html} = render_kind(:lockout, [minutes: 15], "en-in")
+      assert subject == "Log-in with your QuickSlips password is paused"
+      assert text =~ "paused for 15 minutes"
+      assert text =~ "/users/reset-password"
+      assert html =~ "/users/reset-password"
+
+      {_subject, one, _html} = render_kind(:lockout, [minutes: 1], "en-in")
+      assert one =~ "paused for 1 minute."
+
+      {_subject, hindi, _html} = render_kind(:lockout, [minutes: 20], "hi-in")
+      assert hindi =~ "20"
+    end
+
+    test "the notice to the old address names the new one, and says what to do if it was not the reader" do
+      {subject, text, html} =
+        render_kind(:change_email_notice, [new_email: "new.address@example.org"], "en-in")
+
+      assert subject =~ "change of the email address"
+      assert text =~ "new.address@example.org"
+      assert html =~ "new.address@example.org"
+      assert text =~ "didn't"
+      assert text =~ "choose a new one"
+      assert text =~ "/users/reset-password"
+      # Goes to the old address, which the foot names
+      assert text =~ "person@example.com"
+    end
+
+    test "the confirmation letter says nothing about a password, as it is true for accounts that have none" do
+      for locale <- Locales.live() do
+        {_subject, text, _html} = render_kind(:confirmation, [], locale.code)
+        refute String.downcase(text) =~ "password", locale.code
+      end
+    end
+
+    test "falls back to the default locale for every kind when the locale is missing or unknown" do
+      for {kind, extra} <- @kinds do
+        expected = Emails.render(kind, assigns([{:locale, "en-in"} | extra]))
+
+        assert Emails.render(kind, assigns(extra)) == expected
+        assert Emails.render(kind, assigns([{:locale, "xx-XX"} | extra])) == expected
+      end
+    end
+  end
+
+  describe "the one kind the site has no letter for" do
+    test "the invitation to a workspace is the text of Dwarpal" do
+      invitation =
+        assigns(
+          locale: "en-IN",
+          workspace: "Acme",
+          inviter: nil,
+          expires_at: ~U[2027-01-01 00:00:00Z]
+        )
+
+      assert {subject, text} = Emails.render(:invitation, invitation)
       assert subject != ""
-      assert text =~ "15"
+      assert text =~ @url
     end
   end
 end

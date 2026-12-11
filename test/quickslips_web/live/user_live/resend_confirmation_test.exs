@@ -10,7 +10,6 @@ defmodule QuickSlipsWeb.UserLive.ResendConfirmationTest do
   import QuickSlips.TurnstileHelpers
   import Swoosh.TestAssertions
 
-  alias Dwarpal.Accounts
   alias Dwarpal.Accounts.UserToken
   alias QuickSlips.Repo
 

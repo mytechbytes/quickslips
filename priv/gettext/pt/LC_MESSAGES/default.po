@@ -183,7 +183,7 @@ msgstr "Manter-me conectado neste dispositivo"
 msgid "Light"
 msgstr "Claro"
 
-#: lib/quickslips/emails/letters.ex:71
+#: lib/quickslips/emails/letters.ex:76
 #: lib/quickslips_web/components/layouts.ex:165
 #: lib/quickslips_web/components/layouts.ex:218
 #: lib/quickslips_web/live/home_live.ex:151
@@ -209,7 +209,7 @@ msgstr "Entrar somente desta vez"
 msgid "Log in or sign up to make more documents."
 msgstr "Entre ou cadastre-se para criar mais documentos."
 
-#: lib/quickslips/emails/letters.ex:64
+#: lib/quickslips/emails/letters.ex:69
 #: lib/quickslips_web/live/user_live/login.ex:18
 #, elixir-autogen, elixir-format
 msgid "Log in to QuickSlips"
@@ -393,7 +393,7 @@ msgstr "O link é inválido ou expirou."
 msgid "Theme"
 msgstr "Tema"
 
-#: lib/quickslips_web/controllers/locale_controller.ex:73
+#: lib/quickslips_web/controllers/locale_controller.ex:90
 #, elixir-autogen, elixir-format
 msgid "This page is not available in this language yet. Here are the templates that are."
 msgstr "Esta página ainda não está disponível neste idioma. Veja os modelos que estão."
@@ -990,9 +990,12 @@ msgid "A confirmation is on its way to %{email}. If it does not arrive, look in 
 msgstr "Uma confirmação está a caminho de %{email}. Se ela não chegar, olhe na pasta de spam."
 
 #: lib/quickslips/contact/notifier.ex:169
-#: lib/quickslips/emails/letters.ex:30
-#: lib/quickslips/emails/letters.ex:66
-#: lib/quickslips/emails/letters.ex:97
+#: lib/quickslips/emails/letters.ex:35
+#: lib/quickslips/emails/letters.ex:71
+#: lib/quickslips/emails/letters.ex:102
+#: lib/quickslips/emails/letters.ex:140
+#: lib/quickslips/emails/letters.ex:180
+#: lib/quickslips/emails/letters.ex:226
 #, elixir-autogen, elixir-format
 msgid "Hello,"
 msgstr "Olá,"
@@ -1488,40 +1491,40 @@ msgstr "Muitas tentativas de login. Aguarde alguns minutos e tente novamente."
 msgid "We couldn't check that you are a person. Reload the page and try again, or continue with Google."
 msgstr "Não foi possível verificar que você é uma pessoa. Recarregue a página e tente de novo, ou continue com o Google."
 
-#: lib/quickslips/emails/letters.ex:35
+#: lib/quickslips/emails/letters.ex:40
 #: lib/quickslips_web/live/user_live/confirmation.ex:25
 #, elixir-autogen, elixir-format
 msgid "Confirm my account"
 msgstr "Confirmar minha conta"
 
-#: lib/quickslips/emails/letters.ex:102
+#: lib/quickslips/emails/letters.ex:107
 #, elixir-autogen, elixir-format
 msgid "Confirm new email address"
 msgstr "Confirmar novo e-mail"
 
-#: lib/quickslips/emails/letters.ex:94
+#: lib/quickslips/emails/letters.ex:99
 #, elixir-autogen, elixir-format
 msgid "Confirm this address to use it for your QuickSlips account."
 msgstr "Confirme este endereço para usá-lo na sua conta do QuickSlips."
 
-#: lib/quickslips/emails/letters.ex:25
+#: lib/quickslips/emails/letters.ex:30
 #, elixir-autogen, elixir-format
 msgid "Confirm your QuickSlips account"
 msgstr "Confirme sua conta do QuickSlips"
 
-#: lib/quickslips/emails/letters.ex:27
+#: lib/quickslips/emails/letters.ex:32
 #: lib/quickslips_web/live/user_live/resend_confirmation.ex:17
 #: lib/quickslips_web/live/user_live/resend_confirmation.ex:65
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address"
 msgstr "Confirme seu e-mail"
 
-#: lib/quickslips/emails/letters.ex:93
+#: lib/quickslips/emails/letters.ex:98
 #, elixir-autogen, elixir-format
 msgid "Confirm your new QuickSlips email address"
 msgstr "Confirme seu novo e-mail do QuickSlips"
 
-#: lib/quickslips/emails/letters.ex:95
+#: lib/quickslips/emails/letters.ex:100
 #, elixir-autogen, elixir-format
 msgid "Confirm your new email address"
 msgstr "Confirme seu novo e-mail"
@@ -1531,12 +1534,12 @@ msgstr "Confirme seu novo e-mail"
 msgid "If your email is in our system, you will receive instructions for logging in shortly. If it does not arrive, check your spam folder."
 msgstr "Se o seu e-mail estiver em nosso sistema, você receberá em breve as instruções para entrar. Se não chegar, verifique a pasta de spam."
 
-#: lib/quickslips/emails/letters.ex:134
+#: lib/quickslips/emails/letters.ex:264
 #, elixir-autogen, elixir-format
 msgid "Make your first bill"
 msgstr "Crie seu primeiro documento"
 
-#: lib/quickslips/emails/letters.ex:26
+#: lib/quickslips/emails/letters.ex:31
 #, elixir-autogen, elixir-format
 msgid "One step left: confirm your email address."
 msgstr "Falta só um passo: confirme seu e-mail."
@@ -1551,22 +1554,22 @@ msgstr "Ou copie e cole este link no seu navegador:"
 msgid "Questions? Reply to this email and a person will read it."
 msgstr "Dúvidas? Responda a este e-mail e uma pessoa vai lê-lo."
 
-#: lib/quickslips/emails/letters.ex:104
+#: lib/quickslips/emails/letters.ex:109
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{days} days. If you didn't ask for this change, ignore this email and your account stays as it is."
 msgstr "O link funciona uma única vez e por %{days} dias. Se você não pediu essa alteração, ignore este e-mail e sua conta continuará como está."
 
-#: lib/quickslips/emails/letters.ex:73
+#: lib/quickslips/emails/letters.ex:78
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{minutes} minutes. If you didn't ask for it, ignore this email: nobody can log in without it."
 msgstr "O link funciona uma única vez e por %{minutes} minutos. Se você não o pediu, ignore este e-mail: ninguém consegue entrar sem ele."
 
-#: lib/quickslips/emails/letters.ex:68
+#: lib/quickslips/emails/letters.ex:73
 #, elixir-autogen, elixir-format
 msgid "Use the button below to log in to your account. You don't need your password."
 msgstr "Use o botão abaixo para entrar na sua conta. Você não precisa da sua senha."
 
-#: lib/quickslips/emails/letters.ex:61
+#: lib/quickslips/emails/letters.ex:66
 #, elixir-autogen, elixir-format
 msgid "Use this link to log in. It works once, for %{minutes} minutes."
 msgstr "Use este link para entrar. Ele funciona uma vez, por %{minutes} minutos."
@@ -1576,12 +1579,12 @@ msgstr "Use este link para entrar. Ele funciona uma vez, por %{minutes} minutos.
 msgid "We have your message"
 msgstr "Recebemos sua mensagem"
 
-#: lib/quickslips/emails/letters.ex:32
+#: lib/quickslips/emails/letters.ex:37
 #, elixir-autogen, elixir-format
 msgid "Welcome to QuickSlips. Confirm your email address to finish creating your account."
 msgstr "Boas-vindas ao QuickSlips. Confirme seu e-mail para concluir a criação da sua conta."
 
-#: lib/quickslips/emails/letters.ex:110
+#: lib/quickslips/emails/letters.ex:115
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was entered as the new address of a QuickSlips account."
 msgstr "Você recebeu este e-mail porque %{email} foi informado como novo endereço de uma conta do QuickSlips."
@@ -1591,22 +1594,22 @@ msgstr "Você recebeu este e-mail porque %{email} foi informado como novo endere
 msgid "You are receiving this email because %{email} was entered in the contact form on QuickSlips."
 msgstr "Você recebeu este e-mail porque %{email} foi informado no formulário de contato do QuickSlips."
 
-#: lib/quickslips/emails/letters.ex:43
+#: lib/quickslips/emails/letters.ex:48
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was used to create a QuickSlips account."
 msgstr "Você recebeu este e-mail porque %{email} foi usado para criar uma conta no QuickSlips."
 
-#: lib/quickslips/emails/letters.ex:79
+#: lib/quickslips/emails/letters.ex:84
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because someone asked for a log-in link for %{email} on QuickSlips."
 msgstr "Você recebeu este e-mail porque alguém pediu um link de acesso ao QuickSlips para %{email}."
 
-#: lib/quickslips/emails/letters.ex:99
+#: lib/quickslips/emails/letters.ex:104
 #, elixir-autogen, elixir-format
 msgid "You asked to change the email address of your QuickSlips account to this one. Confirm the change with the button below."
 msgstr "Você pediu para trocar o e-mail da sua conta do QuickSlips por este. Confirme a alteração com o botão abaixo."
 
-#: lib/quickslips/emails/letters.ex:59
+#: lib/quickslips/emails/letters.ex:64
 #, elixir-autogen, elixir-format
 msgid "Your QuickSlips log-in link"
 msgstr "Seu link de acesso ao QuickSlips"
@@ -1707,7 +1710,7 @@ msgstr "Essa conta já está associada a outro utilizador."
 msgid "The confirmation link is invalid or it has expired."
 msgstr "O link de confirmação é inválido ou expirou."
 
-#: lib/quickslips/emails/letters.ex:37
+#: lib/quickslips/emails/letters.ex:42
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{days} days. If you didn't create a QuickSlips account, ignore this email and nothing will happen."
 msgstr "O link funciona uma só vez e durante %{days} dias. Se não criou uma conta QuickSlips, ignore este e-mail e nada acontecerá."
@@ -1753,6 +1756,9 @@ msgstr "Voltar para entrar"
 msgid "Back to settings"
 msgstr "Voltar para as configurações"
 
+#: lib/quickslips/emails/letters.ex:145
+#: lib/quickslips/emails/letters.ex:191
+#: lib/quickslips/emails/letters.ex:236
 #: lib/quickslips_web/live/user_live/reset_password.ex:18
 #: lib/quickslips_web/live/user_live/reset_password.ex:64
 #, elixir-autogen, elixir-format
@@ -1942,3 +1948,106 @@ msgstr "Seu e-mail ainda não foi confirmado. Abra o link que enviamos ou peça 
 #, elixir-autogen, elixir-format
 msgid "Your password was changed. Log in with the new one."
 msgstr "Sua senha foi alterada. Entre com a nova."
+
+#: lib/quickslips/emails/letters.ex:194
+#, elixir-autogen, elixir-format
+msgid "If it was you, wait and try again, or use the button. If it wasn't you, choose a new password now, so that nobody can guess it."
+msgstr "Se foi você, espere e tente de novo, ou use o botão. Se não foi você, escolha agora uma nova senha, para que ninguém possa adivinhá-la."
+
+#: lib/quickslips/emails/letters.ex:171
+#, elixir-autogen, elixir-format
+msgid "Log-in with your QuickSlips password is paused"
+msgstr "A entrada com a sua senha do QuickSlips está pausada"
+
+#: lib/quickslips/emails/letters.ex:188
+#, elixir-autogen, elixir-format
+msgid "Meanwhile you can still log in with an email link. If you don't remember the password, choose a new one."
+msgstr "Enquanto isso, você pode entrar com um link por e-mail. Se não lembra a senha, escolha uma nova."
+
+#: lib/quickslips/emails/letters.ex:178
+#, elixir-autogen, elixir-format
+msgid "Password log-in is paused"
+msgstr "A entrada com senha está pausada"
+
+#: lib/quickslips/emails/letters.ex:131
+#, elixir-autogen, elixir-format
+msgid "Reset your QuickSlips password"
+msgstr "Redefina a sua senha do QuickSlips"
+
+#: lib/quickslips/emails/letters.ex:138
+#, elixir-autogen, elixir-format
+msgid "Reset your password"
+msgstr "Redefina a sua senha"
+
+#: lib/quickslips/emails/letters.ex:142
+#, elixir-autogen, elixir-format
+msgid "Someone asked to reset the password of your QuickSlips account. Choose a new password with the button below."
+msgstr "Alguém pediu para redefinir a senha da sua conta do QuickSlips. Escolha uma nova senha com o botão abaixo."
+
+#: lib/quickslips/emails/letters.ex:147
+#, elixir-autogen, elixir-format
+msgid "The link works once and for %{count} hour. If you didn't ask for it, ignore this email: your password stays as it is."
+msgid_plural "The link works once and for %{count} hours. If you didn't ask for it, ignore this email: your password stays as it is."
+msgstr[0] "O link funciona uma vez e por %{count} hora. Se você não pediu, ignore este e-mail: a sua senha continua a mesma."
+msgstr[1] "O link funciona uma vez e por %{count} horas. Se você não pediu, ignore este e-mail: a sua senha continua a mesma."
+
+#: lib/quickslips/emails/letters.ex:182
+#, elixir-autogen, elixir-format
+msgid "The wrong password was entered several times in a row for your QuickSlips account. To keep the account safe, logging in with the password is paused for %{count} minute."
+msgid_plural "The wrong password was entered several times in a row for your QuickSlips account. To keep the account safe, logging in with the password is paused for %{count} minutes."
+msgstr[0] "Uma senha errada foi digitada várias vezes seguidas na sua conta do QuickSlips. Para proteger a conta, a entrada com senha está pausada por %{count} minuto."
+msgstr[1] "Uma senha errada foi digitada várias vezes seguidas na sua conta do QuickSlips. Para proteger a conta, a entrada com senha está pausada por %{count} minutos."
+
+#: lib/quickslips/emails/letters.ex:173
+#, elixir-autogen, elixir-format
+msgid "Too many wrong passwords. Password log-in is paused for %{count} minute."
+msgid_plural "Too many wrong passwords. Password log-in is paused for %{count} minutes."
+msgstr[0] "Senhas erradas demais. A entrada com senha está pausada por %{count} minuto."
+msgstr[1] "Senhas erradas demais. A entrada com senha está pausada por %{count} minutos."
+
+#: lib/quickslips/emails/letters.ex:133
+#, elixir-autogen, elixir-format
+msgid "Use this link to choose a new password. It works once, for %{count} hour."
+msgid_plural "Use this link to choose a new password. It works once, for %{count} hours."
+msgstr[0] "Use este link para escolher uma nova senha. Ele funciona uma vez, por %{count} hora."
+msgstr[1] "Use este link para escolher uma nova senha. Ele funciona uma vez, por %{count} horas."
+
+#: lib/quickslips/emails/letters.ex:199
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because logging in with a password was paused for the QuickSlips account of %{email}."
+msgstr "Você recebe este e-mail porque a entrada com senha foi pausada na conta do QuickSlips de %{email}."
+
+#: lib/quickslips/emails/letters.ex:154
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because someone asked to reset the password of the QuickSlips account for %{email}."
+msgstr "Você recebe este e-mail porque alguém pediu para redefinir a senha da conta do QuickSlips de %{email}."
+
+#: lib/quickslips/emails/letters.ex:228
+#, elixir-autogen, elixir-format
+msgid "A change of the email address of your QuickSlips account to %{new_email} was requested. Nothing changes until the link we sent to that address is opened."
+msgstr "Foi pedida a alteração do e-mail da sua conta do QuickSlips para %{new_email}. Nada muda até que o link enviado para esse endereço seja aberto."
+
+#: lib/quickslips/emails/letters.ex:218
+#, elixir-autogen, elixir-format
+msgid "A change of the email address of your QuickSlips account was requested"
+msgstr "Foi pedida a alteração do e-mail da sua conta do QuickSlips"
+
+#: lib/quickslips/emails/letters.ex:224
+#, elixir-autogen, elixir-format
+msgid "Change of email address requested"
+msgstr "Alteração de e-mail solicitada"
+
+#: lib/quickslips/emails/letters.ex:233
+#, elixir-autogen, elixir-format
+msgid "If you asked for this, you don't need to do anything here. If you didn't, ignore the link: your address stays as it is. Somebody may know your password, though, so choose a new one now."
+msgstr "Se foi você quem pediu, não precisa fazer nada aqui. Se não foi, ignore o link: o seu endereço continua como está. Mesmo assim, alguém pode saber a sua senha, então escolha uma nova agora."
+
+#: lib/quickslips/emails/letters.ex:220
+#, elixir-autogen, elixir-format
+msgid "Someone asked to change it to %{new_email}. Nothing changes until that address confirms."
+msgstr "Alguém pediu para mudá-lo para %{new_email}. Nada muda até que esse endereço confirme."
+
+#: lib/quickslips/emails/letters.ex:240
+#, elixir-autogen, elixir-format
+msgid "You are receiving this email because a new email address was asked for the QuickSlips account that uses %{email}."
+msgstr "Você recebe este e-mail porque foi pedido um novo e-mail para a conta do QuickSlips que usa %{email}."

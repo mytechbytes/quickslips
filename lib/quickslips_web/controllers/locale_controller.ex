@@ -7,6 +7,10 @@ defmodule QuickSlipsWeb.LocaleController do
   The cookie is set only here, in answer to a click: it is the visitor's own preference, not something a page
   visit does behind their back.
 
+  A signed-in visitor's choice is also saved on their account (`user.locale`), so that the e-mails Dwarpal sends them
+  (a reset link, the notice of a changed address) come in the language they chose on the site. That is best effort: if
+  the account cannot be updated, the visitor is not told and the switch works as it did.
+
   The page's script (`assets/js/locale.ts`) posts with the header `x-locale-switch: fetch` and gets JSON back
   (`%{to: path, live: bool, lang: "hi-IN"}`) instead of a redirect, so that it can move on by a live navigation
   where that is possible: the catalogue of a locale and a bill are LiveViews, and going from one to another needs
@@ -14,6 +18,8 @@ defmodule QuickSlipsWeb.LocaleController do
   a flash), is a full load.
   """
   use QuickSlipsWeb, :controller
+
+  require Logger
 
   alias QuickSlips.Locales
   alias QuickSlipsWeb.LocaleSwitch
@@ -38,6 +44,7 @@ defmodule QuickSlipsWeb.LocaleController do
             secure: conn.scheme == :https
           )
           |> tell_if_unavailable(found, locale)
+          |> tap(&save_on_account(&1, locale))
 
         if "fetch" in get_req_header(conn, "x-locale-switch") do
           json(conn, %{
@@ -63,6 +70,16 @@ defmodule QuickSlipsWeb.LocaleController do
 
   defp locale_page?(path),
     do: is_binary(path) and Regex.match?(~r/^\/[a-z]{2}-[a-z]{2}(\/[a-z0-9-]+)?$/, path)
+
+  defp save_on_account(conn, locale) do
+    with %{} = user <- QuickSlips.Auth.user(conn.assigns[:current_scope]),
+         false <- user.locale == locale.code,
+         {:error, reason} <- Dwarpal.Accounts.update_user_profile(user, %{locale: locale.code}) do
+      Logger.warning("The language of an account was not saved: #{inspect(reason, limit: 3)}")
+    end
+
+    :ok
+  end
 
   # The page the visitor was on is not in the language they chose: say so, in that language.
   defp tell_if_unavailable(conn, :same, _locale), do: conn
