@@ -72,6 +72,9 @@ config :dwarpal,
     # Switched on from the environment variables when the keys exist (config/runtime.exs).
     microsoft: [enabled: false, trusted_tenants: [:personal], email_claim: "preferred_username"]
   ],
+  # The audit log of security events keeps the IP address of the sign-in events (the privacy page says so) and is pruned
+  # by QuickSlips.AuditPruner after `:audit_retention_days`.
+  audit: [enabled: true, store_ip: true],
   captcha: [module: QuickSlips.TurnstileCaptcha, param: "cf-turnstile-response"],
   email: [
     from: {"QuickSlips", "no-reply@mytechbytes.in"},
@@ -83,6 +86,9 @@ config :dwarpal,
     locales: ~w(en-in hi-in es-es en-us zh-cn de-de ja-jp en-gb fr-fr it-it pt-br en-ca fr-ca),
     default_locale: "en-in"
   ],
+  # How long a log-in lasts: 14 days, with or without "stay logged in" (it was 14 days before Dwarpal, whose own default
+  # for "stay logged in" is 60). The privacy page says 14 days: change it there too (a test keeps the two equal).
+  session: [ttl_days: 14, remember_me_days: 14],
   auth: [
     remember_me_cookie: "_quick_slips_web_user_remember_me",
     signed_in_path: "/users/settings"
@@ -128,6 +134,17 @@ config :quickslips, :support_url, "https://buymeacoffee.com/mytechbytes"
 
 # The page for India (rupees, UPI), if it has one of its own; India uses the page above until then.
 config :quickslips, :support_url_in, nil
+
+# How long the events of the audit log (sign-ins, wrong passwords, changes of password, sessions) are kept, in days, and
+# when `QuickSlips.AuditPruner` deletes the older ones: first run 5 minutes after the start, then every day, each time
+# up to 15 minutes later by chance. The privacy page says 180 days: change it there too.
+config :quickslips, :audit_retention_days, 180
+
+config :quickslips, QuickSlips.AuditPruner,
+  enabled: true,
+  first_run_seconds: 300,
+  interval_seconds: 86_400,
+  jitter_seconds: 900
 
 # limits of quota for downloads PDF
 config :quickslips, :quota, anonymous: 2, user: 10, ip: 20

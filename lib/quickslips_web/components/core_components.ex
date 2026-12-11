@@ -69,7 +69,7 @@ defmodule QuickSlipsWeb.CoreComponents do
         <div class="ml-3 w-0 flex-1 pt-0.5">
           <p :if={@title} class="text-sm/5 font-medium text-ink">{@title}</p>
           <p class={["text-sm/5", (@title && "mt-1 text-ink-muted") || "font-medium text-ink"]}>
-            {msg}
+            {QuickSlipsWeb.AuthMessages.localize(msg)}
           </p>
         </div>
         <button

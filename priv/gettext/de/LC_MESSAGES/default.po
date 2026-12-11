@@ -2051,3 +2051,8 @@ msgstr "Jemand hat beantragt, sie auf %{new_email} zu ändern. Es ändert sich n
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because a new email address was asked for the QuickSlips account that uses %{email}."
 msgstr "Sie erhalten diese E-Mail, weil für das QuickSlips-Konto, das %{email} verwendet, eine neue E-Mail-Adresse beantragt wurde."
+
+#: lib/quickslips_web/auth_messages.ex:43
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr "Sie müssen sich anmelden, um diese Seite aufzurufen."

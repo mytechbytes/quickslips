@@ -206,6 +206,36 @@ defmodule QuickSlipsWeb.LegalLiveTest do
       assert bundle_starts_it == policy_says_so
     end
 
+    test "says how long the security records are kept: the days the application keeps them for",
+         %{conn: conn} do
+      days = QuickSlips.AuditPruner.configured_retention_days()
+
+      for id <- ["legal-security-short", "legal-security-records", "legal-security-retention"] do
+        assert words(conn, "/privacy", id) =~ "#{days} days", id
+      end
+
+      assert words(conn, "/privacy", "legal-security-records") =~ "IP address"
+    end
+
+    test "says that the sessions can be seen and ended on the devices page, which exists", %{
+      conn: conn
+    } do
+      assert words(conn, "/privacy", "legal-security-records") =~ "Devices page"
+
+      {:ok, lv, _html} = conn |> log_in_user(user_fixture()) |> live(~p"/users/settings")
+      assert has_element?(lv, ~s(#devices-link[href="/users/sessions"]))
+    end
+
+    test "says how long a log-in lasts, as the configuration has it", %{conn: conn} do
+      days = Dwarpal.Config.get([:session, :ttl_days])
+
+      assert Dwarpal.Config.get([:session, :remember_me_days]) == days
+
+      cookies = words(conn, "/privacy", "legal-cookies")
+      assert cookies =~ "or after #{days} days"
+      assert cookies =~ "and lasts #{days} days"
+    end
+
     test "says what is kept for an account, and for a visitor who has none", %{conn: conn} do
       text = words(conn, "/privacy", "legal-privacy")
 

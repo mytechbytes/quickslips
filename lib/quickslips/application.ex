@@ -7,21 +7,24 @@ defmodule QuickSlips.Application do
 
   @impl true
   def start(_type, _args) do
-    children = [
-      QuickSlipsWeb.Telemetry,
-      QuickSlips.Repo,
-      QuickSlips.Templates.Registry,
-      {DNSCluster, query: Application.get_env(:quickslips, :dns_cluster_query) || :ignore},
-      {Phoenix.PubSub, name: QuickSlips.PubSub},
-      # For work that should not hold a visitor up, like the e-mails that follow a message of the contact form.
-      {Task.Supervisor, name: QuickSlips.TaskSupervisor},
-      # The counters that say "slow down" (bursts of requests, wrong passwords, e-mails): in memory, for minutes.
-      QuickSlips.RateLimit,
-      # Start a worker by calling: QuickSlips.Worker.start_link(arg)
-      # {QuickSlips.Worker, arg},
-      # Start to serve requests, typically the last entry
-      QuickSlipsWeb.Endpoint
-    ]
+    # Once a day: the old events of the audit log are deleted (not in the tests, see config/test.exs).
+    children =
+      [
+        QuickSlipsWeb.Telemetry,
+        QuickSlips.Repo,
+        QuickSlips.Templates.Registry,
+        {DNSCluster, query: Application.get_env(:quickslips, :dns_cluster_query) || :ignore},
+        {Phoenix.PubSub, name: QuickSlips.PubSub},
+        # For work that should not hold a visitor up, like the e-mails that follow a message of the contact form.
+        {Task.Supervisor, name: QuickSlips.TaskSupervisor},
+        # The counters that say "slow down" (bursts of requests, wrong passwords, e-mails): in memory, for minutes.
+        QuickSlips.RateLimit
+      ] ++
+        QuickSlips.AuditPruner.children() ++
+        [
+          # Start to serve requests, typically the last entry
+          QuickSlipsWeb.Endpoint
+        ]
 
     # See https://elixir.hexdocs.pm/Supervisor.html
     # for other strategies and supported options

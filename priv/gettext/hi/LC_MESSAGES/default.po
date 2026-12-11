@@ -2051,3 +2051,8 @@ msgstr "किसी ने इसे %{new_email} करने को कहा
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because a new email address was asked for the QuickSlips account that uses %{email}."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि %{email} वाले QuickSlips खाते के लिए नया ईमेल पता माँगा गया है।"
+
+#: lib/quickslips_web/auth_messages.ex:43
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr "इस पेज को देखने के लिए आपको लॉग इन करना होगा।"

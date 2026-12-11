@@ -96,3 +96,6 @@ config :phoenix,
 # The support link and banner are off in the tests that do not look for them.
 config :quickslips, :support_url, nil
 config :quickslips, :support_url_in, nil
+
+# No daily pruning of the audit log in the tests; a test of it starts its own process (test/quickslips/audit_pruner_test.exs).
+config :quickslips, QuickSlips.AuditPruner, enabled: false

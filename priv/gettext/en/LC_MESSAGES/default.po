@@ -2051,3 +2051,8 @@ msgstr ""
 #, elixir-autogen, elixir-format, fuzzy
 msgid "You are receiving this email because a new email address was asked for the QuickSlips account that uses %{email}."
 msgstr ""
+
+#: lib/quickslips_web/auth_messages.ex:43
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr ""

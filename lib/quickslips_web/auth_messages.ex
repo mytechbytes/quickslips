@@ -34,4 +34,13 @@ defmodule QuickSlipsWeb.AuthMessages do
       "Your email address is not confirmed yet. Open the link we sent you, or ask for a new one in Settings."
     )
   end
+
+  @doc """
+  The words of a message that Dwarpal puts in the flash in English (it has no translations of its own for them), in the
+  language of the page. Any other message is returned as it is. The flash shows its message through this.
+  """
+  def localize("You must log in to access this page."),
+    do: gettext("You must log in to access this page.")
+
+  def localize(message), do: message
 end
