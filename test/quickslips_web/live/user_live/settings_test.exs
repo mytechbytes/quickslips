@@ -55,6 +55,38 @@ defmodule QuickSlipsWeb.UserLive.SettingsTest do
       assert {:ok, _lv, _html} = live(conn, ~p"/users/settings")
     end
 
+    test "tells an account that has not confirmed its address, and where to ask for the link", %{
+      conn: conn
+    } do
+      {:ok, lv, _html} =
+        conn |> log_in_user(unconfirmed_user_fixture()) |> live(~p"/users/settings")
+
+      assert has_element?(lv, "#unconfirmed-notice")
+      assert has_element?(lv, ~s(#unconfirmed-notice a[href="/users/confirm"]))
+    end
+
+    test "says nothing of the confirmation to an account that has confirmed", %{conn: conn} do
+      {:ok, lv, _html} = conn |> log_in_user(user_fixture()) |> live(~p"/users/settings")
+
+      refute has_element?(lv, "#unconfirmed-notice")
+    end
+
+    test "sends a person who cannot remember the password to ask for a link", %{conn: conn} do
+      {:ok, lv, _html} = conn |> log_in_user(user_fixture()) |> live(~p"/users/settings")
+
+      assert has_element?(
+               lv,
+               ~s(section[aria-labelledby=password-title] a#forgot-password-link[href="/users/reset-password"])
+             )
+    end
+
+    test "has no forgotten-password link for an account that has no password", %{conn: conn} do
+      {:ok, lv, _html} =
+        conn |> log_in_user(unconfirmed_passwordless_user_fixture()) |> live(~p"/users/settings")
+
+      refute has_element?(lv, "#forgot-password-link")
+    end
+
     test "asks for the current password only of an account that has one", %{conn: conn} do
       with_password = user_fixture()
       without_password = unconfirmed_passwordless_user_fixture()

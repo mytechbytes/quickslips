@@ -64,4 +64,21 @@ defmodule QuickSlips.Auth do
 
   @doc "The scope of `user`; `nil` gives the scope of a visitor who is not signed in."
   def scope_for(user), do: Scope.for_user(user)
+
+  @doc """
+  Signs the user out of every device but the one whose session token is `current_token` (the raw token of the session
+  cookie). The pages those devices have open are closed. Returns how many were ended.
+  """
+  def revoke_other_sessions(user, current_token) do
+    others =
+      user |> Dwarpal.Accounts.list_user_sessions(current_token) |> Enum.reject(& &1.current?)
+
+    revoked =
+      for session <- others,
+          {:ok, token} <- [Dwarpal.Accounts.revoke_user_session(user, session.id)],
+          do: token
+
+    Dwarpal.Auth.disconnect_sessions(revoked)
+    length(revoked)
+  end
 end

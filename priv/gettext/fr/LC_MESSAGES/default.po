@@ -128,19 +128,21 @@ msgstr "Télécharger le PDF"
 msgid "Downloaded."
 msgstr "Téléchargé."
 
+#: lib/quickslips_web/live/user_live/forgot_password.ex:32
 #: lib/quickslips_web/live/user_live/login.ex:43
-#: lib/quickslips_web/live/user_live/login.ex:80
+#: lib/quickslips_web/live/user_live/login.ex:88
 #: lib/quickslips_web/live/user_live/registration.ex:26
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:25
 #, elixir-autogen, elixir-format
 msgid "Email address"
 msgstr "Adresse e-mail"
 
-#: lib/quickslips_web/live/user_live/login.ex:69
+#: lib/quickslips_web/live/user_live/login.ex:77
 #, elixir-autogen, elixir-format
 msgid "Email link"
 msgstr "Lien par e-mail"
 
-#: lib/quickslips_web/live/user_live/login.ex:87
+#: lib/quickslips_web/live/user_live/login.ex:95
 #, elixir-autogen, elixir-format
 msgid "Email me a link"
 msgstr "Envoyez-moi un lien par e-mail"
@@ -166,7 +168,7 @@ msgid "India"
 msgstr "Inde"
 
 #: lib/quickslips_web/controllers/user_session_controller.ex:52
-#: lib/quickslips_web/controllers/user_session_controller.ex:76
+#: lib/quickslips_web/controllers/user_session_controller.ex:82
 #, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr "E-mail ou mot de passe incorrect"
@@ -186,18 +188,18 @@ msgstr "Clair"
 #: lib/quickslips_web/components/layouts.ex:218
 #: lib/quickslips_web/live/home_live.ex:151
 #: lib/quickslips_web/live/template_live.html.heex:635
-#: lib/quickslips_web/live/user_live/login.ex:128
+#: lib/quickslips_web/live/user_live/login.ex:136
 #: lib/quickslips_web/live/user_live/registration.ex:66
 #, elixir-autogen, elixir-format
 msgid "Log in"
 msgstr "Se connecter"
 
-#: lib/quickslips_web/live/user_live/login.ex:63
+#: lib/quickslips_web/live/user_live/login.ex:71
 #, elixir-autogen, elixir-format
 msgid "Log in and stay logged in"
 msgstr "Se connecter et rester connecté"
 
-#: lib/quickslips_web/live/user_live/login.ex:65
+#: lib/quickslips_web/live/user_live/login.ex:73
 #, elixir-autogen, elixir-format
 msgid "Log in only this time"
 msgstr "Se connecter uniquement cette fois"
@@ -220,11 +222,12 @@ msgstr "Me connecter uniquement cette fois"
 
 #: lib/quickslips_web/components/layouts.ex:675
 #: lib/quickslips_web/components/ui.ex:879
+#: lib/quickslips_web/live/user_live/sessions.ex:58
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:82
+#: lib/quickslips_web/controllers/user_session_controller.ex:106
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr "Vous êtes déconnecté."
@@ -260,7 +263,7 @@ msgstr "Besoin de plus de 2 téléchargements par jour ?"
 msgid "New document"
 msgstr "Nouveau document"
 
-#: lib/quickslips_web/live/user_live/login.ex:108
+#: lib/quickslips_web/live/user_live/login.ex:116
 #, elixir-autogen, elixir-format
 msgid "New here?"
 msgstr "Nouveau ici ?"
@@ -344,7 +347,7 @@ msgstr "Paramètres"
 #: lib/quickslips_web/components/layouts.ex:221
 #: lib/quickslips_web/live/home_live.ex:154
 #: lib/quickslips_web/live/template_live.html.heex:637
-#: lib/quickslips_web/live/user_live/login.ex:113
+#: lib/quickslips_web/live/user_live/login.ex:121
 #: lib/quickslips_web/live/user_live/registration.ex:47
 #: lib/quickslips_web/live/user_live/registration.ex:80
 #, elixir-autogen, elixir-format
@@ -420,7 +423,7 @@ msgstr "Impossible de se connecter à Internet"
 msgid "We couldn't verify your browser. Turn off your ad blocker, or log in."
 msgstr "Nous n'avons pas pu vérifier votre navigateur. Désactivez votre bloqueur de publicités ou connectez-vous."
 
-#: lib/quickslips_web/live/user_live/login.ex:84
+#: lib/quickslips_web/live/user_live/login.ex:92
 #, elixir-autogen, elixir-format
 msgid "We email you a link that logs you in. No password needed."
 msgstr "Nous vous envoyons un lien par e-mail pour vous connecter. Pas de mot de passe nécessaire."
@@ -432,7 +435,8 @@ msgid "Welcome"
 msgstr "Bienvenue"
 
 #: lib/quickslips_web/controllers/user_session_controller.ex:24
-#: lib/quickslips_web/controllers/user_session_controller.ex:62
+#: lib/quickslips_web/controllers/user_session_controller.ex:100
+#: lib/quickslips_web/controllers/user_session_controller.ex:101
 #, elixir-autogen, elixir-format
 msgid "Welcome back!"
 msgstr "Content de vous revoir !"
@@ -467,7 +471,7 @@ msgstr "Vous avez utilisé vos téléchargements gratuits d'aujourd'hui. Connect
 msgid "close"
 msgstr "fermer"
 
-#: lib/quickslips_web/live/user_live/login.ex:100
+#: lib/quickslips_web/live/user_live/login.ex:108
 #: lib/quickslips_web/live/user_live/registration.ex:53
 #, elixir-autogen, elixir-format
 msgid "or"
@@ -1506,6 +1510,8 @@ msgid "Confirm your QuickSlips account"
 msgstr "Confirmez votre compte QuickSlips"
 
 #: lib/quickslips/emails/letters.ex:27
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:17
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:65
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address"
 msgstr "Confirmez votre adresse e-mail"
@@ -1520,7 +1526,7 @@ msgstr "Confirmez votre nouvelle adresse e-mail QuickSlips"
 msgid "Confirm your new email address"
 msgstr "Confirmez votre nouvelle adresse e-mail"
 
-#: lib/quickslips_web/live/user_live/login.ex:159
+#: lib/quickslips_web/live/user_live/login.ex:167
 #, elixir-autogen, elixir-format
 msgid "If your email is in our system, you will receive instructions for logging in shortly. If it does not arrive, check your spam folder."
 msgstr "Si votre e-mail figure dans notre système, vous recevrez bientôt les instructions de connexion. S'il n'arrive pas, vérifiez votre dossier de spam."
@@ -1645,6 +1651,7 @@ msgid "An email was sent to %{email}, please follow the link in it to confirm yo
 msgstr "Un e-mail a été envoyé à %{email}. Ouvrez le lien qu'il contient pour confirmer votre compte. S'il n'arrive pas, vérifiez votre dossier de spam."
 
 #: lib/quickslips_web/live/user_live/registration.ex:40
+#: lib/quickslips_web/live/user_live/reset_password.ex:35
 #, elixir-autogen, elixir-format
 msgid "At least 8 characters."
 msgstr "Au moins 8 caractères."
@@ -1669,11 +1676,6 @@ msgstr "Le lien de changement d'e-mail n'est pas valide ou a expiré."
 #, elixir-autogen, elixir-format
 msgid "Email changed successfully."
 msgstr "L'adresse e-mail a bien été modifiée."
-
-#: lib/quickslips_web/live/user_live/login.ex:55
-#, elixir-autogen, elixir-format
-msgid "Forgot it? Use the Email link tab to log in without it."
-msgstr "Oublié ? Utilisez l'onglet « Lien par e-mail » pour vous connecter sans lui."
 
 #: lib/quickslips_web/controllers/user_oauth_controller.ex:119
 #, elixir-autogen, elixir-format
@@ -1739,3 +1741,204 @@ msgstr "Votre compte a été confirmé."
 #, elixir-autogen, elixir-format
 msgid "unknown error"
 msgstr "erreur inconnue"
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:53
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:46
+#, elixir-autogen, elixir-format
+msgid "Back to log in"
+msgstr "Retour à la connexion"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:87
+#, elixir-autogen, elixir-format
+msgid "Back to settings"
+msgstr "Retour aux paramètres"
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:18
+#: lib/quickslips_web/live/user_live/reset_password.ex:64
+#, elixir-autogen, elixir-format
+msgid "Choose a new password"
+msgstr "Choisissez un nouveau mot de passe"
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:41
+#, elixir-autogen, elixir-format
+msgid "Confirm new password"
+msgstr "Confirmez le nouveau mot de passe"
+
+#: lib/quickslips_web/live/user_live/settings.ex:129
+#, elixir-autogen, elixir-format
+msgid "Devices"
+msgstr "Appareils"
+
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:18
+#, elixir-autogen, elixir-format
+msgid "Did the confirmation email not arrive? We will send you a new link."
+msgstr "L'e-mail de confirmation n'est pas arrivé ? Nous vous enverrons un nouveau lien."
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:43
+#, elixir-autogen, elixir-format
+msgid "Email me a reset link"
+msgstr "Envoyez-moi un lien de réinitialisation"
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:22
+#: lib/quickslips_web/live/user_live/forgot_password.ex:69
+#: lib/quickslips_web/live/user_live/login.ex:62
+#: lib/quickslips_web/live/user_live/settings.ex:101
+#, elixir-autogen, elixir-format
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:85
+#, elixir-autogen, elixir-format
+msgid "If your email is in our system and not confirmed yet, you will receive a confirmation link shortly. If it does not arrive, check your spam folder."
+msgstr "Si votre e-mail figure dans notre système et n'est pas encore confirmé, vous recevrez bientôt un lien de confirmation. S'il n'arrive pas, vérifiez votre dossier de spam."
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:91
+#, elixir-autogen, elixir-format
+msgid "If your email is in our system, you will receive instructions to reset your password shortly. If it does not arrive, check your spam folder."
+msgstr "Si votre e-mail figure dans notre système, vous recevrez bientôt les instructions pour réinitialiser votre mot de passe. Si elles n'arrivent pas, vérifiez votre dossier de spam."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:55
+#, elixir-autogen, elixir-format
+msgid "Log out of %{device}"
+msgstr "Se déconnecter de %{device}"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:70
+#, elixir-autogen, elixir-format
+msgid "Log out of all other devices"
+msgstr "Se déconnecter de tous les autres appareils"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:68
+#, elixir-autogen, elixir-format
+msgid "Log out of every other device?"
+msgstr "Se déconnecter de tous les autres appareils ?"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:53
+#, elixir-autogen, elixir-format
+msgid "Log out of this device?"
+msgstr "Se déconnecter de cet appareil ?"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:43
+#, elixir-autogen, elixir-format
+msgid "Logged in %{time}"
+msgstr "Connecté le %{time}"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:121
+#, elixir-autogen, elixir-format
+msgid "Logged out of all other devices."
+msgstr "Vous êtes déconnecté de tous les autres appareils."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:110
+#, elixir-autogen, elixir-format
+msgid "Logged out of that device."
+msgstr "Vous êtes déconnecté de cet appareil."
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:31
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: lib/quickslips_web/live/user_live/settings.ex:28
+#, elixir-autogen, elixir-format
+msgid "Open the link we sent you when you signed up."
+msgstr "Ouvrez le lien que nous vous avons envoyé lors de votre inscription."
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:48
+#, elixir-autogen, elixir-format
+msgid "Save new password"
+msgstr "Enregistrer le nouveau mot de passe"
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:47
+#, elixir-autogen, elixir-format
+msgid "Saving..."
+msgstr "Enregistrement…"
+
+#: lib/quickslips_web/live/user_live/settings.ex:130
+#, elixir-autogen, elixir-format
+msgid "See where you are logged in, and log out of any device."
+msgstr "Voyez où vous êtes connecté et déconnectez-vous de n'importe quel appareil."
+
+#: lib/quickslips_web/live/user_live/settings.ex:34
+#, elixir-autogen, elixir-format
+msgid "Send it again"
+msgstr "Le renvoyer"
+
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:36
+#, elixir-autogen, elixir-format
+msgid "Send the confirmation again"
+msgstr "Renvoyer la confirmation"
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:42
+#: lib/quickslips_web/live/user_live/resend_confirmation.ex:35
+#, elixir-autogen, elixir-format
+msgid "Sending..."
+msgstr "Envoi en cours…"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:44
+#, elixir-autogen, elixir-format
+msgid "Stays logged in"
+msgstr "Reste connecté"
+
+#: lib/quickslips_web/live/user_live/forgot_password.ex:24
+#, elixir-autogen, elixir-format
+msgid "Tell us your email address and we will email you a link to choose a new one."
+msgstr "Indiquez votre adresse e-mail et nous vous enverrons un lien pour choisir un nouveau mot de passe."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:114
+#, elixir-autogen, elixir-format
+msgid "That device was already logged out."
+msgstr "Cet appareil était déjà déconnecté."
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:71
+#, elixir-autogen, elixir-format
+msgid "The reset link is invalid or it has expired. Ask for a new one."
+msgstr "Le lien de réinitialisation n'est pas valide ou a expiré. Demandez-en un nouveau."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:40
+#, elixir-autogen, elixir-format
+msgid "This device"
+msgstr "Cet appareil"
+
+#: lib/quickslips_web/auth_messages.ex:24
+#, elixir-autogen, elixir-format
+msgid "Too many wrong passwords. Password log-in for this account is paused for about %{count} more minute. You can log in with an email link now, or reset your password."
+msgid_plural "Too many wrong passwords. Password log-in for this account is paused for about %{count} more minutes. You can log in with an email link now, or reset your password."
+msgstr[0] "Trop de mots de passe incorrects. La connexion par mot de passe de ce compte est suspendue pendant environ %{count} minute encore. Vous pouvez vous connecter avec un lien par e-mail dès maintenant, ou réinitialiser votre mot de passe."
+msgstr[1] "Trop de mots de passe incorrects. La connexion par mot de passe de ce compte est suspendue pendant environ %{count} minutes encore. Vous pouvez vous connecter avec un lien par e-mail dès maintenant, ou réinitialiser votre mot de passe."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:39
+#: lib/quickslips_web/live/user_live/sessions.ex:55
+#, elixir-autogen, elixir-format
+msgid "Unknown device"
+msgstr "Appareil inconnu"
+
+#: lib/quickslips_web/live/user_live/sessions.ex:24
+#, elixir-autogen, elixir-format
+msgid "Where you are logged in. Log out of any you do not recognise."
+msgstr "Où vous êtes connecté. Déconnectez-vous de ceux que vous ne reconnaissez pas."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:79
+#, elixir-autogen, elixir-format
+msgid "You are logged in on this device only."
+msgstr "Vous n'êtes connecté que sur cet appareil."
+
+#: lib/quickslips_web/live/user_live/sessions.ex:23
+#: lib/quickslips_web/live/user_live/sessions.ex:100
+#: lib/quickslips_web/live/user_live/settings.ex:133
+#, elixir-autogen, elixir-format
+msgid "Your devices"
+msgstr "Vos appareils"
+
+#: lib/quickslips_web/live/user_live/settings.ex:26
+#, elixir-autogen, elixir-format
+msgid "Your email address is not confirmed yet"
+msgstr "Votre adresse e-mail n'est pas encore confirmée"
+
+#: lib/quickslips_web/auth_messages.ex:33
+#, elixir-autogen, elixir-format
+msgid "Your email address is not confirmed yet. Open the link we sent you, or ask for a new one in Settings."
+msgstr "Votre adresse e-mail n'est pas encore confirmée. Ouvrez le lien que nous vous avons envoyé, ou demandez-en un nouveau dans les paramètres."
+
+#: lib/quickslips_web/live/user_live/reset_password.ex:92
+#, elixir-autogen, elixir-format
+msgid "Your password was changed. Log in with the new one."
+msgstr "Votre mot de passe a été modifié. Connectez-vous avec le nouveau."

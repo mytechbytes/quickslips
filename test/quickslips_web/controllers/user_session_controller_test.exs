@@ -120,6 +120,126 @@ defmodule QuickSlipsWeb.UserSessionControllerTest do
     end
   end
 
+  describe "POST /users/log-in - an account that is paused after wrong passwords" do
+    test "is told so, with the time that is left, even for the right password", %{
+      conn: conn,
+      user: user
+    } do
+      lock_user(user, 10)
+
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      refute get_session(conn, :user_token)
+      assert redirected_to(conn) == ~p"/users/log-in"
+      error = Phoenix.Flash.get(conn.assigns.flash, :error)
+      assert error =~ "Password log-in for this account is paused for about"
+      assert error =~ "10 more minutes"
+      assert error =~ "email link"
+      # The address is kept on the page
+      assert Phoenix.Flash.get(conn.assigns.flash, :email) == user.email
+    end
+
+    test "counts the minutes that are left, and never says less than one", %{
+      conn: conn,
+      user: user
+    } do
+      lock_user(user, 1)
+
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => "wrong password"}
+        })
+
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "about 1 more minute."
+    end
+
+    test "is reached by wrong passwords: after the last allowed one, the next is told", %{
+      conn: conn,
+      user: user
+    } do
+      max = Dwarpal.Config.get([:lockout, :max_attempts])
+
+      for _ <- 1..max do
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => "wrong password"}
+        })
+      end
+
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "paused"
+      refute get_session(conn, :user_token)
+    end
+
+    test "does not stop the log-in with an email link", %{conn: conn, user: user} do
+      lock_user(user)
+      {token, _hashed_token} = generate_user_magic_link_token(user)
+
+      conn = post(conn, ~p"/users/log-in", %{"user" => %{"token" => token}})
+
+      assert get_session(conn, :user_token)
+    end
+
+    test "is not said of an address with no account, or of a wrong password on an account that is not paused",
+         %{
+           conn: conn,
+           user: user
+         } do
+      for email <- [unique_user_email(), user.email] do
+        conn =
+          post(conn, ~p"/users/log-in", %{
+            "user" => %{"email" => email, "password" => "wrong password"}
+          })
+
+        assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Invalid email or password"
+      end
+    end
+
+    test "is lifted when the time is over", %{conn: conn, user: user} do
+      lock_user(user, -1)
+
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      assert get_session(conn, :user_token)
+    end
+  end
+
+  describe "POST /users/log-in - an account whose address is not confirmed" do
+    test "is let in with the password, and told on the next page how to confirm", %{
+      conn: conn,
+      unconfirmed_user: user
+    } do
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      assert get_session(conn, :user_token)
+      assert redirected_to(conn) == ~p"/users/settings"
+      info = Phoenix.Flash.get(conn.assigns.flash, :info)
+      assert info =~ "Welcome back!"
+      assert info =~ "Your email address is not confirmed yet"
+    end
+
+    test "a confirmed account is not told", %{conn: conn, user: user} do
+      conn =
+        post(conn, ~p"/users/log-in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      refute Phoenix.Flash.get(conn.assigns.flash, :info) =~ "not confirmed"
+    end
+  end
+
   describe "POST /users/log-in - a password that an earlier version of the site made" do
     # The accounts that came across in the cutover have a bcrypt hash; the first good log-in replaces it with Argon2.
     test "is accepted, and is replaced by an Argon2 hash", %{conn: conn, user: user} do

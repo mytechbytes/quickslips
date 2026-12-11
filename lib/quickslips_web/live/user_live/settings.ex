@@ -19,6 +19,22 @@ defmodule QuickSlipsWeb.UserLive.Settings do
       subtitle="Manage your account email address and password settings"
     >
       <div class="space-y-8">
+        <.alert
+          :if={!@confirmed?}
+          id="unconfirmed-notice"
+          kind={:warning}
+          title={gettext("Your email address is not confirmed yet")}
+        >
+          {gettext("Open the link we sent you when you signed up.")}
+          <.link
+            id="resend-confirmation-link"
+            navigate={~p"/users/confirm"}
+            class="font-semibold text-primary hover:text-primary-hover hover:underline"
+          >
+            {gettext("Send it again")}
+          </.link>
+        </.alert>
+
         <.form_section id="email" title="Email address" text="Where we send your log-in links.">
           <.form
             for={@email_form}
@@ -76,6 +92,15 @@ defmodule QuickSlipsWeb.UserLive.Settings do
               spellcheck="false"
               required
             />
+            <p :if={@has_password?} class="-mt-2 text-sm/6">
+              <.link
+                id="forgot-password-link"
+                navigate={~p"/users/reset-password"}
+                class="font-semibold text-primary hover:text-primary-hover hover:underline"
+              >
+                {gettext("Forgot your password?")}
+              </.link>
+            </p>
             <input :if={!@has_password?} type="hidden" name="current_password" value="" />
             <.input
               field={@password_form[:password]}
@@ -98,6 +123,16 @@ defmodule QuickSlipsWeb.UserLive.Settings do
             </div>
           </.form>
         </.form_section>
+
+        <.form_section
+          id="devices"
+          title={gettext("Devices")}
+          text={gettext("See where you are logged in, and log out of any device.")}
+        >
+          <.button id="devices-link" navigate={~p"/users/sessions"} variant="secondary">
+            <.icon name="hero-computer-desktop" class="size-5" /> {gettext("Your devices")}
+          </.button>
+        </.form_section>
       </div>
     </Layouts.app>
     """
@@ -110,6 +145,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
     socket =
       socket
       |> assign(:has_password?, user.hashed_password != nil)
+      |> assign(:confirmed?, Accounts.confirmed?(user))
       |> assign(:current_password, nil)
       |> assign(:email_form_current_password, nil)
       |> assign(:email_form_password_errors, [])

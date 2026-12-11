@@ -41,6 +41,26 @@ defmodule QuickSlips.SiteHelpers do
     Dwarpal.Config.load!(Keyword.put(env, :sign_in, sign_in))
   end
 
+  @doc """
+  Changes a key of Dwarpal's configuration for the rest of the test: `put_dwarpal(:rate_limits, reset_password: {1, :minute})`
+  or `put_dwarpal(:lockout, max_attempts: 2)`. The keys given are merged into the ones the application has.
+  """
+  def put_dwarpal(key, overrides) when is_atom(key) and is_list(overrides) do
+    previous = Application.fetch_env(:dwarpal, key)
+    current = Application.get_env(:dwarpal, key, [])
+    Application.put_env(:dwarpal, key, Keyword.merge(current, overrides))
+    Dwarpal.Config.load!()
+
+    on_exit(fn ->
+      case previous do
+        {:ok, old} -> Application.put_env(:dwarpal, key, old)
+        :error -> Application.delete_env(:dwarpal, key)
+      end
+
+      Dwarpal.Config.load!()
+    end)
+  end
+
   def put_setting(key, value), do: put_env(:quickslips, key, value)
 
   defp put_env(app, key, value) do

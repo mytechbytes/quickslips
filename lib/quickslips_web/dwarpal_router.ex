@@ -6,7 +6,7 @@ defmodule QuickSlipsWeb.DwarpalRouter do
 
     * `dwarpal_routes/0`: what is not a LiveView (the provider sign-in, log in and out, the password and the address
       change of the settings page). Called at the top level of the router, in the order the router needs.
-    * `dwarpal_live_routes/0`: the LiveViews (log in, sign up, the link in an e-mail, confirmation, settings). Called
+    * `dwarpal_live_routes/0`: the LiveViews (log in, sign up, the link in an e-mail, forgotten password, confirmation and its resend, settings, devices). Called
       inside `live_session :current_user`, whose hooks give them the scope (`Dwarpal.Auth.LiveHooks`) and the locale.
 
   Both go above `/:locale` and `/:locale/:slug`, which take any one or two segments. Needs `import Dwarpal.Auth` (the
@@ -49,7 +49,12 @@ defmodule QuickSlipsWeb.DwarpalRouter do
         live "/users/log-in/:token", UserLive.MagicLink, :new
       end
 
-      # The confirmation of an address, for anybody who has the link (signed in or not).
+      # Forgotten password, and the confirmation of an address: for anybody, signed in or not. A signed-in person may have
+      # forgotten the password too (the settings page asks for it), and may be asking for the confirmation of their own
+      # address, so these have no redirect.
+      live "/users/reset-password", UserLive.ForgotPassword, :new
+      live "/users/reset-password/:token", UserLive.ResetPassword, :edit
+      live "/users/confirm", UserLive.ResendConfirmation, :new
       live "/users/confirm/:token", UserLive.Confirmation, :edit
 
       # The account.
@@ -57,6 +62,7 @@ defmodule QuickSlipsWeb.DwarpalRouter do
         pipe_through [:require_authenticated_user]
 
         live "/users/settings", UserLive.Settings, :edit
+        live "/users/sessions", UserLive.Sessions, :index
       end
     end
   end

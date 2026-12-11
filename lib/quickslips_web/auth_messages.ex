@@ -18,4 +18,20 @@ defmodule QuickSlipsWeb.AuthMessages do
   @doc "Too many wrong passwords (from this address or for this e-mail address)."
   def too_many_logins,
     do: gettext("Too many log-in attempts. Please wait a few minutes and try again.")
+
+  @doc "The password log-in of an account is paused after repeated wrong passwords; `minutes` is how long is left."
+  def locked(minutes) do
+    ngettext(
+      "Too many wrong passwords. Password log-in for this account is paused for about %{count} more minute. You can log in with an email link now, or reset your password.",
+      "Too many wrong passwords. Password log-in for this account is paused for about %{count} more minutes. You can log in with an email link now, or reset your password.",
+      minutes
+    )
+  end
+
+  @doc "The e-mail address of a signed-in account is not confirmed yet (shown after a log-in with a password)."
+  def unconfirmed do
+    gettext(
+      "Your email address is not confirmed yet. Open the link we sent you, or ask for a new one in Settings."
+    )
+  end
 end

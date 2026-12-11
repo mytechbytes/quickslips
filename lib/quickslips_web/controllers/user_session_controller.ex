@@ -59,7 +59,7 @@ defmodule QuickSlipsWeb.UserSessionController do
         AuthLimits.clear_login_failures(email)
 
         conn
-        |> put_flash(:info, gettext("Welcome back!"))
+        |> put_flash(:info, welcome(user))
         |> Auth.log_in_user(user, user_params)
 
       {:error, :captcha} ->
@@ -68,13 +68,37 @@ defmodule QuickSlipsWeb.UserSessionController do
       {:error, {:rate_limited, _seconds}} ->
         refuse(conn, AuthMessages.too_many_logins(), email)
 
+      {:error, :locked} ->
+        # The account is paused after repeated wrong passwords. The page says so, and for how long, because a person who
+        # has typed the password wrongly many times needs to know why the right one is refused now. That is the one place
+        # where a log-in tells that an address has an account, and it takes a run of wrong passwords to get there (and
+        # the brakes above count them); a wrong password, or an address with no account, always gets the same message.
+        refuse(conn, AuthMessages.locked(minutes_left(email)), email)
+
       {:error, reason} ->
-        # Whether the address has an account, and whether the account is locked, is not said: it is the same message.
         # A wrong password (or an address with no account) is counted for the address, which is what brings the check.
         if reason == :invalid_credentials, do: AuthLimits.record_login_failure(ip, email)
 
         refuse(conn, gettext("Invalid email or password"), email)
     end
+  end
+
+  # Whole minutes until the pause ends, at least one.
+  defp minutes_left(email) do
+    with %{locked_until: %DateTime{} = until} <- Accounts.get_user_by_email(email),
+         seconds when seconds > 0 <- DateTime.diff(until, DateTime.utc_now()) do
+      div(seconds + 59, 60)
+    else
+      _ -> 1
+    end
+  end
+
+  # Dwarpal lets an account that has not confirmed its address in with the password (as the site always did): the way
+  # to confirm is said in the welcome, and on the settings page the person lands on.
+  defp welcome(user) do
+    if Accounts.confirmed?(user),
+      do: gettext("Welcome back!"),
+      else: gettext("Welcome back!") <> " " <> AuthMessages.unconfirmed()
   end
 
   def delete(conn, params) do

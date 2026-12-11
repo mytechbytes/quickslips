@@ -69,6 +69,18 @@ defmodule QuickSlips.AccountsFixtures do
     hash
   end
 
+  @doc "Pauses the password log-in of `user` for `minutes` (as repeated wrong passwords do)."
+  def lock_user(user, minutes \\ 10) do
+    until = DateTime.add(DateTime.utc_now(:second), minutes * 60, :second)
+
+    QuickSlips.Repo.update_all(
+      from(u in Dwarpal.Accounts.User, where: u.id == ^user.id),
+      set: [locked_until: until, failed_attempts: 0]
+    )
+
+    Dwarpal.Accounts.get_user!(user.id)
+  end
+
   def extract_user_token(fun), do: Dwarpal.TestHelpers.extract_user_token(fun)
 
   @doc "A sign-in link token for `user`, as `{emailed_token, stored_token}`."

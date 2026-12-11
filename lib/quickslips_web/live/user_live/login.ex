@@ -52,8 +52,16 @@ defmodule QuickSlipsWeb.UserLive.Login do
                 label={gettext("Password")}
                 autocomplete="current-password"
                 spellcheck="false"
-                help={gettext("Forgot it? Use the Email link tab to log in without it.")}
               />
+              <p class="-mt-2 text-sm/6">
+                <.link
+                  id="forgot-password-link"
+                  navigate={~p"/users/reset-password"}
+                  class="font-semibold text-primary hover:text-primary-hover hover:underline"
+                >
+                  {gettext("Forgot your password?")}
+                </.link>
+              </p>
               <%!-- The token of the Turnstile check goes with the form: the browser sends it, not the LiveView. It is only asked for after several wrong passwords. --%>
               <div id="login-turnstile-token" phx-update="ignore">
                 <input type="hidden" name={@form[:turnstile_token].name} value="" />
