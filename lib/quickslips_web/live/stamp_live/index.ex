@@ -10,6 +10,7 @@ defmodule QuickSlipsWeb.StampLive.Index do
 
   import QuickSlipsWeb.ImageComponents
 
+  alias QuickSlips.Auth
   alias QuickSlips.Stamps
   alias QuickSlips.Stamps.Stamp
   alias QuickSlips.Uploads
@@ -100,7 +101,7 @@ defmodule QuickSlipsWeb.StampLive.Index do
      |> load_stamps()}
   end
 
-  defp new_stamp(scope), do: %Stamp{user_id: scope.user.id}
+  defp new_stamp(scope), do: %Stamp{user_id: Auth.user_id!(scope)}
 
   defp assign_form(socket, params) do
     scope = socket.assigns.current_scope

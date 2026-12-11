@@ -12,13 +12,14 @@ defmodule QuickSlips.SignaturesTest do
 
   # Everything a user stored, so a test can tell whether a file was kept or thrown away.
   defp stored_files(scope) do
-    Path.join([Uploads.root(), Integer.to_string(scope.user.id), "*"]) |> Path.wildcard()
+    Path.join([Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)), "*"])
+    |> Path.wildcard()
   end
 
   setup do
     scope = user_scope_fixture()
     # The folder of the user is removed when the test ends, whichever files it holds.
-    folder = Path.join(Uploads.root(), Integer.to_string(scope.user.id))
+    folder = Path.join(Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)))
     on_exit(fn -> File.rm_rf(folder) end)
     %{scope: scope}
   end
@@ -29,8 +30,8 @@ defmodule QuickSlips.SignaturesTest do
                Signatures.create_signature(scope, %{name: "Owner"}, tmp_file(png_bytes()))
 
       assert signature.name == "Owner"
-      assert signature.user_id == scope.user.id
-      assert signature.path =~ ~r/^#{scope.user.id}\/[a-f0-9]{16}\.png$/
+      assert signature.user_id == QuickSlips.Auth.user_id(scope)
+      assert signature.path =~ ~r/^#{QuickSlips.Auth.user_id(scope)}\/[a-f0-9]{16}\.png$/
       assert File.read!(Uploads.path(signature.path)) == png_bytes()
     end
 
@@ -196,7 +197,7 @@ defmodule QuickSlips.SignaturesTest do
 
     test "deleting a user takes the signatures along", %{scope: scope} do
       signature_fixture(scope)
-      Repo.delete!(scope.user)
+      Repo.delete!(QuickSlips.Auth.user(scope))
 
       assert Repo.aggregate(Signature, :count) == 0
     end

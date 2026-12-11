@@ -52,7 +52,7 @@ defmodule QuickSlipsWeb.UserLive.Confirmation do
         >
           <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
           <div class="space-y-3">
-            <%= if @current_scope do %>
+            <%= if signed_in?(@current_scope) do %>
               <.button phx-disable-with={gettext("Logging in...")} block>
                 {gettext("Log in")}
               </.button>

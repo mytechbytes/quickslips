@@ -6,7 +6,7 @@ defmodule QuickSlipsWeb.UserAuth do
   import Phoenix.Controller
 
   alias QuickSlips.Accounts
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
 
   # Make the remember me cookie valid for 14 days. This should match
   # the session validity setting in UserToken.
@@ -70,10 +70,10 @@ defmodule QuickSlipsWeb.UserAuth do
     with {token, conn} <- ensure_user_token(conn),
          {user, token_inserted_at} <- Accounts.get_user_by_session_token(token) do
       conn
-      |> assign(:current_scope, Scope.for_user(user))
+      |> assign(:current_scope, Auth.scope_for(user))
       |> maybe_reissue_user_session_token(user, token_inserted_at)
     else
-      nil -> assign(conn, :current_scope, Scope.for_user(nil))
+      nil -> assign(conn, :current_scope, Auth.scope_for(nil))
     end
   end
 
@@ -120,10 +120,14 @@ defmodule QuickSlipsWeb.UserAuth do
     |> maybe_write_remember_me_cookie(token, params, remember_me)
   end
 
+  defp renew_session(conn, nil), do: renew_session_id(conn)
+
   # Do not renew session if the user is already logged in
   # to prevent CSRF errors or data being lost in tabs that are still open
-  defp renew_session(conn, user) when conn.assigns.current_scope.user.id == user.id do
-    conn
+  defp renew_session(conn, user) do
+    if Auth.user_id(conn.assigns[:current_scope]) == user.id,
+      do: conn,
+      else: renew_session_id(conn)
   end
 
   # This function renews the session ID and erases the whole
@@ -132,7 +136,7 @@ defmodule QuickSlipsWeb.UserAuth do
   # you must explicitly fetch the session data before clearing
   # and then immediately set it after clearing, for example:
   #
-  #     defp renew_session(conn, _user) do
+  #     defp renew_session_id(conn) do
   #       delete_csrf_token()
   #       preferred_locale = get_session(conn, :preferred_locale)
   #
@@ -142,7 +146,7 @@ defmodule QuickSlipsWeb.UserAuth do
   #       |> put_session(:preferred_locale, preferred_locale)
   #     end
   #
-  defp renew_session(conn, _user) do
+  defp renew_session_id(conn) do
     delete_csrf_token()
 
     conn
@@ -223,7 +227,7 @@ defmodule QuickSlipsWeb.UserAuth do
   def on_mount(:require_authenticated, _params, session, socket) do
     socket = mount_current_scope(socket, session)
 
-    if socket.assigns.current_scope && socket.assigns.current_scope.user do
+    if Auth.signed_in?(socket.assigns.current_scope) do
       {:cont, socket}
     else
       socket =
@@ -238,7 +242,7 @@ defmodule QuickSlipsWeb.UserAuth do
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)
 
-    if Accounts.sudo_mode?(socket.assigns.current_scope.user, -10) do
+    if Accounts.sudo_mode?(Auth.user(socket.assigns.current_scope), -10) do
       {:cont, socket}
     else
       socket =
@@ -255,9 +259,8 @@ defmodule QuickSlipsWeb.UserAuth do
 
   def on_mount(:require_admin, _params, session, socket) do
     socket = mount_current_scope(socket, session)
-    scope = socket.assigns.current_scope
 
-    if Accounts.admin?(scope && scope.user) do
+    if Accounts.admin?(Auth.user(socket.assigns.current_scope)) do
       {:cont, socket}
     else
       {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/")}
@@ -271,14 +274,14 @@ defmodule QuickSlipsWeb.UserAuth do
           Accounts.get_user_by_session_token(user_token)
         end || {nil, nil}
 
-      Scope.for_user(user)
+      Auth.scope_for(user)
     end)
   end
 
   @doc "Returns the path to redirect to after log in."
   # the user was already logged in, redirect to settings
-  def signed_in_path(%Plug.Conn{assigns: %{current_scope: %Scope{user: %Accounts.User{}}}}) do
-    ~p"/users/settings"
+  def signed_in_path(%Plug.Conn{assigns: %{current_scope: scope}}) do
+    if Auth.signed_in?(scope), do: ~p"/users/settings", else: ~p"/"
   end
 
   def signed_in_path(_), do: ~p"/"
@@ -287,7 +290,7 @@ defmodule QuickSlipsWeb.UserAuth do
   Plug for routes that require the user to be authenticated.
   """
   def require_authenticated_user(conn, _opts) do
-    if conn.assigns.current_scope && conn.assigns.current_scope.user do
+    if Auth.signed_in?(conn.assigns.current_scope) do
       conn
     else
       conn
@@ -304,9 +307,7 @@ defmodule QuickSlipsWeb.UserAuth do
   Everybody else gets a 404, as if the page did not exist.
   """
   def require_admin(conn, _opts) do
-    scope = conn.assigns.current_scope
-
-    if Accounts.admin?(scope && scope.user) do
+    if Accounts.admin?(Auth.user(conn.assigns.current_scope)) do
       conn
     else
       raise QuickSlipsWeb.NotFoundError

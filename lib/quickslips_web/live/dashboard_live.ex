@@ -35,7 +35,7 @@ defmodule QuickSlipsWeb.DashboardLive do
       locale={@locale}
       active={:dashboard}
       title="Dashboard"
-      subtitle={"Welcome back, #{first_name(@current_scope.user)}."}
+      subtitle={"Welcome back, #{first_name(QuickSlips.Auth.user(@current_scope))}."}
     >
       <:actions>
         <.button id="dashboard-new-document" navigate={home_path(@locale)}>

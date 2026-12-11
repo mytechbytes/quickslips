@@ -3,6 +3,7 @@ defmodule QuickSlipsWeb.GenerateController do
 
   require Logger
 
+  alias QuickSlips.Auth
   alias QuickSlips.Businesses
   alias QuickSlips.Documents
   alias QuickSlips.Downloads
@@ -95,10 +96,9 @@ defmodule QuickSlipsWeb.GenerateController do
   # A logged-in user may attach one of their saved businesses: its logo and signature are drawn on the
   # document. The lookup goes through the scope, so someone else's business is a 404, never their picture.
   defp load_business(conn, %{"business_id" => id}) when id not in [nil, ""] do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, Businesses.get_business!(scope, id)}
-      _anonymous -> {:ok, nil}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, Businesses.get_business!(scope, id)}, else: {:ok, nil}
   end
 
   defp load_business(_conn, _params), do: {:ok, nil}
@@ -106,20 +106,18 @@ defmodule QuickSlipsWeb.GenerateController do
   # The signature is chosen apart from the business: one of the user's saved ones, or none (the place to sign by
   # hand). Looked up through the scope in the same way, so somebody else's signature is a 404.
   defp load_signature(conn, %{"signature_id" => id}) when id not in [nil, ""] do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, Signatures.get_signature!(scope, id)}
-      _anonymous -> {:ok, nil}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, Signatures.get_signature!(scope, id)}, else: {:ok, nil}
   end
 
   defp load_signature(_conn, _params), do: {:ok, nil}
 
   # The driver's signature, the second one of a receipt: one of the user's saved signatures too.
   defp load_driver_signature(conn, %{"driver_signature_id" => id}) when id not in [nil, ""] do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, Signatures.get_signature!(scope, id)}
-      _anonymous -> {:ok, nil}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, Signatures.get_signature!(scope, id)}, else: {:ok, nil}
   end
 
   defp load_driver_signature(_conn, _params), do: {:ok, nil}
@@ -129,15 +127,15 @@ defmodule QuickSlipsWeb.GenerateController do
   @extra_slots ~w(signature_3 signature_4 signature_5)
 
   defp load_extra_signatures(conn, %{"extra_signature_ids" => ids}) when is_map(ids) do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope ->
-        {:ok,
-         for {slot, id} <- ids, slot in @extra_slots, id not in [nil, ""], into: %{} do
-           {slot, Signatures.get_signature!(scope, id)}
-         end}
+    scope = conn.assigns[:current_scope]
 
-      _anonymous ->
-        {:ok, %{}}
+    if Auth.signed_in?(scope) do
+      {:ok,
+       for {slot, id} <- ids, slot in @extra_slots, id not in [nil, ""], into: %{} do
+         {slot, Signatures.get_signature!(scope, id)}
+       end}
+    else
+      {:ok, %{}}
     end
   end
 
@@ -156,10 +154,9 @@ defmodule QuickSlipsWeb.GenerateController do
   end
 
   defp load_stamp(conn, %{"stamp" => id}) when id not in [nil, ""] do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, Stamps.get_stamp!(scope, id)}
-      _anonymous -> {:ok, nil}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, Stamps.get_stamp!(scope, id)}, else: {:ok, nil}
   end
 
   defp load_stamp(_conn, _params), do: {:ok, nil}
@@ -222,7 +219,9 @@ defmodule QuickSlipsWeb.GenerateController do
          currency,
          paper
        ) do
-    with %{user: %{}} = scope <- conn.assigns[:current_scope],
+    scope = conn.assigns[:current_scope]
+
+    with true <- Auth.signed_in?(scope),
          attrs = %{
            "slug" => schema["slug"],
            "template" => template,
@@ -268,16 +267,15 @@ defmodule QuickSlipsWeb.GenerateController do
     scope = conn.assigns[:current_scope]
 
     %{
-      user: scope && scope.user,
+      user: Auth.user(scope),
       visitor_id: conn.assigns.visitor_id,
       ip: conn.remote_ip |> :inet.ntoa() |> to_string()
     }
   end
 
   defp verify_human(conn, params) do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} -> :ok
-      _anonymous -> QuickSlips.Turnstile.verify(params["turnstile_token"], caller(conn).ip)
-    end
+    if Auth.signed_in?(conn.assigns[:current_scope]),
+      do: :ok,
+      else: QuickSlips.Turnstile.verify(params["turnstile_token"], caller(conn).ip)
   end
 end

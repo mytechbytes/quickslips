@@ -6,6 +6,7 @@ defmodule QuickSlipsWeb.BusinessLive.Form do
 
   import QuickSlipsWeb.ImageComponents
 
+  alias QuickSlips.Auth
   alias QuickSlips.Businesses
   alias QuickSlips.Businesses.Business
   alias QuickSlips.Signatures
@@ -90,7 +91,7 @@ defmodule QuickSlipsWeb.BusinessLive.Form do
   end
 
   defp apply_action(socket, :new, _params) do
-    business = %Business{user_id: socket.assigns.current_scope.user.id}
+    business = %Business{user_id: Auth.user_id!(socket.assigns.current_scope)}
 
     socket
     |> assign(:page_title, "New Business")
@@ -204,7 +205,7 @@ defmodule QuickSlipsWeb.BusinessLive.Form do
     if Enum.any?(@images, fn {upload, _column} -> rejected_entry?(socket, upload) end) do
       {:error, "Some files were rejected. Remove them, or choose other files."}
     else
-      user_id = socket.assigns.current_scope.user.id
+      user_id = Auth.user_id!(socket.assigns.current_scope)
 
       results =
         Enum.flat_map(@images, fn {upload, column} ->

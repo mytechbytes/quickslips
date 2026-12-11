@@ -3,7 +3,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
 
   alias Phoenix.LiveView
   alias QuickSlips.Accounts
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
   alias QuickSlipsWeb.UserAuth
 
   import QuickSlips.AccountsFixtures
@@ -37,7 +37,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
     test "keeps session when re-authenticating", %{conn: conn, user: user} do
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(user))
+        |> assign(:current_scope, user_scope_fixture(user))
         |> put_session(:to_be_removed, "value")
         |> UserAuth.log_in_user(user)
 
@@ -52,7 +52,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
 
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(other_user))
+        |> assign(:current_scope, user_scope_fixture(other_user))
         |> put_session(:to_be_removed, "value")
         |> UserAuth.log_in_user(user)
 
@@ -67,7 +67,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
     test "clears the return-to path from the session after logging in", %{conn: conn, user: user} do
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(user))
+        |> assign(:current_scope, user_scope_fixture(user))
         |> put_session(:user_return_to, "/hello")
         |> UserAuth.log_in_user(user)
 
@@ -88,7 +88,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
     test "redirects to settings when user is already logged in", %{conn: conn, user: user} do
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(user))
+        |> assign(:current_scope, user_scope_fixture(user))
         |> UserAuth.log_in_user(user)
 
       assert redirected_to(conn) == ~p"/users/settings"
@@ -161,8 +161,8 @@ defmodule QuickSlipsWeb.UserAuthTest do
       conn =
         conn |> put_session(:user_token, user_token) |> UserAuth.fetch_current_scope_for_user([])
 
-      assert conn.assigns.current_scope.user.id == user.id
-      assert conn.assigns.current_scope.user.authenticated_at == user.authenticated_at
+      assert Auth.user_id(conn.assigns.current_scope) == user.id
+      assert Auth.user(conn.assigns.current_scope).authenticated_at == user.authenticated_at
       assert get_session(conn, :user_token) == user_token
     end
 
@@ -178,8 +178,8 @@ defmodule QuickSlipsWeb.UserAuthTest do
         |> put_req_cookie(@remember_me_cookie, signed_token)
         |> UserAuth.fetch_current_scope_for_user([])
 
-      assert conn.assigns.current_scope.user.id == user.id
-      assert conn.assigns.current_scope.user.authenticated_at == user.authenticated_at
+      assert Auth.user_id(conn.assigns.current_scope) == user.id
+      assert Auth.user(conn.assigns.current_scope).authenticated_at == user.authenticated_at
       assert get_session(conn, :user_token) == user_token
       assert get_session(conn, :user_remember_me)
 
@@ -191,7 +191,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       _ = Accounts.generate_user_session_token(user)
       conn = UserAuth.fetch_current_scope_for_user(conn, [])
       refute get_session(conn, :user_token)
-      refute conn.assigns.current_scope
+      refute Auth.signed_in?(conn.assigns.current_scope)
     end
 
     test "reissues a new token after a few days and refreshes cookie", %{conn: conn, user: user} do
@@ -211,8 +211,8 @@ defmodule QuickSlipsWeb.UserAuthTest do
         |> put_req_cookie(@remember_me_cookie, signed_token)
         |> UserAuth.fetch_current_scope_for_user([])
 
-      assert conn.assigns.current_scope.user.id == user.id
-      assert conn.assigns.current_scope.user.authenticated_at == user.authenticated_at
+      assert Auth.user_id(conn.assigns.current_scope) == user.id
+      assert Auth.user(conn.assigns.current_scope).authenticated_at == user.authenticated_at
       assert new_token = get_session(conn, :user_token)
       assert new_token != token
       assert %{value: new_signed_token, max_age: max_age} = conn.resp_cookies[@remember_me_cookie]
@@ -233,7 +233,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       {:cont, updated_socket} =
         UserAuth.on_mount(:mount_current_scope, %{}, session, %LiveView.Socket{})
 
-      assert updated_socket.assigns.current_scope.user.id == user.id
+      assert Auth.user_id(updated_socket.assigns.current_scope) == user.id
     end
 
     test "assigns nil to current_scope assign if there isn't a valid user_token", %{conn: conn} do
@@ -243,7 +243,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       {:cont, updated_socket} =
         UserAuth.on_mount(:mount_current_scope, %{}, session, %LiveView.Socket{})
 
-      assert updated_socket.assigns.current_scope == nil
+      refute Auth.signed_in?(updated_socket.assigns.current_scope)
     end
 
     test "assigns nil to current_scope assign if there isn't a user_token", %{conn: conn} do
@@ -252,7 +252,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       {:cont, updated_socket} =
         UserAuth.on_mount(:mount_current_scope, %{}, session, %LiveView.Socket{})
 
-      assert updated_socket.assigns.current_scope == nil
+      refute Auth.signed_in?(updated_socket.assigns.current_scope)
     end
   end
 
@@ -264,7 +264,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       {:cont, updated_socket} =
         UserAuth.on_mount(:require_authenticated, %{}, session, %LiveView.Socket{})
 
-      assert updated_socket.assigns.current_scope.user.id == user.id
+      assert Auth.user_id(updated_socket.assigns.current_scope) == user.id
     end
 
     test "redirects to login page if there isn't a valid user_token", %{conn: conn} do
@@ -277,7 +277,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       }
 
       {:halt, updated_socket} = UserAuth.on_mount(:require_authenticated, %{}, session, socket)
-      assert updated_socket.assigns.current_scope == nil
+      refute Auth.signed_in?(updated_socket.assigns.current_scope)
     end
 
     test "redirects to login page if there isn't a user_token", %{conn: conn} do
@@ -289,7 +289,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
       }
 
       {:halt, updated_socket} = UserAuth.on_mount(:require_authenticated, %{}, session, socket)
-      assert updated_socket.assigns.current_scope == nil
+      refute Auth.signed_in?(updated_socket.assigns.current_scope)
     end
   end
 
@@ -369,7 +369,7 @@ defmodule QuickSlipsWeb.UserAuthTest do
     test "does not redirect if user is authenticated", %{conn: conn, user: user} do
       conn =
         conn
-        |> assign(:current_scope, Scope.for_user(user))
+        |> assign(:current_scope, user_scope_fixture(user))
         |> UserAuth.require_authenticated_user([])
 
       refute conn.halted

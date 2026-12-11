@@ -26,9 +26,8 @@ defmodule QuickSlipsWeb.UI do
   alias QuickSlips.Regions
   alias QuickSlipsWeb.SocialLogin
 
-  @doc "True when the scope carries a logged-in user."
-  def signed_in?(%{user: %{}}), do: true
-  def signed_in?(_scope), do: false
+  @doc "True when the scope carries a logged-in user (see `QuickSlips.Auth`)."
+  defdelegate signed_in?(scope), to: QuickSlips.Auth
 
   @doc "Two letters for an avatar: from the name when there is one, else from the email."
   def initials(user) do

@@ -7,7 +7,7 @@ defmodule QuickSlips.Documents do
   alias QuickSlips.Repo
 
   alias QuickSlips.Documents.Document
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
 
   # Nobody needs more in their history than this, and it keeps one account from filling the database.
   # When a new document goes over the limit, the oldest ones are deleted.
@@ -23,14 +23,14 @@ defmodule QuickSlips.Documents do
     * {:deleted, %Document{}}
 
   """
-  def subscribe_documents(%Scope{} = scope) do
-    key = scope.user.id
+  def subscribe_documents(scope) do
+    key = Auth.user_id!(scope)
 
     Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{key}:documents")
   end
 
-  defp broadcast_document(%Scope{} = scope, message) do
-    key = scope.user.id
+  defp broadcast_document(scope, message) do
+    key = Auth.user_id!(scope)
 
     Phoenix.PubSub.broadcast(QuickSlips.PubSub, "user:#{key}:documents", message)
   end
@@ -46,9 +46,9 @@ defmodule QuickSlips.Documents do
       [%Document{}, ...]
 
   """
-  def list_documents(%Scope{} = scope, opts \\ []) do
+  def list_documents(scope, opts \\ []) do
     Document
-    |> where(user_id: ^scope.user.id)
+    |> where(user_id: ^Auth.user_id!(scope))
     |> search(Keyword.get(opts, :search))
     |> order_by([d], desc: d.inserted_at, desc: d.id)
     |> limit(^Keyword.get(opts, :limit, @max_per_user))
@@ -64,12 +64,14 @@ defmodule QuickSlips.Documents do
   end
 
   @doc "How many documents the user made since the first of this month (UTC)."
-  def count_this_month(%Scope{} = scope) do
+  def count_this_month(scope) do
     first_of_month = Date.beginning_of_month(Date.utc_today())
     from_time = DateTime.new!(first_of_month, ~T[00:00:00], "Etc/UTC")
 
     Repo.aggregate(
-      from(d in Document, where: d.user_id == ^scope.user.id and d.inserted_at >= ^from_time),
+      from(d in Document,
+        where: d.user_id == ^Auth.user_id!(scope) and d.inserted_at >= ^from_time
+      ),
       :count
     )
   end
@@ -88,18 +90,18 @@ defmodule QuickSlips.Documents do
       ** (Ecto.NoResultsError)
 
   """
-  def get_document!(%Scope{} = scope, id) do
-    Repo.get_by!(Document, id: id, user_id: scope.user.id)
+  def get_document!(scope, id) do
+    Repo.get_by!(Document, id: id, user_id: Auth.user_id!(scope))
   end
 
   @doc """
   The document of the user with this id, made with the template `slug`, or `nil`. It prefills the form of
   "edit and regenerate", so a missing or foreign document just means the form starts empty.
   """
-  def get_document_for_template(%Scope{} = scope, id, slug) do
+  def get_document_for_template(scope, id, slug) do
     case Ecto.Type.cast(:id, id) do
       {:ok, id} when is_integer(id) ->
-        Repo.get_by(Document, id: id, user_id: scope.user.id, slug: slug)
+        Repo.get_by(Document, id: id, user_id: Auth.user_id!(scope), slug: slug)
 
       _no_id ->
         nil
@@ -122,7 +124,7 @@ defmodule QuickSlips.Documents do
 
   """
   def create_document(
-        %Scope{} = scope,
+        scope,
         attrs,
         business \\ nil,
         signature \\ nil,
@@ -143,16 +145,16 @@ defmodule QuickSlips.Documents do
     end
   end
 
-  defp delete_oldest(%Scope{} = scope) do
+  defp delete_oldest(scope) do
     keep =
       from d in Document,
-        where: d.user_id == ^scope.user.id,
+        where: d.user_id == ^Auth.user_id!(scope),
         order_by: [desc: d.inserted_at, desc: d.id],
         limit: @max_per_user,
         select: d.id
 
     Repo.delete_all(
-      from d in Document, where: d.user_id == ^scope.user.id and d.id not in subquery(keep)
+      from d in Document, where: d.user_id == ^Auth.user_id!(scope) and d.id not in subquery(keep)
     )
   end
 
@@ -224,8 +226,8 @@ defmodule QuickSlips.Documents do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_document(%Scope{} = scope, %Document{} = document, attrs) do
-    true = document.user_id == scope.user.id
+  def update_document(scope, %Document{} = document, attrs) do
+    true = document.user_id == Auth.user_id!(scope)
 
     with {:ok, document = %Document{}} <-
            document
@@ -248,8 +250,8 @@ defmodule QuickSlips.Documents do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_document(%Scope{} = scope, %Document{} = document) do
-    true = document.user_id == scope.user.id
+  def delete_document(scope, %Document{} = document) do
+    true = document.user_id == Auth.user_id!(scope)
 
     with {:ok, document = %Document{}} <-
            Repo.delete(document) do
@@ -267,8 +269,8 @@ defmodule QuickSlips.Documents do
       %Ecto.Changeset{data: %Document{}}
 
   """
-  def change_document(%Scope{} = scope, %Document{} = document, attrs \\ %{}) do
-    true = document.user_id == scope.user.id
+  def change_document(scope, %Document{} = document, attrs \\ %{}) do
+    true = document.user_id == Auth.user_id!(scope)
 
     Document.changeset(document, attrs, scope)
   end

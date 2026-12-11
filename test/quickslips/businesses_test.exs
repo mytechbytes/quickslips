@@ -39,7 +39,7 @@ defmodule QuickSlips.BusinessesTest do
       assert business.name == "some name"
       assert business.address == "some address"
       assert business.gstin == "29ABCDE1234F1Z5"
-      assert business.user_id == scope.user.id
+      assert business.user_id == QuickSlips.Auth.user_id(scope)
     end
 
     test "create_business/2 with invalid data returns error changeset" do
@@ -119,7 +119,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "create_business/3 keeps the stored logo path" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
 
       assert {:ok, %Business{logo_path: ^logo, signature_id: nil}} =
                Businesses.create_business(scope, @valid_attrs, %{logo_path: logo})
@@ -144,8 +144,8 @@ defmodule QuickSlips.BusinessesTest do
 
     test "update_business/4 with a new image deletes the old file" do
       scope = user_scope_fixture()
-      old = stored_image(scope.user.id)
-      new = stored_image(scope.user.id, jpg_bytes())
+      old = stored_image(QuickSlips.Auth.user_id(scope))
+      new = stored_image(QuickSlips.Auth.user_id(scope), jpg_bytes())
       business = business_fixture(scope, %{}, %{logo_path: old})
 
       assert {:ok, %Business{logo_path: ^new}} =
@@ -157,7 +157,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "update_business/3 without images keeps the ones it has" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
       business = business_fixture(scope, %{}, %{logo_path: logo})
 
       assert {:ok, %Business{logo_path: ^logo}} =
@@ -168,7 +168,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "remove_image/3 clears the logo and deletes the file" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
       business = business_fixture(scope, %{}, %{logo_path: logo})
 
       assert {:ok, %Business{logo_path: nil}} = Businesses.remove_image(scope, business, :logo)
@@ -186,7 +186,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "delete_business/2 deletes the logo, and keeps the signatures of the user" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
       signature = signature_fixture(scope)
       business = business_fixture(scope, %{signature_id: signature.id}, %{logo_path: logo})
 
@@ -199,7 +199,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "render_assets/2 names the pictures and says where their files are" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
       signature = signature_fixture(scope, %{}, jpg_bytes())
       business = business_fixture(scope, %{}, %{logo_path: logo})
 
@@ -227,7 +227,7 @@ defmodule QuickSlips.BusinessesTest do
 
     test "render_assets/2 leaves out a picture that is not there" do
       scope = user_scope_fixture()
-      logo = stored_image(scope.user.id)
+      logo = stored_image(QuickSlips.Auth.user_id(scope))
       signature = signature_fixture(scope)
       File.rm!(Uploads.path(signature.path))
 
@@ -365,7 +365,7 @@ defmodule QuickSlips.BusinessesTest do
       assert {:ok, %Business{logo_path: nil} = business, :created} =
                Businesses.save_details(scope, stolen)
 
-      assert business.user_id == scope.user.id
+      assert business.user_id == QuickSlips.Auth.user_id(scope)
     end
 
     test "needs a name" do

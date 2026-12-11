@@ -2,6 +2,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
   use QuickSlipsWeb, :live_view
 
   alias QuickSlips.Accounts
+  alias QuickSlips.Auth
   alias QuickSlips.AuthLimits
   alias QuickSlipsWeb.AuthMessages
   alias QuickSlipsWeb.ClientSession
@@ -13,10 +14,12 @@ defmodule QuickSlipsWeb.UserLive.Login do
     <Layouts.app flash={@flash} current_scope={@current_scope} locale={@locale}>
       <.auth_card
         title={
-          if @current_scope, do: gettext("Confirm it is you"), else: gettext("Log in to QuickSlips")
+          if signed_in?(@current_scope),
+            do: gettext("Confirm it is you"),
+            else: gettext("Log in to QuickSlips")
         }
         subtitle={
-          if @current_scope,
+          if signed_in?(@current_scope),
             do: gettext("You need to reauthenticate to perform sensitive actions on your account."),
             else: gettext("Welcome back.")
         }
@@ -41,7 +44,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
               phx-trigger-action={@trigger_submit}
             >
               <.input
-                readonly={!!@current_scope}
+                readonly={signed_in?(@current_scope)}
                 field={f[:email]}
                 type="email"
                 label={gettext("Email address")}
@@ -81,7 +84,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
               phx-submit="submit_magic"
             >
               <.input
-                readonly={!!@current_scope}
+                readonly={signed_in?(@current_scope)}
                 field={f[:email]}
                 type="email"
                 label={gettext("Email address")}
@@ -111,7 +114,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
           </div>
         </div>
 
-        <:footer :if={!@current_scope}>
+        <:footer :if={!signed_in?(@current_scope)}>
           {gettext("New here?")}
           <.link
             navigate={~p"/users/register"}
@@ -129,7 +132,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
   def mount(_params, session, socket) do
     email =
       Phoenix.Flash.get(socket.assigns.flash, :email) ||
-        get_in(socket.assigns, [:current_scope, Access.key(:user), Access.key(:email)])
+        email_of(Auth.user(socket.assigns[:current_scope]))
 
     form = to_form(%{"email" => email}, as: "user")
 
@@ -181,6 +184,9 @@ defmodule QuickSlipsWeb.UserLive.Login do
          socket |> put_flash(:error, AuthMessages.too_many_mails()) |> TurnstileCheck.renew()}
     end
   end
+
+  defp email_of(%{email: email}), do: email
+  defp email_of(nil), do: nil
 
   defp local_mail_adapter? do
     Application.get_env(:quickslips, QuickSlips.Mailer)[:adapter] == Swoosh.Adapters.Local

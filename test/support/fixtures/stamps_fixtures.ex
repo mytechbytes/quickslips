@@ -12,7 +12,10 @@ defmodule QuickSlips.StampsFixtures do
   """
   def stamp_fixture(scope, attrs \\ %{}, bytes \\ png_bytes()) do
     attrs = Enum.into(attrs, %{name: "Stamp #{System.unique_integer([:positive])}"})
-    folder = Path.join(QuickSlips.Uploads.root(), Integer.to_string(scope.user.id))
+
+    folder =
+      Path.join(QuickSlips.Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)))
+
     ExUnit.Callbacks.on_exit(fn -> File.rm_rf(folder) end)
 
     {:ok, stamp} = QuickSlips.Stamps.create_stamp(scope, attrs, tmp_file(bytes))

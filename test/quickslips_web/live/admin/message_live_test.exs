@@ -8,7 +8,6 @@ defmodule QuickSlipsWeb.Admin.MessageLiveTest do
   import QuickSlips.SiteHelpers
   import QuickSlips.TaskHelpers
 
-  alias QuickSlips.Accounts.Scope
   alias QuickSlips.Contact
   alias QuickSlips.Contact.Message
   alias QuickSlips.Repo
@@ -34,7 +33,7 @@ defmodule QuickSlipsWeb.Admin.MessageLiveTest do
 
   defp make_admin(%{user: user}) do
     put_admin_emails([String.downcase(user.email)])
-    %{scope: Scope.for_user(user)}
+    %{scope: user_scope_fixture(user)}
   end
 
   describe "who can open them" do

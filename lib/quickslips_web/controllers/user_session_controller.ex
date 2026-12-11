@@ -1,6 +1,7 @@
 defmodule QuickSlipsWeb.UserSessionController do
   use QuickSlipsWeb, :controller
 
+  alias QuickSlips.Auth
   alias QuickSlips.Accounts
   alias QuickSlips.AuthLimits
   alias QuickSlips.ClientIp
@@ -120,7 +121,7 @@ defmodule QuickSlipsWeb.UserSessionController do
   end
 
   def update_password(conn, %{"user" => user_params} = params) do
-    user = conn.assigns.current_scope.user
+    user = Auth.user(conn.assigns.current_scope)
     true = Accounts.sudo_mode?(user)
     {:ok, {_user, expired_tokens}} = Accounts.update_user_password(user, user_params)
 

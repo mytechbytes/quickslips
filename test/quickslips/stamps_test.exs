@@ -12,13 +12,14 @@ defmodule QuickSlips.StampsTest do
 
   # Everything a user stored, so a test can tell whether a file was kept or thrown away.
   defp stored_files(scope) do
-    Path.join([Uploads.root(), Integer.to_string(scope.user.id), "*"]) |> Path.wildcard()
+    Path.join([Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)), "*"])
+    |> Path.wildcard()
   end
 
   setup do
     scope = user_scope_fixture()
     # The folder of the user is removed when the test ends, whichever files it holds.
-    folder = Path.join(Uploads.root(), Integer.to_string(scope.user.id))
+    folder = Path.join(Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)))
     on_exit(fn -> File.rm_rf(folder) end)
     %{scope: scope}
   end
@@ -29,8 +30,8 @@ defmodule QuickSlips.StampsTest do
                Stamps.create_stamp(scope, %{name: "Owner"}, tmp_file(png_bytes()))
 
       assert stamp.name == "Owner"
-      assert stamp.user_id == scope.user.id
-      assert stamp.path =~ ~r/^#{scope.user.id}\/[a-f0-9]{16}\.png$/
+      assert stamp.user_id == QuickSlips.Auth.user_id(scope)
+      assert stamp.path =~ ~r/^#{QuickSlips.Auth.user_id(scope)}\/[a-f0-9]{16}\.png$/
       assert File.read!(Uploads.path(stamp.path)) == png_bytes()
     end
 
@@ -191,7 +192,7 @@ defmodule QuickSlips.StampsTest do
 
     test "deleting a user takes the stamps along", %{scope: scope} do
       stamp_fixture(scope)
-      Repo.delete!(scope.user)
+      Repo.delete!(QuickSlips.Auth.user(scope))
 
       assert Repo.aggregate(Stamp, :count) == 0
     end

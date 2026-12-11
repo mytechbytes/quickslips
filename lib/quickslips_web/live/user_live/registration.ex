@@ -82,12 +82,15 @@ defmodule QuickSlipsWeb.UserLive.Registration do
   end
 
   @impl true
-  def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket)
-      when not is_nil(user) do
-    {:ok, redirect(socket, to: QuickSlipsWeb.UserAuth.signed_in_path(socket))}
+  def mount(_params, session, socket) do
+    if QuickSlips.Auth.signed_in?(socket.assigns[:current_scope]) do
+      {:ok, redirect(socket, to: QuickSlipsWeb.UserAuth.signed_in_path(socket))}
+    else
+      mount_form(session, socket)
+    end
   end
 
-  def mount(_params, session, socket) do
+  defp mount_form(session, socket) do
     # changeset = Accounts.change_user_email(%User{}, %{}, validate_unique: false)
     changeset =
       Accounts.change_user_registration(%User{}, %{},

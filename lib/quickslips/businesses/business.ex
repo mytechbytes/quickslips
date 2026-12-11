@@ -31,7 +31,7 @@ defmodule QuickSlips.Businesses.Business do
     business
     |> cast(attrs, [:name, :address, :gstin, :signature_id])
     |> validate_required([:name])
-    |> put_change(:user_id, user_scope.user.id)
+    |> put_change(:user_id, QuickSlips.Auth.user_id!(user_scope))
     |> update_change(:gstin, fn
       nil -> nil
       gstin -> gstin |> String.trim() |> String.upcase()

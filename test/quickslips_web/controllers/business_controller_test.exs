@@ -105,7 +105,7 @@ defmodule QuickSlipsWeb.BusinessControllerTest do
                conn |> post(~p"/api/businesses", params) |> json_response(200)
 
       assert [%{user_id: user_id, logo_path: nil}] = Businesses.list_businesses(scope)
-      assert user_id == scope.user.id
+      assert user_id == QuickSlips.Auth.user_id(scope)
       assert Businesses.list_businesses(other) == []
     end
   end

@@ -10,6 +10,7 @@ defmodule QuickSlipsWeb.SignatureLive.Index do
 
   import QuickSlipsWeb.ImageComponents
 
+  alias QuickSlips.Auth
   alias QuickSlips.Signatures
   alias QuickSlips.Signatures.Signature
   alias QuickSlips.Uploads
@@ -100,7 +101,7 @@ defmodule QuickSlipsWeb.SignatureLive.Index do
      |> load_signatures()}
   end
 
-  defp new_signature(scope), do: %Signature{user_id: scope.user.id}
+  defp new_signature(scope), do: %Signature{user_id: Auth.user_id!(scope)}
 
   defp assign_form(socket, params) do
     scope = socket.assigns.current_scope

@@ -7,7 +7,7 @@ defmodule QuickSlips.AccountsFixtures do
   import Ecto.Query
 
   alias QuickSlips.Accounts
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.AuthTestHelpers
 
   def unique_user_email, do: "user#{System.unique_integer()}@example.com"
   # Must satisfy the rules in User.password_changeset/3: length, one lower case,
@@ -22,23 +22,10 @@ defmodule QuickSlips.AccountsFixtures do
     })
   end
 
-  def unconfirmed_user_fixture(attrs \\ %{}) do
-    {:ok, user} =
-      attrs
-      |> valid_user_attributes()
-      |> Accounts.register_user()
+  # How a user is made lives in QuickSlips.AuthTestHelpers, the one file to change when the sign-in library changes.
+  def unconfirmed_user_fixture(attrs \\ %{}), do: AuthTestHelpers.unconfirmed_user(attrs)
 
-    user
-  end
-
-  # Users registered with a password cannot be confirmed through a bare magic
-  # link (see Accounts.login_user_by_magic_link/1), so confirm them directly.
-  def user_fixture(attrs \\ %{}) do
-    attrs
-    |> unconfirmed_user_fixture()
-    |> QuickSlips.Accounts.User.confirm_changeset()
-    |> QuickSlips.Repo.update!()
-  end
+  def user_fixture(attrs \\ %{}), do: AuthTestHelpers.confirmed_user(attrs)
 
   # An unconfirmed user with no password, the shape a social login would create.
   def unconfirmed_passwordless_user_fixture do
@@ -51,7 +38,7 @@ defmodule QuickSlips.AccountsFixtures do
   end
 
   def user_scope_fixture(user) do
-    Scope.for_user(user)
+    AuthTestHelpers.scope_for(user)
   end
 
   def set_password(user) do

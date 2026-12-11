@@ -8,7 +8,6 @@ defmodule QuickSlips.ContactTest do
   import QuickSlips.SiteHelpers
   import QuickSlips.TaskHelpers
 
-  alias QuickSlips.Accounts.Scope
   alias QuickSlips.Contact
   alias QuickSlips.Contact.Message
   alias QuickSlips.Locales
@@ -98,7 +97,7 @@ defmodule QuickSlips.ContactTest do
   defp admin_scope do
     user = user_fixture()
     put_admin_emails([String.downcase(user.email)])
-    Scope.for_user(user)
+    user_scope_fixture(user)
   end
 
   describe "review/1" do
@@ -844,7 +843,7 @@ defmodule QuickSlips.ContactTest do
       saved = submit!()
       user = user_fixture()
       put_admin_emails(["somebody.else@example.org"])
-      scope = Scope.for_user(user)
+      scope = user_scope_fixture(user)
 
       for call <- [
             fn -> Contact.list_messages(scope) end,
@@ -864,7 +863,7 @@ defmodule QuickSlips.ContactTest do
       user = unconfirmed_user_fixture()
       put_admin_emails([String.downcase(user.email)])
 
-      assert_raise ArgumentError, fn -> Contact.list_messages(Scope.for_user(user)) end
+      assert_raise ArgumentError, fn -> Contact.list_messages(user_scope_fixture(user)) end
     end
   end
 end

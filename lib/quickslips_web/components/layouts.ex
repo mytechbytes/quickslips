@@ -581,9 +581,9 @@ defmodule QuickSlipsWeb.Layouts do
   defp app_shell(assigns) do
     assigns =
       assigns
-      |> assign(:user, assigns.current_scope.user)
+      |> assign(:user, QuickSlips.Auth.user(assigns.current_scope))
       |> assign(:contact?, QuickSlips.Contact.available?())
-      |> assign(:admin?, QuickSlips.Accounts.admin?(assigns.current_scope.user))
+      |> assign(:admin?, QuickSlips.Accounts.admin?(QuickSlips.Auth.user(assigns.current_scope)))
 
     ~H"""
     <div class="flex min-h-screen flex-col">

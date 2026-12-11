@@ -7,6 +7,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
   on_mount {QuickSlipsWeb.UserAuth, :require_sudo_mode}
 
   alias QuickSlips.Accounts
+  alias QuickSlips.Auth
 
   @impl true
   def render(assigns) do
@@ -90,7 +91,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
   @impl true
   def mount(%{"token" => token}, _session, socket) do
     socket =
-      case Accounts.update_user_email(socket.assigns.current_scope.user, token) do
+      case Accounts.update_user_email(Auth.user(socket.assigns.current_scope), token) do
         {:ok, _user} ->
           put_flash(socket, :info, "Email changed successfully.")
 
@@ -102,7 +103,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
   end
 
   def mount(_params, _session, socket) do
-    user = socket.assigns.current_scope.user
+    user = Auth.user(socket.assigns.current_scope)
     email_changeset = Accounts.change_user_email(user, %{}, validate_unique: false)
     password_changeset = Accounts.change_user_password(user, %{}, hash_password: false)
 
@@ -122,7 +123,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
     %{"user" => user_params} = params
 
     email_form =
-      socket.assigns.current_scope.user
+      Auth.user(socket.assigns.current_scope)
       |> Accounts.change_user_email(user_params, validate_unique: false)
       |> Map.put(:action, :validate)
       |> to_form()
@@ -132,7 +133,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
 
   def handle_event("update_email", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
+    user = Auth.user(socket.assigns.current_scope)
     true = Accounts.sudo_mode?(user)
 
     case Accounts.change_user_email(user, user_params) do
@@ -156,7 +157,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
     %{"user" => user_params} = params
 
     password_form =
-      socket.assigns.current_scope.user
+      Auth.user(socket.assigns.current_scope)
       |> Accounts.change_user_password(user_params, hash_password: false)
       |> Map.put(:action, :validate)
       |> to_form()
@@ -166,7 +167,7 @@ defmodule QuickSlipsWeb.UserLive.Settings do
 
   def handle_event("update_password", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
+    user = Auth.user(socket.assigns.current_scope)
     true = Accounts.sudo_mode?(user)
 
     case Accounts.change_user_password(user, user_params) do

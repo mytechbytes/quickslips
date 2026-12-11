@@ -33,7 +33,7 @@ defmodule QuickSlips.Documents.Document do
     |> validate_required([:slug, :template, :title, :data, :language])
     |> validate_inclusion(:language, QuickSlips.Locales.languages())
     |> validate_length(:title, max: 255)
-    |> put_change(:user_id, user_scope.user.id)
+    |> put_change(:user_id, QuickSlips.Auth.user_id!(user_scope))
   end
 
   @doc """
