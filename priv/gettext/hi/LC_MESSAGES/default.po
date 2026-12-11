@@ -11,20 +11,15 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: lib/quickslips_web/live/template_live.ex:227
+#: lib/quickslips_web/live/template_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "%{remaining} of %{limit} downloads left today"
 msgstr "आज %{limit} में से %{remaining} डाउनलोड बचे हैं"
 
-#: lib/quickslips_web/live/template_live.ex:222
+#: lib/quickslips_web/live/template_live.ex:225
 #, elixir-autogen, elixir-format
 msgid "%{remaining} of %{limit} free downloads left today"
 msgstr "आज %{limit} में से %{remaining} मुफ़्त डाउनलोड बचे हैं"
-
-#: lib/quickslips_web/live/user_live/registration.ex:38
-#, elixir-autogen, elixir-format
-msgid "6 to 72 characters, with a lower-case letter, an upper-case letter and a number or symbol."
-msgstr "6 से 72 अक्षर; इनमें एक छोटा अक्षर (a), एक बड़ा अक्षर (A) और एक अंक या चिह्न ज़रूर हो।"
 
 #: lib/quickslips_web/components/core_components.ex:512
 #, elixir-autogen, elixir-format
@@ -36,7 +31,7 @@ msgstr "कार्रवाइयाँ"
 msgid "All"
 msgstr "सभी"
 
-#: lib/quickslips_web/live/user_live/registration.ex:71
+#: lib/quickslips_web/live/user_live/registration.ex:61
 #, elixir-autogen, elixir-format
 msgid "Already have an account?"
 msgstr "पहले से खाता है?"
@@ -47,7 +42,7 @@ msgstr "पहले से खाता है?"
 msgid "Attempting to reconnect"
 msgstr "फिर से जुड़ने की कोशिश हो रही है"
 
-#: lib/quickslips/mail.ex:97
+#: lib/quickslips/mail.ex:106
 #: lib/quickslips_web/live/home_live.ex:93
 #, elixir-autogen, elixir-format
 msgid "Bills and receipts, ready in seconds"
@@ -58,7 +53,7 @@ msgstr "बिल और रसीदें, कुछ ही सेकंड �
 msgid "Categories"
 msgstr "श्रेणियाँ"
 
-#: lib/quickslips_web/live/template_live.ex:281
+#: lib/quickslips_web/live/template_live.ex:284
 #, elixir-autogen, elixir-format
 msgid "Choose a saved business…"
 msgstr "सहेजा हुआ व्यवसाय चुनें…"
@@ -68,33 +63,12 @@ msgstr "सहेजा हुआ व्यवसाय चुनें…"
 msgid "Close menu"
 msgstr "मेन्यू बंद करें"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:39
-#, elixir-autogen, elixir-format
-msgid "Confirm and log in only this time"
-msgstr "पक्का करें और सिर्फ़ इस बार लॉग इन करें"
-
-#: lib/quickslips_web/live/user_live/confirmation.ex:36
-#, elixir-autogen, elixir-format
-msgid "Confirm and stay logged in"
-msgstr "पक्का करें और लॉग इन रहें"
-
-#: lib/quickslips_web/live/user_live/login.ex:16
-#, elixir-autogen, elixir-format
-msgid "Confirm it is you"
-msgstr "पुष्टि करें कि यह आप हैं"
-
-#: lib/quickslips_web/live/user_live/registration.ex:47
-#, elixir-autogen, elixir-format
-msgid "Confirm password"
-msgstr "पासवर्ड दोबारा डालें"
-
-#: lib/quickslips_web/live/user_live/confirmation.ex:33
-#: lib/quickslips_web/live/user_live/confirmation.ex:38
+#: lib/quickslips_web/live/user_live/confirmation.ex:22
 #, elixir-autogen, elixir-format
 msgid "Confirming..."
 msgstr "पुष्टि हो रही है..."
 
-#: lib/quickslips_web/components/ui.ex:374
+#: lib/quickslips_web/components/ui.ex:380
 #, elixir-autogen, elixir-format
 msgid "Continue with Google"
 msgstr "Google से जारी रखें"
@@ -106,22 +80,22 @@ msgstr "Google से जारी रखें"
 msgid "Create bills and receipts as PDF in seconds."
 msgstr "बिल और रसीदें कुछ ही सेकंड में PDF के रूप में बनाएं।"
 
-#: lib/quickslips_web/live/user_live/registration.ex:16
+#: lib/quickslips_web/live/user_live/registration.ex:19
 #, elixir-autogen, elixir-format
 msgid "Create your account"
 msgstr "अपना खाता बनाएं"
 
-#: lib/quickslips_web/live/user_live/registration.ex:56
+#: lib/quickslips_web/live/user_live/registration.ex:46
 #, elixir-autogen, elixir-format
 msgid "Creating account..."
 msgstr "खाता बन रहा है..."
 
-#: lib/quickslips_web/live/template_live.ex:233
+#: lib/quickslips_web/live/template_live.ex:236
 #, elixir-autogen, elixir-format
 msgid "Creating your PDF…"
 msgstr "आपका PDF बन रहा है…"
 
-#: lib/quickslips_web/components/ui.ex:572
+#: lib/quickslips_web/components/ui.ex:578
 #, elixir-autogen, elixir-format
 msgid "Dark"
 msgstr "डार्क"
@@ -132,7 +106,7 @@ msgstr "डार्क"
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
-#: lib/quickslips_web/live/template_live.ex:242
+#: lib/quickslips_web/live/template_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Document preview"
 msgstr "दस्तावेज़ का प्रीव्यू"
@@ -149,96 +123,81 @@ msgstr "दस्तावेज़"
 msgid "Download PDF"
 msgstr "PDF डाउनलोड करें"
 
-#: lib/quickslips_web/live/template_live.ex:234
+#: lib/quickslips_web/live/template_live.ex:237
 #, elixir-autogen, elixir-format
 msgid "Downloaded."
 msgstr "डाउनलोड हो गया।"
 
-#: lib/quickslips_web/live/user_live/login.ex:47
-#: lib/quickslips_web/live/user_live/login.ex:87
-#: lib/quickslips_web/live/user_live/registration.ex:23
+#: lib/quickslips_web/live/user_live/login.ex:43
+#: lib/quickslips_web/live/user_live/login.ex:80
+#: lib/quickslips_web/live/user_live/registration.ex:26
 #, elixir-autogen, elixir-format
 msgid "Email address"
 msgstr "ईमेल पता"
 
-#: lib/quickslips_web/live/user_live/login.ex:75
+#: lib/quickslips_web/live/user_live/login.ex:69
 #, elixir-autogen, elixir-format
 msgid "Email link"
 msgstr "ईमेल लिंक"
 
-#: lib/quickslips_web/live/user_live/login.ex:94
+#: lib/quickslips_web/live/user_live/login.ex:87
 #, elixir-autogen, elixir-format
 msgid "Email me a link"
 msgstr "मुझे लिंक ईमेल करें"
 
-#: lib/quickslips_web/live/template_live.ex:282
+#: lib/quickslips_web/live/template_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Fill from a saved business"
 msgstr "सहेजे हुए व्यवसाय से भरें"
-
-#: lib/quickslips_web/live/user_live/login.ex:60
-#, elixir-autogen, elixir-format
-msgid "Forgot it? Use the Email link tab, then set a new password in Settings."
-msgstr "भूल गए? \"ईमेल लिंक\" टैब से लॉग इन करें, फिर सेटिंग्स में नया पासवर्ड बनाएं।"
 
 #: lib/quickslips_web/live/home_live.ex:24
 #, elixir-autogen, elixir-format
 msgid "Free bill and receipt generator"
 msgstr "मुफ़्त बिल और रसीद जनरेटर"
 
-#: lib/quickslips_web/live/user_live/registration.ex:17
+#: lib/quickslips_web/live/user_live/registration.ex:20
 #, elixir-autogen, elixir-format
 msgid "Free to start. You will confirm your email next."
 msgstr "शुरू करना मुफ़्त है। अगले चरण में आप अपना ईमेल पक्का करेंगे।"
 
-#: lib/quickslips_web/controllers/auth_controller.ex:72
-#, elixir-autogen, elixir-format
-msgid "Google says that email address isn't verified."
-msgstr "Google के अनुसार यह ईमेल पता सत्यापित नहीं है।"
-
-#: lib/quickslips_web/controllers/auth_controller.ex:67
-#, elixir-autogen, elixir-format
-msgid "Google sign-in didn't complete. Please try again."
-msgstr "Google से साइन-इन पूरा नहीं हुआ। कृपया फिर कोशिश करें।"
-
-#: lib/quickslips_web/components/ui.ex:604
+#: lib/quickslips_web/components/ui.ex:610
 #, elixir-autogen, elixir-format
 msgid "India"
 msgstr "भारत"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:116
+#: lib/quickslips_web/controllers/user_session_controller.ex:52
+#: lib/quickslips_web/controllers/user_session_controller.ex:76
 #, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr "ईमेल या पासवर्ड गलत है"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:66
+#: lib/quickslips_web/live/user_live/magic_link.ex:34
 #, elixir-autogen, elixir-format
 msgid "Keep me logged in on this device"
 msgstr "इस डिवाइस पर मुझे लॉग इन रखें"
 
-#: lib/quickslips_web/components/ui.ex:571
+#: lib/quickslips_web/components/ui.ex:577
 #, elixir-autogen, elixir-format
 msgid "Light"
 msgstr "लाइट"
 
-#: lib/quickslips/accounts/user_notifier.ex:104
+#: lib/quickslips/emails/letters.ex:71
 #: lib/quickslips_web/components/layouts.ex:165
 #: lib/quickslips_web/components/layouts.ex:218
 #: lib/quickslips_web/live/home_live.ex:151
 #: lib/quickslips_web/live/template_live.html.heex:635
-#: lib/quickslips_web/live/user_live/confirmation.ex:57
-#: lib/quickslips_web/live/user_live/login.ex:138
-#: lib/quickslips_web/live/user_live/registration.ex:76
+#: lib/quickslips_web/live/user_live/login.ex:128
+#: lib/quickslips_web/live/user_live/registration.ex:66
 #, elixir-autogen, elixir-format
 msgid "Log in"
 msgstr "लॉग इन"
 
-#: lib/quickslips_web/live/user_live/login.ex:69
+#: lib/quickslips_web/live/user_live/login.ex:63
 #, elixir-autogen, elixir-format
 msgid "Log in and stay logged in"
 msgstr "लॉग इन करें और लॉग इन रहें"
 
-#: lib/quickslips_web/live/user_live/login.ex:71
+#: lib/quickslips_web/live/user_live/login.ex:65
 #, elixir-autogen, elixir-format
 msgid "Log in only this time"
 msgstr "सिर्फ़ इस बार लॉग इन करें"
@@ -248,36 +207,35 @@ msgstr "सिर्फ़ इस बार लॉग इन करें"
 msgid "Log in or sign up to make more documents."
 msgstr "और दस्तावेज़ बनाने के लिए लॉग इन या साइन अप करें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:97
-#: lib/quickslips_web/live/user_live/login.ex:16
+#: lib/quickslips/emails/letters.ex:64
+#: lib/quickslips_web/live/user_live/login.ex:18
 #, elixir-autogen, elixir-format
 msgid "Log in to QuickSlips"
 msgstr "QuickSlips में लॉग इन करें"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:69
+#: lib/quickslips_web/live/user_live/magic_link.ex:37
 #, elixir-autogen, elixir-format
 msgid "Log me in only this time"
 msgstr "मुझे सिर्फ़ इस बार लॉग इन करें"
 
 #: lib/quickslips_web/components/layouts.ex:675
-#: lib/quickslips_web/components/ui.ex:873
+#: lib/quickslips_web/components/ui.ex:879
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr "लॉग आउट"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:137
+#: lib/quickslips_web/controllers/user_session_controller.ex:82
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr "आप लॉग आउट हो गए हैं।"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:56
-#: lib/quickslips_web/live/user_live/confirmation.ex:63
-#: lib/quickslips_web/live/user_live/confirmation.ex:68
+#: lib/quickslips_web/live/user_live/magic_link.ex:31
+#: lib/quickslips_web/live/user_live/magic_link.ex:36
 #, elixir-autogen, elixir-format
 msgid "Logging in..."
 msgstr "लॉग इन हो रहा है..."
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:98
+#: lib/quickslips_web/live/user_live/magic_link.ex:61
 #, elixir-autogen, elixir-format
 msgid "Magic link is invalid or it has expired."
 msgstr "यह लिंक मान्य नहीं है या इसकी समय-सीमा समाप्त हो गई है।"
@@ -302,7 +260,7 @@ msgstr "दिन में 2 से ज़्यादा डाउनलोड
 msgid "New document"
 msgstr "नया दस्तावेज़"
 
-#: lib/quickslips_web/live/user_live/login.ex:115
+#: lib/quickslips_web/live/user_live/login.ex:108
 #, elixir-autogen, elixir-format
 msgid "New here?"
 msgstr "यहाँ नए हैं?"
@@ -318,27 +276,22 @@ msgstr "आपकी खोज से कोई टेम्पलेट नह�
 msgid "Open main menu"
 msgstr "मुख्य मेन्यू खोलें"
 
-#: lib/quickslips_web/components/ui.ex:851
+#: lib/quickslips_web/components/ui.ex:857
 #, elixir-autogen, elixir-format
 msgid "Open user menu"
 msgstr "यूज़र मेन्यू खोलें"
 
-#: lib/quickslips_web/live/user_live/login.ex:34
-#: lib/quickslips_web/live/user_live/login.ex:56
-#: lib/quickslips_web/live/user_live/registration.ex:33
+#: lib/quickslips_web/live/user_live/login.ex:31
+#: lib/quickslips_web/live/user_live/login.ex:52
+#: lib/quickslips_web/live/user_live/registration.ex:36
 #, elixir-autogen, elixir-format
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:132
+#: lib/quickslips_web/controllers/user_settings_controller.ex:20
 #, elixir-autogen, elixir-format
 msgid "Password updated successfully!"
 msgstr "पासवर्ड बदल गया!"
-
-#: lib/quickslips_web/live/user_live/confirmation.ex:25
-#, elixir-autogen, elixir-format
-msgid "Password you chose at sign-up"
-msgstr "साइन अप के समय चुना गया पासवर्ड"
 
 #: lib/quickslips_web/live/home_live.ex:96
 #, elixir-autogen, elixir-format
@@ -350,12 +303,12 @@ msgstr "टेम्पलेट चुनें, फ़ॉर्म भरे�
 msgid "Pick one to start a new document."
 msgstr "नया दस्तावेज़ शुरू करने के लिए एक चुनें।"
 
-#: lib/quickslips_web/live/template_live.ex:235
+#: lib/quickslips_web/live/template_live.ex:238
 #, elixir-autogen, elixir-format
 msgid "Please fix the highlighted fields."
 msgstr "कृपया चिह्नित फ़ील्ड ठीक करें।"
 
-#: lib/quickslips_web/live/template_live.ex:241
+#: lib/quickslips_web/live/template_live.ex:244
 #, elixir-autogen, elixir-format
 msgid "Preview could not be rendered."
 msgstr "प्रीव्यू नहीं बन सका।"
@@ -382,7 +335,7 @@ msgid "Search templates, like fuel or rent"
 msgstr "टेम्पलेट खोजें, जैसे पेट्रोल या किराया"
 
 #: lib/quickslips_web/components/layouts.ex:647
-#: lib/quickslips_web/components/ui.ex:865
+#: lib/quickslips_web/components/ui.ex:871
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -391,9 +344,9 @@ msgstr "सेटिंग्स"
 #: lib/quickslips_web/components/layouts.ex:221
 #: lib/quickslips_web/live/home_live.ex:154
 #: lib/quickslips_web/live/template_live.html.heex:637
-#: lib/quickslips_web/live/user_live/login.ex:120
-#: lib/quickslips_web/live/user_live/registration.ex:57
-#: lib/quickslips_web/live/user_live/registration.ex:100
+#: lib/quickslips_web/live/user_live/login.ex:113
+#: lib/quickslips_web/live/user_live/registration.ex:47
+#: lib/quickslips_web/live/user_live/registration.ex:80
 #, elixir-autogen, elixir-format
 msgid "Sign up"
 msgstr "साइन अप"
@@ -403,17 +356,17 @@ msgstr "साइन अप"
 msgid "Something went wrong!"
 msgstr "कुछ गड़बड़ हो गई!"
 
-#: lib/quickslips_web/live/template_live.ex:239
+#: lib/quickslips_web/live/template_live.ex:242
 #, elixir-autogen, elixir-format
 msgid "Something went wrong. Please try again."
 msgstr "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।"
 
-#: lib/quickslips_web/components/ui.ex:605
+#: lib/quickslips_web/components/ui.ex:611
 #, elixir-autogen, elixir-format
 msgid "Spain"
 msgstr "स्पेन"
 
-#: lib/quickslips_web/components/ui.ex:570
+#: lib/quickslips_web/components/ui.ex:576
 #, elixir-autogen, elixir-format
 msgid "System"
 msgstr "सिस्टम"
@@ -427,17 +380,12 @@ msgstr "सिस्टम"
 msgid "Templates"
 msgstr "टेम्पलेट"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:79
-#, elixir-autogen, elixir-format
-msgid "That link or password is not valid."
-msgstr "वह लिंक या पासवर्ड मान्य नहीं है।"
-
-#: lib/quickslips_web/controllers/user_session_controller.ex:96
+#: lib/quickslips_web/controllers/user_session_controller.ex:29
 #, elixir-autogen, elixir-format
 msgid "The link is invalid or it has expired."
 msgstr "यह लिंक मान्य नहीं है या इसकी समय-सीमा समाप्त हो गई है।"
 
-#: lib/quickslips_web/components/ui.ex:562
+#: lib/quickslips_web/components/ui.ex:568
 #, elixir-autogen, elixir-format
 msgid "Theme"
 msgstr "थीम"
@@ -447,90 +395,59 @@ msgstr "थीम"
 msgid "This page is not available in this language yet. Here are the templates that are."
 msgstr "यह पेज अभी इस भाषा में उपलब्ध नहीं है। जो टेम्पलेट उपलब्ध हैं, वे यहाँ हैं।"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:76
-#, elixir-autogen, elixir-format
-msgid "Tip: If you prefer passwords, you can enable them in the user settings."
-msgstr "सुझाव: अगर आप पासवर्ड पसंद करते हैं, तो उसे यूज़र सेटिंग्स में चालू कर सकते हैं।"
-
-#: lib/quickslips_web/components/ui.ex:607
+#: lib/quickslips_web/components/ui.ex:613
 #, elixir-autogen, elixir-format
 msgid "United Kingdom"
 msgstr "यूनाइटेड किंगडम"
 
-#: lib/quickslips_web/components/ui.ex:606
+#: lib/quickslips_web/components/ui.ex:612
 #, elixir-autogen, elixir-format
 msgid "United States"
 msgstr "संयुक्त राज्य अमेरिका"
 
-#: lib/quickslips_web/live/template_live.ex:240
+#: lib/quickslips_web/live/template_live.ex:243
 #, elixir-autogen, elixir-format
 msgid "Updating preview…"
 msgstr "प्रीव्यू अपडेट हो रहा है…"
-
-#: lib/quickslips_web/controllers/user_session_controller.ex:12
-#, elixir-autogen, elixir-format
-msgid "User confirmed successfully."
-msgstr "खाता सफलतापूर्वक पक्का हो गया।"
 
 #: lib/quickslips_web/components/layouts.ex:847
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr "इंटरनेट नहीं मिल रहा"
 
-#: lib/quickslips_web/controllers/auth_controller.ex:78
-#, elixir-autogen, elixir-format
-msgid "We couldn't sign you in with Google. Please try again."
-msgstr "हम आपको Google से साइन इन नहीं कर सके। कृपया फिर कोशिश करें।"
-
-#: lib/quickslips_web/live/template_live.ex:238
+#: lib/quickslips_web/live/template_live.ex:241
 #, elixir-autogen, elixir-format
 msgid "We couldn't verify your browser. Turn off your ad blocker, or log in."
 msgstr "हम आपके ब्राउज़र की पुष्टि नहीं कर सके। अपना ऐड ब्लॉकर बंद करें, या लॉग इन करें।"
 
-#: lib/quickslips_web/live/user_live/login.ex:91
+#: lib/quickslips_web/live/user_live/login.ex:84
 #, elixir-autogen, elixir-format
 msgid "We email you a link that logs you in. No password needed."
 msgstr "हम आपको एक लिंक ईमेल करेंगे, जिससे आप लॉग इन हो जाएंगे। पासवर्ड की ज़रूरत नहीं।"
 
-#: lib/quickslips_web/live/user_live/confirmation.ex:10
-#: lib/quickslips_web/live/user_live/confirmation.ex:93
+#: lib/quickslips_web/live/user_live/magic_link.ex:17
+#: lib/quickslips_web/live/user_live/magic_link.ex:56
 #, elixir-autogen, elixir-format
 msgid "Welcome"
 msgstr "स्वागत है"
 
-#: lib/quickslips_web/controllers/user_session_controller.ex:25
-#: lib/quickslips_web/controllers/user_session_controller.ex:32
+#: lib/quickslips_web/controllers/user_session_controller.ex:24
+#: lib/quickslips_web/controllers/user_session_controller.ex:62
 #, elixir-autogen, elixir-format
 msgid "Welcome back!"
 msgstr "वापसी पर स्वागत है!"
 
-#: lib/quickslips_web/live/user_live/login.ex:21
+#: lib/quickslips_web/live/user_live/login.ex:19
 #, elixir-autogen, elixir-format
 msgid "Welcome back."
 msgstr "वापसी पर स्वागत है।"
 
-#: lib/quickslips_web/controllers/auth_controller.ex:32
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:35
 #, elixir-autogen, elixir-format
 msgid "Welcome!"
 msgstr "स्वागत है!"
 
-#: lib/quickslips_web/user_auth.ex:231
-#: lib/quickslips_web/user_auth.ex:294
-#, elixir-autogen, elixir-format
-msgid "You must log in to access this page."
-msgstr "इस पेज को देखने के लिए आपको लॉग इन करना होगा।"
-
-#: lib/quickslips_web/user_auth.ex:248
-#, elixir-autogen, elixir-format
-msgid "You must re-authenticate to access this page."
-msgstr "इस पेज को देखने के लिए आपको दोबारा पहचान की पुष्टि करनी होगी।"
-
-#: lib/quickslips_web/live/user_live/login.ex:20
-#, elixir-autogen, elixir-format
-msgid "You need to reauthenticate to perform sensitive actions on your account."
-msgstr "अपने खाते पर संवेदनशील कार्रवाई करने के लिए आपको दोबारा पुष्टि करनी होगी।"
-
-#: lib/quickslips_web/live/template_live.ex:236
+#: lib/quickslips_web/live/template_live.ex:239
 #, elixir-autogen, elixir-format
 msgid "You've used today's free downloads."
 msgstr "आपने आज के मुफ़्त डाउनलोड इस्तेमाल कर लिए हैं।"
@@ -542,7 +459,7 @@ msgstr "आपने आज के मुफ़्त डाउनलोड इ�
 
 #: lib/quickslips_web/components/core_components.ex:81
 #: lib/quickslips_web/components/layouts.ex:383
-#: lib/quickslips_web/components/ui.ex:728
+#: lib/quickslips_web/components/ui.ex:734
 #: lib/quickslips_web/live/template_live.html.heex:161
 #: lib/quickslips_web/live/template_live.html.heex:391
 #: lib/quickslips_web/live/template_live.html.heex:668
@@ -550,68 +467,68 @@ msgstr "आपने आज के मुफ़्त डाउनलोड इ�
 msgid "close"
 msgstr "बंद करें"
 
-#: lib/quickslips_web/live/user_live/login.ex:107
-#: lib/quickslips_web/live/user_live/registration.ex:63
+#: lib/quickslips_web/live/user_live/login.ex:100
+#: lib/quickslips_web/live/user_live/registration.ex:53
 #, elixir-autogen, elixir-format
 msgid "or"
 msgstr "या"
 
-#: lib/quickslips_web/live/template_live.ex:277
+#: lib/quickslips_web/live/template_live.ex:280
 #, elixir-autogen, elixir-format
 msgid "Add item"
 msgstr "आइटम जोड़ें"
 
-#: lib/quickslips_web/live/template_live.ex:280
+#: lib/quickslips_web/live/template_live.ex:283
 #, elixir-autogen, elixir-format
 msgid "Amount"
 msgstr "राशि"
 
-#: lib/quickslips_web/live/template_live.ex:278
+#: lib/quickslips_web/live/template_live.ex:281
 #, elixir-autogen, elixir-format
 msgid "Remove item %{number}"
 msgstr "आइटम %{number} हटाएं"
 
-#: lib/quickslips_web/live/template_live.ex:279
+#: lib/quickslips_web/live/template_live.ex:282
 #, elixir-autogen, elixir-format
 msgid "Subtotal"
 msgstr "उप-कुल"
 
-#: lib/quickslips_web/components/ui.ex:613
+#: lib/quickslips_web/components/ui.ex:619
 #, elixir-autogen, elixir-format
 msgid "Brazil"
 msgstr "ब्राज़ील"
 
-#: lib/quickslips_web/components/ui.ex:614
+#: lib/quickslips_web/components/ui.ex:620
 #, elixir-autogen, elixir-format
 msgid "Canada"
 msgstr "कनाडा"
 
-#: lib/quickslips_web/components/ui.ex:608
+#: lib/quickslips_web/components/ui.ex:614
 #, elixir-autogen, elixir-format
 msgid "China"
 msgstr "चीन"
 
-#: lib/quickslips_web/components/ui.ex:611
+#: lib/quickslips_web/components/ui.ex:617
 #, elixir-autogen, elixir-format
 msgid "France"
 msgstr "फ्रांस"
 
-#: lib/quickslips_web/components/ui.ex:609
+#: lib/quickslips_web/components/ui.ex:615
 #, elixir-autogen, elixir-format
 msgid "Germany"
 msgstr "जर्मनी"
 
-#: lib/quickslips_web/components/ui.ex:612
+#: lib/quickslips_web/components/ui.ex:618
 #, elixir-autogen, elixir-format
 msgid "Italy"
 msgstr "इटली"
 
-#: lib/quickslips_web/components/ui.ex:610
+#: lib/quickslips_web/components/ui.ex:616
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "जापान"
 
-#: lib/quickslips_web/components/ui.ex:734
+#: lib/quickslips_web/components/ui.ex:740
 #, elixir-autogen, elixir-format
 msgid "Currency"
 msgstr "मुद्रा"
@@ -621,54 +538,54 @@ msgstr "मुद्रा"
 msgid "Template"
 msgstr "टेम्पलेट"
 
-#: lib/quickslips_web/live/template_live.ex:244
+#: lib/quickslips_web/live/template_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Business"
 msgstr "व्यवसाय"
 
-#: lib/quickslips_web/live/template_live.ex:275
+#: lib/quickslips_web/live/template_live.ex:278
 #, elixir-autogen, elixir-format
 msgid "Charges"
 msgstr "शुल्क"
 
-#: lib/quickslips_web/live/template_live.ex:247
+#: lib/quickslips_web/live/template_live.ex:250
 #, elixir-autogen, elixir-format
 msgid "Customer"
 msgstr "ग्राहक"
 
-#: lib/quickslips_web/live/template_live.ex:249
+#: lib/quickslips_web/live/template_live.ex:252
 #, elixir-autogen, elixir-format
 msgid "Details"
 msgstr "विवरण"
 
-#: lib/quickslips_web/live/template_live.ex:246
+#: lib/quickslips_web/live/template_live.ex:249
 #, elixir-autogen, elixir-format
 msgid "Document"
 msgstr "दस्तावेज़"
 
-#: lib/quickslips_web/live/template_live.ex:276
+#: lib/quickslips_web/live/template_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "Payment"
 msgstr "भुगतान"
 
-#: lib/quickslips_web/live/template_live.ex:245
+#: lib/quickslips_web/live/template_live.ex:248
 #, elixir-autogen, elixir-format
 msgid "Registration"
 msgstr "पंजीकरण"
 
-#: lib/quickslips_web/components/ui.ex:753
+#: lib/quickslips_web/components/ui.ex:759
 #, elixir-autogen, elixir-format
 msgid "Country & Language"
 msgstr "देश और भाषा"
 
-#: lib/quickslips_web/components/ui.ex:653
-#: lib/quickslips_web/components/ui.ex:689
-#: lib/quickslips_web/components/ui.ex:721
+#: lib/quickslips_web/components/ui.ex:659
+#: lib/quickslips_web/components/ui.ex:695
+#: lib/quickslips_web/components/ui.ex:727
 #, elixir-autogen, elixir-format
 msgid "Language, Country & Currency"
 msgstr "भाषा, देश और मुद्रा"
 
-#: lib/quickslips_web/live/template_live.ex:248
+#: lib/quickslips_web/live/template_live.ex:251
 #, elixir-autogen, elixir-format
 msgid "Item Details"
 msgstr "वस्तु विवरण"
@@ -678,27 +595,27 @@ msgstr "वस्तु विवरण"
 msgid "Generate Now"
 msgstr "अभी बनाएँ"
 
-#: lib/quickslips_web/live/template_live.ex:283
+#: lib/quickslips_web/live/template_live.ex:286
 #, elixir-autogen, elixir-format
 msgid "Other rate…"
 msgstr "अन्य दर…"
 
-#: lib/quickslips_web/live/template_live.ex:284
+#: lib/quickslips_web/live/template_live.ex:287
 #, elixir-autogen, elixir-format
 msgid "Type the rate in %"
 msgstr "दर % में लिखें"
 
-#: lib/quickslips_web/live/template_live.ex:298
+#: lib/quickslips_web/live/template_live.ex:301
 #, elixir-autogen, elixir-format
 msgid "Choose a picture first."
 msgstr "पहले एक चित्र चुनें।"
 
-#: lib/quickslips_web/live/template_live.ex:309
+#: lib/quickslips_web/live/template_live.ex:312
 #, elixir-autogen, elixir-format
 msgid "Fill in the seller's name first."
 msgstr "पहले विक्रेता का नाम भरें।"
 
-#: lib/quickslips_web/live/template_live.ex:288
+#: lib/quickslips_web/live/template_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "Give the signature a name."
 msgstr "हस्ताक्षर को एक नाम दें।"
@@ -735,7 +652,7 @@ msgstr "PNG या JPG चित्र, 1 MB तक"
 msgid "Save a new signature"
 msgstr "नया हस्ताक्षर सहेजें"
 
-#: lib/quickslips_web/live/template_live.ex:306
+#: lib/quickslips_web/live/template_live.ex:309
 #, elixir-autogen, elixir-format
 msgid "Save seller details"
 msgstr "विक्रेता का विवरण सहेजें"
@@ -745,24 +662,24 @@ msgstr "विक्रेता का विवरण सहेजें"
 msgid "Save signature"
 msgstr "हस्ताक्षर सहेजें"
 
-#: lib/quickslips_web/live/template_live.ex:307
+#: lib/quickslips_web/live/template_live.ex:310
 #, elixir-autogen, elixir-format
 msgid "Seller details saved."
 msgstr "विक्रेता का विवरण सहेज लिया गया।"
 
-#: lib/quickslips_web/live/template_live.ex:308
+#: lib/quickslips_web/live/template_live.ex:311
 #, elixir-autogen, elixir-format
 msgid "Seller details updated."
 msgstr "विक्रेता का विवरण अपडेट किया गया।"
 
-#: lib/quickslips_web/live/template_live.ex:178
 #: lib/quickslips_web/live/template_live.ex:181
-#: lib/quickslips_web/live/template_live.ex:201
+#: lib/quickslips_web/live/template_live.ex:184
+#: lib/quickslips_web/live/template_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "Signature"
 msgstr "हस्ताक्षर"
 
-#: lib/quickslips_web/live/template_live.ex:287
+#: lib/quickslips_web/live/template_live.ex:290
 #, elixir-autogen, elixir-format
 msgid "Signature saved."
 msgstr "हस्ताक्षर सहेज लिया गया।"
@@ -773,32 +690,32 @@ msgstr "हस्ताक्षर सहेज लिया गया।"
 msgid "Signatures"
 msgstr "हस्ताक्षर"
 
-#: lib/quickslips_web/live/template_live.ex:311
+#: lib/quickslips_web/live/template_live.ex:314
 #, elixir-autogen, elixir-format
 msgid "The %{label} is not valid. Check it, or leave it empty."
 msgstr "%{label} सही नहीं है। इसे जाँचें, या खाली छोड़ दें।"
 
-#: lib/quickslips_web/live/template_live.ex:297
+#: lib/quickslips_web/live/template_live.ex:300
 #, elixir-autogen, elixir-format
 msgid "This file is too big. The limit is 1 MB."
 msgstr "यह फ़ाइल बहुत बड़ी है। सीमा 1 MB है।"
 
-#: lib/quickslips_web/live/template_live.ex:294
+#: lib/quickslips_web/live/template_live.ex:297
 #, elixir-autogen, elixir-format
 msgid "This is not a real PNG or JPG picture."
 msgstr "यह असली PNG या JPG चित्र नहीं है।"
 
-#: lib/quickslips_web/live/template_live.ex:296
+#: lib/quickslips_web/live/template_live.ex:299
 #, elixir-autogen, elixir-format
 msgid "This picture is too big: at most 4000 pixels on a side."
 msgstr "यह चित्र बहुत बड़ा है: एक तरफ़ अधिकतम 4000 पिक्सेल।"
 
-#: lib/quickslips_web/live/template_live.ex:289
+#: lib/quickslips_web/live/template_live.ex:292
 #, elixir-autogen, elixir-format
 msgid "You already have a signature with this name."
 msgstr "इस नाम का हस्ताक्षर आपके पास पहले से है।"
 
-#: lib/quickslips_web/live/template_live.ex:291
+#: lib/quickslips_web/live/template_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "You can keep up to %{max} signatures. Delete one on the Signatures page first."
 msgstr "आप अधिकतम %{max} हस्ताक्षर रख सकते हैं। पहले हस्ताक्षर पेज पर से एक हटाएँ।"
@@ -860,7 +777,7 @@ msgstr "सभी टेम्पलेट देखें"
 msgid "© %{year} QuickSlips. All rights reserved."
 msgstr "© %{year} QuickSlips. सर्वाधिकार सुरक्षित।"
 
-#: lib/quickslips/mail.ex:104
+#: lib/quickslips/mail.ex:113
 #: lib/quickslips_web/components/layouts.ex:487
 #: lib/quickslips_web/components/layouts.ex:665
 #: lib/quickslips_web/components/layouts.ex:746
@@ -875,13 +792,13 @@ msgstr "संपर्क करें"
 msgid "Disclaimer"
 msgstr "अस्वीकरण"
 
-#: lib/quickslips/mail.ex:106
+#: lib/quickslips/mail.ex:115
 #: lib/quickslips_web/components/layouts.ex:471
 #, elixir-autogen, elixir-format
 msgid "Privacy"
 msgstr "गोपनीयता"
 
-#: lib/quickslips/mail.ex:107
+#: lib/quickslips/mail.ex:116
 #: lib/quickslips_web/components/layouts.ex:470
 #, elixir-autogen, elixir-format
 msgid "Terms"
@@ -902,7 +819,7 @@ msgstr "किसी दस्तावेज़, खाते या आपक�
 msgid "A new template, a missing field, another language or country."
 msgstr "नया टेम्पलेट, कोई छूटा हुआ फ़ील्ड, या कोई और भाषा या देश।"
 
-#: lib/quickslips_web/live/contact_live.ex:219
+#: lib/quickslips_web/live/contact_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "About this page: %{path}"
 msgstr "इस पेज के बारे में: %{path}"
@@ -917,7 +834,7 @@ msgstr "ऐसी कोई भी बात जो बाकी प्रका
 msgid "Ask for a change"
 msgstr "बदलाव माँगें"
 
-#: lib/quickslips_web/live/contact_live.ex:360
+#: lib/quickslips_web/live/contact_live.ex:359
 #, elixir-autogen, elixir-format
 msgid "Back to templates"
 msgstr "टेम्पलेट पर वापस जाएँ"
@@ -932,7 +849,7 @@ msgstr "शिकायत या विवाद"
 msgid "Give feedback"
 msgstr "फ़ीडबैक दें"
 
-#: lib/quickslips_web/live/contact_live.ex:174
+#: lib/quickslips_web/live/contact_live.ex:173
 #, elixir-autogen, elixir-format
 msgid "How can we help?"
 msgstr "हम कैसे मदद कर सकते हैं?"
@@ -942,7 +859,7 @@ msgstr "हम कैसे मदद कर सकते हैं?"
 msgid "Is something missing or wrong in this template?"
 msgstr "क्या इस टेम्पलेट में कुछ छूटा है या गलत है?"
 
-#: lib/quickslips_web/live/contact_live.ex:311
+#: lib/quickslips_web/live/contact_live.ex:310
 #, elixir-autogen, elixir-format
 msgid "Prefer e-mail?"
 msgstr "ईमेल से लिखना चाहते हैं?"
@@ -952,12 +869,12 @@ msgstr "ईमेल से लिखना चाहते हैं?"
 msgid "Report a problem"
 msgstr "समस्या बताएँ"
 
-#: lib/quickslips_web/live/contact_live.ex:308
+#: lib/quickslips_web/live/contact_live.ex:307
 #, elixir-autogen, elixir-format
 msgid "Send message"
 msgstr "संदेश भेजें"
 
-#: lib/quickslips_web/live/contact_live.ex:307
+#: lib/quickslips_web/live/contact_live.ex:306
 #, elixir-autogen, elixir-format
 msgid "Sending…"
 msgstr "भेजा जा रहा है…"
@@ -983,22 +900,22 @@ msgstr "हमें बताएँ"
 msgid "Tell us what you would like changed or added, or report a mistake. We read every message."
 msgstr "बताइए कि आप क्या बदलवाना या जुड़वाना चाहते हैं, या कोई गलती बताइए। हम हर संदेश पढ़ते हैं।"
 
-#: lib/quickslips_web/live/contact_live.ex:343
+#: lib/quickslips_web/live/contact_live.ex:342
 #, elixir-autogen, elixir-format
 msgid "Thank you, your message is on its way"
 msgstr "धन्यवाद, आपका संदेश भेज दिया गया है"
 
-#: lib/quickslips_web/live/contact_live.ex:163
+#: lib/quickslips_web/live/contact_live.ex:162
 #, elixir-autogen, elixir-format
 msgid "The contact form is not available at the moment."
 msgstr "संपर्क फ़ॉर्म अभी उपलब्ध नहीं है।"
 
-#: lib/quickslips_web/live/contact_live.ex:275
+#: lib/quickslips_web/live/contact_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "The more you tell us, the better we can help. Please do not write passwords or card numbers."
 msgstr "आप जितना ज़्यादा बताएँगे, हम उतनी बेहतर मदद कर पाएँगे। कृपया पासवर्ड या कार्ड नंबर न लिखें।"
 
-#: lib/quickslips_web/live/contact_live.ex:155
+#: lib/quickslips_web/live/contact_live.ex:154
 #, elixir-autogen, elixir-format
 msgid "Too many messages have been sent today. Please try again tomorrow."
 msgstr "आज बहुत ज़्यादा संदेश भेजे जा चुके हैं। कृपया कल फिर कोशिश करें।"
@@ -1008,32 +925,32 @@ msgstr "आज बहुत ज़्यादा संदेश भेजे �
 msgid "Want a change, have feedback, or hit a problem?"
 msgstr "बदलाव चाहिए, सुझाव देना है, या कोई समस्या आई?"
 
-#: lib/quickslips_web/live/contact_live.ex:177
+#: lib/quickslips_web/live/contact_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Want something changed or added? Have feedback? Something not working, or a dispute to sort out? Tell us here and we will read your message."
 msgstr "कुछ बदलवाना या जुड़वाना चाहते हैं? सुझाव देना है? कुछ काम नहीं कर रहा, या किसी विवाद का हल निकालना है? यहाँ बताइए, हम आपका संदेश पढ़ेंगे।"
 
-#: lib/quickslips_web/live/contact_live.ex:149
+#: lib/quickslips_web/live/contact_live.ex:148
 #, elixir-autogen, elixir-format
 msgid "We could not confirm that you are not a robot. Wait a moment and try again, or reload the page."
 msgstr "हम यह पक्का नहीं कर पाए कि आप रोबोट नहीं हैं। थोड़ी देर रुककर फिर कोशिश करें, या पेज दोबारा लोड करें।"
 
-#: lib/quickslips_web/live/contact_live.ex:158
+#: lib/quickslips_web/live/contact_live.ex:157
 #, elixir-autogen, elixir-format
 msgid "We could not send your message just now. Please try again in a little while, or write to us by e-mail."
 msgstr "हम आपका संदेश अभी नहीं भेज पाए। कृपया थोड़ी देर बाद फिर कोशिश करें, या हमें ईमेल से लिखें।"
 
-#: lib/quickslips_web/live/contact_live.ex:356
+#: lib/quickslips_web/live/contact_live.ex:355
 #, elixir-autogen, elixir-format
 msgid "We read every message. If we reply, it will be to the e-mail address you gave."
 msgstr "हम हर संदेश पढ़ते हैं। अगर हम जवाब देंगे, तो वह आपके दिए ईमेल पते पर आएगा।"
 
-#: lib/quickslips_web/live/contact_live.ex:263
+#: lib/quickslips_web/live/contact_live.ex:262
 #, elixir-autogen, elixir-format
 msgid "We use it only to answer you."
 msgstr "हम इसका उपयोग केवल आपको जवाब देने के लिए करते हैं।"
 
-#: lib/quickslips_web/live/contact_live.ex:223
+#: lib/quickslips_web/live/contact_live.ex:222
 #, elixir-autogen, elixir-format
 msgid "What is it about?"
 msgstr "यह किस बारे में है?"
@@ -1043,35 +960,35 @@ msgstr "यह किस बारे में है?"
 msgid "What works well, and what could be better."
 msgstr "क्या अच्छा चल रहा है, और क्या बेहतर हो सकता है।"
 
-#: lib/quickslips_web/live/contact_live.ex:363
+#: lib/quickslips_web/live/contact_live.ex:362
 #, elixir-autogen, elixir-format
 msgid "Write another message"
 msgstr "एक और संदेश लिखें"
 
-#: lib/quickslips_web/live/contact_live.ex:262
+#: lib/quickslips_web/live/contact_live.ex:261
 #, elixir-autogen, elixir-format
 msgid "Your e-mail"
 msgstr "आपका ईमेल"
 
-#: lib/quickslips_web/live/contact_live.ex:273
+#: lib/quickslips_web/live/contact_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Your message"
 msgstr "आपका संदेश"
 
-#: lib/quickslips_web/live/contact_live.ex:255
+#: lib/quickslips_web/live/contact_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Your name (optional)"
 msgstr "आपका नाम (वैकल्पिक)"
 
-#: lib/quickslips_web/live/contact_live.ex:350
+#: lib/quickslips_web/live/contact_live.ex:349
 #, elixir-autogen, elixir-format
 msgid "A confirmation is on its way to %{email}. If it does not arrive, look in your spam folder."
 msgstr "%{email} पर पुष्टि भेजी जा रही है। न मिले तो स्पैम फ़ोल्डर देखें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:60
-#: lib/quickslips/accounts/user_notifier.ex:99
-#: lib/quickslips/accounts/user_notifier.ex:130
 #: lib/quickslips/contact/notifier.ex:169
+#: lib/quickslips/emails/letters.ex:30
+#: lib/quickslips/emails/letters.ex:66
+#: lib/quickslips/emails/letters.ex:97
 #, elixir-autogen, elixir-format
 msgid "Hello,"
 msgstr "नमस्ते,"
@@ -1111,7 +1028,7 @@ msgstr "विषय: %{topic}"
 msgid "Your message to QuickSlips (%{reference})"
 msgstr "QuickSlips को आपका संदेश (%{reference})"
 
-#: lib/quickslips_web/live/contact_live.ex:346
+#: lib/quickslips_web/live/contact_live.ex:345
 #, elixir-autogen, elixir-format
 msgid "Your reference:"
 msgstr "आपका संदर्भ:"
@@ -1138,7 +1055,7 @@ msgstr "आपका संदेश:"
 msgid "Empty box (placeholder only)"
 msgstr "खाली बॉक्स (केवल जगह)"
 
-#: lib/quickslips_web/live/template_live.ex:300
+#: lib/quickslips_web/live/template_live.ex:303
 #, elixir-autogen, elixir-format
 msgid "Give the stamp a name."
 msgstr "स्टैम्प को एक नाम दें।"
@@ -1166,7 +1083,7 @@ msgstr "नया स्टैम्प सहेजें"
 msgid "Save stamp"
 msgstr "स्टैम्प सहेजें"
 
-#: lib/quickslips_web/live/template_live.ex:299
+#: lib/quickslips_web/live/template_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "Stamp saved."
 msgstr "स्टैम्प सहेज लिया गया।"
@@ -1177,12 +1094,12 @@ msgstr "स्टैम्प सहेज लिया गया।"
 msgid "Stamps"
 msgstr "स्टैम्प"
 
-#: lib/quickslips_web/live/template_live.ex:301
+#: lib/quickslips_web/live/template_live.ex:304
 #, elixir-autogen, elixir-format
 msgid "You already have a stamp with this name."
 msgstr "इस नाम का स्टैम्प आपके पास पहले से है।"
 
-#: lib/quickslips_web/live/template_live.ex:303
+#: lib/quickslips_web/live/template_live.ex:306
 #, elixir-autogen, elixir-format
 msgid "You can keep up to %{max} stamps. Delete one on the Stamps page first."
 msgstr "आप अधिकतम %{max} स्टैम्प रख सकते हैं। पहले स्टैम्प पेज पर एक हटाएँ।"
@@ -1202,7 +1119,7 @@ msgstr "यह थर्मल रसीद प्रिंटर के लि�
 msgid "Paper"
 msgstr "कागज़"
 
-#: lib/quickslips_web/live/template_live.ex:250
+#: lib/quickslips_web/live/template_live.ex:253
 #, elixir-autogen, elixir-format
 msgid "Additional options"
 msgstr "अतिरिक्त विकल्प"
@@ -1212,13 +1129,13 @@ msgstr "अतिरिक्त विकल्प"
 msgid "Advanced settings"
 msgstr "उन्नत सेटिंग्स"
 
-#: lib/quickslips_web/live/template_live.ex:266
+#: lib/quickslips_web/live/template_live.ex:269
 #, elixir-autogen, elixir-format
 msgid "Bill by"
 msgstr "बिल का आधार"
 
-#: lib/quickslips_web/live/template_live.ex:274
-#: lib/quickslips_web/live/template_live.ex:286
+#: lib/quickslips_web/live/template_live.ex:277
+#: lib/quickslips_web/live/template_live.ex:289
 #, elixir-autogen, elixir-format
 msgid "Confirm that you have the rights to use this image."
 msgstr "पुष्टि करें कि इस तस्वीर के उपयोग का अधिकार आपके पास है।"
@@ -1234,7 +1151,7 @@ msgstr "मैं पुष्टि करता/करती हूँ कि 
 msgid "Margins"
 msgstr "हाशिये"
 
-#: lib/quickslips_web/live/template_live.ex:272
+#: lib/quickslips_web/live/template_live.ex:275
 #, elixir-autogen, elixir-format
 msgid "Months"
 msgstr "महीने"
@@ -1244,7 +1161,7 @@ msgstr "महीने"
 msgid "Narrow"
 msgstr "संकरे"
 
-#: lib/quickslips_web/live/template_live.ex:273
+#: lib/quickslips_web/live/template_live.ex:276
 #, elixir-autogen, elixir-format
 msgid "Receipt date (optional)"
 msgstr "रसीद की तारीख़ (वैकल्पिक)"
@@ -1254,87 +1171,87 @@ msgstr "रसीद की तारीख़ (वैकल्पिक)"
 msgid "Wide"
 msgstr "चौड़े"
 
-#: lib/quickslips_web/live/template_live.ex:251
+#: lib/quickslips_web/live/template_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Choose saved details…"
 msgstr "सहेजे गए विवरण चुनें…"
 
-#: lib/quickslips_web/live/template_live.ex:261
+#: lib/quickslips_web/live/template_live.ex:264
 #, elixir-autogen, elixir-format
 msgid "Details saved."
 msgstr "विवरण सहेजा गया।"
 
-#: lib/quickslips_web/live/template_live.ex:262
+#: lib/quickslips_web/live/template_live.ex:265
 #, elixir-autogen, elixir-format
 msgid "Details updated."
 msgstr "विवरण अपडेट किया गया।"
 
-#: lib/quickslips_web/live/template_live.ex:263
+#: lib/quickslips_web/live/template_live.ex:266
 #, elixir-autogen, elixir-format
 msgid "Fill in the name first, then save."
 msgstr "पहले नाम भरें, फिर सहेजें।"
 
-#: lib/quickslips_web/live/template_live.ex:271
+#: lib/quickslips_web/live/template_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "Period"
 msgstr "अवधि"
 
-#: lib/quickslips_web/live/template_live.ex:265
+#: lib/quickslips_web/live/template_live.ex:268
 #, elixir-autogen, elixir-format
 msgid "You have saved as many as you can keep here. Update one that is saved."
 msgstr "आप यहाँ जितने सहेज सकते थे उतने सहेज चुके हैं। सहेजी गई किसी प्रविष्टि को अपडेट करें।"
 
-#: lib/quickslips_web/live/template_live.ex:270
+#: lib/quickslips_web/live/template_live.ex:273
 #, elixir-autogen, elixir-format
 msgid "Check or uncheck all"
 msgstr "सभी चुनें या हटाएँ"
 
-#: lib/quickslips_web/live/template_live.ex:269
+#: lib/quickslips_web/live/template_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Day"
 msgstr "दिन"
 
-#: lib/quickslips_web/live/template_live.ex:267
+#: lib/quickslips_web/live/template_live.ex:270
 #, elixir-autogen, elixir-format
 msgid "Month"
 msgstr "महीना"
 
-#: lib/quickslips_web/live/template_live.ex:268
+#: lib/quickslips_web/live/template_live.ex:271
 #, elixir-autogen, elixir-format
 msgid "Multiple receipts"
 msgstr "एक से अधिक रसीदें"
 
-#: lib/quickslips_web/live/template_live.ex:253
+#: lib/quickslips_web/live/template_live.ex:256
 #, elixir-autogen, elixir-format
 msgid "Create new"
 msgstr "नया बनाएँ"
 
-#: lib/quickslips_web/live/template_live.ex:255
+#: lib/quickslips_web/live/template_live.ex:258
 #, elixir-autogen, elixir-format
 msgid "Details with this name are already saved. Change the name, or choose them in the list and use Update."
 msgstr "इस नाम से विवरण पहले से सहेजे हैं। नाम बदलें, या सूची से उन्हें चुनकर अपडेट करें।"
 
-#: lib/quickslips_web/live/template_live.ex:259
+#: lib/quickslips_web/live/template_live.ex:262
 #, elixir-autogen, elixir-format
 msgid "Next page"
 msgstr "अगला पृष्ठ"
 
-#: lib/quickslips_web/live/template_live.ex:260
+#: lib/quickslips_web/live/template_live.ex:263
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
 msgstr "पृष्ठ %{page} / %{total}"
 
-#: lib/quickslips_web/live/template_live.ex:258
+#: lib/quickslips_web/live/template_live.ex:261
 #, elixir-autogen, elixir-format
 msgid "Previous page"
 msgstr "पिछला पृष्ठ"
 
-#: lib/quickslips_web/live/template_live.ex:252
+#: lib/quickslips_web/live/template_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Update"
 msgstr "अपडेट करें"
 
-#: lib/quickslips_web/live/template_live.ex:188
+#: lib/quickslips_web/live/template_live.ex:191
 #, elixir-autogen, elixir-format
 msgid "Driver signature"
 msgstr "ड्राइवर के हस्ताक्षर"
@@ -1384,12 +1301,12 @@ msgstr "मध्यम"
 msgid "Normal"
 msgstr "सामान्य"
 
-#: lib/quickslips_web/live/template_live.ex:232
+#: lib/quickslips_web/live/template_live.ex:235
 #, elixir-autogen, elixir-format
 msgid "Nothing found"
 msgstr "कुछ नहीं मिला"
 
-#: lib/quickslips_web/live/template_live.ex:231
+#: lib/quickslips_web/live/template_live.ex:234
 #, elixir-autogen, elixir-format
 msgid "Search…"
 msgstr "खोजें…"
@@ -1399,7 +1316,7 @@ msgstr "खोजें…"
 msgid "Angle (degrees)"
 msgstr "कोण (डिग्री)"
 
-#: lib/quickslips_web/live/template_live.ex:243
+#: lib/quickslips_web/live/template_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Choose a PNG or JPG picture of up to 1.5 MB."
 msgstr "1.5 MB तक की PNG या JPG तस्वीर चुनें।"
@@ -1567,92 +1484,83 @@ msgstr "लॉग इन के बहुत ज़्यादा प्रय�
 msgid "We couldn't check that you are a person. Reload the page and try again, or continue with Google."
 msgstr "हम यह जाँच नहीं कर सके कि आप इंसान हैं। पेज को दोबारा लोड करें और फिर से कोशिश करें, या Google से जारी रखें।"
 
-#: lib/quickslips_web/live/user_live/registration.ex:137
-#, elixir-autogen, elixir-format
-msgid "An email was sent to %{email}, please access it and use the password you just chose to confirm your account. If it does not arrive, check your spam folder."
-msgstr "%{email} पर एक ईमेल भेजा गया है। उसे खोलें और अभी चुना हुआ पासवर्ड डालकर अपना खाता पक्का करें। अगर ईमेल न आए, तो अपना स्पैम फ़ोल्डर देखें।"
-
-#: lib/quickslips/accounts/user_notifier.ex:68
+#: lib/quickslips/emails/letters.ex:35
+#: lib/quickslips_web/live/user_live/confirmation.ex:25
 #, elixir-autogen, elixir-format
 msgid "Confirm my account"
 msgstr "मेरा खाता पक्का करें"
 
-#: lib/quickslips/accounts/user_notifier.ex:135
+#: lib/quickslips/emails/letters.ex:102
 #, elixir-autogen, elixir-format
 msgid "Confirm new email address"
 msgstr "नया ईमेल पता पक्का करें"
 
-#: lib/quickslips/accounts/user_notifier.ex:127
+#: lib/quickslips/emails/letters.ex:94
 #, elixir-autogen, elixir-format
 msgid "Confirm this address to use it for your QuickSlips account."
 msgstr "इस पते को अपने QuickSlips खाते के लिए इस्तेमाल करने हेतु पक्का करें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:55
+#: lib/quickslips/emails/letters.ex:25
 #, elixir-autogen, elixir-format
 msgid "Confirm your QuickSlips account"
 msgstr "अपना QuickSlips खाता पक्का करें"
 
-#: lib/quickslips/accounts/user_notifier.ex:57
+#: lib/quickslips/emails/letters.ex:27
 #, elixir-autogen, elixir-format
 msgid "Confirm your email address"
 msgstr "अपना ईमेल पता पक्का करें"
 
-#: lib/quickslips/accounts/user_notifier.ex:126
+#: lib/quickslips/emails/letters.ex:93
 #, elixir-autogen, elixir-format
 msgid "Confirm your new QuickSlips email address"
 msgstr "अपना नया QuickSlips ईमेल पता पक्का करें"
 
-#: lib/quickslips/accounts/user_notifier.ex:128
+#: lib/quickslips/emails/letters.ex:95
 #, elixir-autogen, elixir-format
 msgid "Confirm your new email address"
 msgstr "अपना नया ईमेल पता पक्का करें"
 
-#: lib/quickslips_web/live/user_live/login.ex:166
+#: lib/quickslips_web/live/user_live/login.ex:159
 #, elixir-autogen, elixir-format
 msgid "If your email is in our system, you will receive instructions for logging in shortly. If it does not arrive, check your spam folder."
 msgstr "अगर आपका ईमेल हमारे सिस्टम में है, तो आपको लॉग इन करने के निर्देश जल्द ही मिल जाएंगे। अगर ईमेल न आए, तो अपना स्पैम फ़ोल्डर देखें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:173
+#: lib/quickslips/emails/letters.ex:134
 #, elixir-autogen, elixir-format
 msgid "Make your first bill"
 msgstr "अपना पहला बिल बनाएं"
 
-#: lib/quickslips/accounts/user_notifier.ex:56
+#: lib/quickslips/emails/letters.ex:26
 #, elixir-autogen, elixir-format
 msgid "One step left: confirm your email address."
 msgstr "बस एक कदम बाकी है: अपना ईमेल पता पक्का करें।"
 
-#: lib/quickslips/mail.ex:98
+#: lib/quickslips/mail.ex:107
 #, elixir-autogen, elixir-format
 msgid "Or copy and paste this link into your browser:"
 msgstr "या इस लिंक को कॉपी करके अपने ब्राउज़र में पेस्ट करें:"
 
-#: lib/quickslips/mail.ex:101
+#: lib/quickslips/mail.ex:110
 #, elixir-autogen, elixir-format
 msgid "Questions? Reply to this email and a person will read it."
 msgstr "कोई सवाल है? इस ईमेल का जवाब दें, कोई व्यक्ति उसे पढ़ेगा।"
 
-#: lib/quickslips/accounts/user_notifier.ex:137
+#: lib/quickslips/emails/letters.ex:104
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{days} days. If you didn't ask for this change, ignore this email and your account stays as it is."
 msgstr "यह लिंक केवल एक बार और %{days} दिन तक काम करता है। अगर आपने यह बदलाव नहीं मांगा है, तो इस ईमेल को अनदेखा करें, आपका खाता जैसा है वैसा ही रहेगा।"
 
-#: lib/quickslips/accounts/user_notifier.ex:106
+#: lib/quickslips/emails/letters.ex:73
 #, elixir-autogen, elixir-format
 msgid "The link works once and for %{minutes} minutes. If you didn't ask for it, ignore this email: nobody can log in without it."
 msgstr "यह लिंक केवल एक बार और %{minutes} मिनट तक काम करता है। अगर आपने इसे नहीं मांगा है, तो इस ईमेल को अनदेखा करें: इसके बिना कोई लॉग इन नहीं कर सकता।"
 
-#: lib/quickslips/accounts/user_notifier.ex:70
-#, elixir-autogen, elixir-format
-msgid "The link works once and for %{minutes} minutes. If you didn't create a QuickSlips account, ignore this email and nothing will happen."
-msgstr "यह लिंक केवल एक बार और %{minutes} मिनट तक काम करता है। अगर आपने QuickSlips खाता नहीं बनाया है, तो इस ईमेल को अनदेखा करें, कुछ नहीं होगा।"
-
-#: lib/quickslips/accounts/user_notifier.ex:101
+#: lib/quickslips/emails/letters.ex:68
 #, elixir-autogen, elixir-format
 msgid "Use the button below to log in to your account. You don't need your password."
 msgstr "अपने खाते में लॉग इन करने के लिए नीचे दिए बटन का उपयोग करें। आपको पासवर्ड की ज़रूरत नहीं है।"
 
-#: lib/quickslips/accounts/user_notifier.ex:94
+#: lib/quickslips/emails/letters.ex:61
 #, elixir-autogen, elixir-format
 msgid "Use this link to log in. It works once, for %{minutes} minutes."
 msgstr "लॉग इन करने के लिए इस लिंक का उपयोग करें। यह एक बार, %{minutes} मिनट तक काम करता है।"
@@ -1662,17 +1570,12 @@ msgstr "लॉग इन करने के लिए इस लिंक क�
 msgid "We have your message"
 msgstr "हमें आपका संदेश मिल गया है"
 
-#: lib/quickslips/accounts/user_notifier.ex:62
+#: lib/quickslips/emails/letters.ex:32
 #, elixir-autogen, elixir-format
 msgid "Welcome to QuickSlips. Confirm your email address to finish creating your account."
 msgstr "QuickSlips में आपका स्वागत है। अपना खाता बनाना पूरा करने के लिए अपना ईमेल पता पक्का करें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:160
-#, elixir-autogen, elixir-format
-msgid "When the page asks, enter the password you chose at sign-up."
-msgstr "जब पेज पूछे, तो साइन अप के समय चुना गया पासवर्ड डालें।"
-
-#: lib/quickslips/accounts/user_notifier.ex:143
+#: lib/quickslips/emails/letters.ex:110
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was entered as the new address of a QuickSlips account."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि %{email} को QuickSlips खाते के नए पते के रूप में दर्ज किया गया था।"
@@ -1682,22 +1585,22 @@ msgstr "आपको यह ईमेल इसलिए मिला है क
 msgid "You are receiving this email because %{email} was entered in the contact form on QuickSlips."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि QuickSlips के संपर्क फ़ॉर्म में %{email} दर्ज किया गया था।"
 
-#: lib/quickslips/accounts/user_notifier.ex:76
+#: lib/quickslips/emails/letters.ex:43
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because %{email} was used to create a QuickSlips account."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि %{email} से QuickSlips खाता बनाया गया था।"
 
-#: lib/quickslips/accounts/user_notifier.ex:112
+#: lib/quickslips/emails/letters.ex:79
 #, elixir-autogen, elixir-format
 msgid "You are receiving this email because someone asked for a log-in link for %{email} on QuickSlips."
 msgstr "आपको यह ईमेल इसलिए मिला है क्योंकि किसी ने QuickSlips पर %{email} के लिए लॉग इन लिंक मांगा था।"
 
-#: lib/quickslips/accounts/user_notifier.ex:132
+#: lib/quickslips/emails/letters.ex:99
 #, elixir-autogen, elixir-format
 msgid "You asked to change the email address of your QuickSlips account to this one. Confirm the change with the button below."
 msgstr "आपने अपने QuickSlips खाते का ईमेल पता इस पते में बदलने के लिए कहा था। बदलाव को नीचे दिए बटन से पक्का करें।"
 
-#: lib/quickslips/accounts/user_notifier.ex:92
+#: lib/quickslips/emails/letters.ex:59
 #, elixir-autogen, elixir-format
 msgid "Your QuickSlips log-in link"
 msgstr "आपका QuickSlips लॉग इन लिंक"
@@ -1707,27 +1610,12 @@ msgstr "आपका QuickSlips लॉग इन लिंक"
 msgid "Your reference is %{reference}."
 msgstr "आपका संदर्भ %{reference} है।"
 
-#: lib/quickslips_web/components/ui.ex:393
+#: lib/quickslips_web/components/ui.ex:399
 #, elixir-autogen, elixir-format
 msgid "Continue with Microsoft"
 msgstr "Microsoft से जारी रखें"
 
-#: lib/quickslips_web/controllers/auth_controller.ex:65
-#, elixir-autogen, elixir-format
-msgid "Microsoft sign-in didn't complete. Please try again."
-msgstr "Microsoft से साइन-इन पूरा नहीं हुआ। कृपया फिर कोशिश करें।"
-
-#: lib/quickslips_web/controllers/auth_controller.ex:70
-#, elixir-autogen, elixir-format
-msgid "We couldn't get a verified email address from your Microsoft account."
-msgstr "हम आपके Microsoft खाते से सत्यापित ईमेल पता प्राप्त नहीं कर सके।"
-
-#: lib/quickslips_web/controllers/auth_controller.ex:75
-#, elixir-autogen, elixir-format
-msgid "We couldn't sign you in with Microsoft. Please try again."
-msgstr "हम आपको Microsoft से साइन इन नहीं कर सके। कृपया फिर कोशिश करें।"
-
-#: lib/quickslips_web/live/template_live.ex:331
+#: lib/quickslips_web/live/template_live.ex:337
 #: lib/quickslips_web/live/template_live.html.heex:133
 #: lib/quickslips_web/live/template_live.html.heex:241
 #: lib/quickslips_web/live/template_live.html.heex:295
@@ -1740,3 +1628,114 @@ msgstr "चालू करने के लिए साइन अप करे
 #, elixir-autogen, elixir-format
 msgid "This template has no place for a revenue stamp. Choose a template that has one."
 msgstr "इस टेम्पलेट में रेवेन्यू स्टैम्प के लिए जगह नहीं है। ऐसा टेम्पलेट चुनें जिसमें जगह हो।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:120
+#, elixir-autogen, elixir-format
+msgid "Account linked."
+msgstr "खाता लिंक हो गया।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:42
+#, elixir-autogen, elixir-format
+msgid "An account for %{email} already exists. Log in to it and your account will be linked."
+msgstr "%{email} के लिए खाता पहले से मौजूद है। उसमें लॉग इन करें और आपका खाता लिंक हो जाएगा।"
+
+#: lib/quickslips_web/live/user_live/registration.ex:118
+#, elixir-autogen, elixir-format
+msgid "An email was sent to %{email}, please follow the link in it to confirm your account. If it does not arrive, check your spam folder."
+msgstr "%{email} पर एक ईमेल भेजा गया है। अपना खाता पक्का करने के लिए उसमें दिया गया लिंक खोलें। अगर वह न मिले, तो अपना स्पैम फ़ोल्डर देखें।"
+
+#: lib/quickslips_web/live/user_live/registration.ex:40
+#, elixir-autogen, elixir-format
+msgid "At least 8 characters."
+msgstr "कम से कम 8 अक्षर।"
+
+#: lib/quickslips_web/live/user_live/confirmation.ex:15
+#: lib/quickslips_web/live/user_live/confirmation.ex:34
+#, elixir-autogen, elixir-format
+msgid "Confirm your account"
+msgstr "अपना खाता पक्का करें"
+
+#: lib/quickslips_web/controllers/user_settings_controller.ex:28
+#, elixir-autogen, elixir-format
+msgid "Could not update the password: %{error}"
+msgstr "पासवर्ड नहीं बदला जा सका: %{error}"
+
+#: lib/quickslips_web/controllers/user_settings_controller.ex:43
+#, elixir-autogen, elixir-format
+msgid "Email change link is invalid or it has expired."
+msgstr "ईमेल बदलने का लिंक अमान्य है या उसकी समय-सीमा खत्म हो गई है।"
+
+#: lib/quickslips_web/controllers/user_settings_controller.ex:38
+#, elixir-autogen, elixir-format
+msgid "Email changed successfully."
+msgstr "ईमेल सफलतापूर्वक बदल गया।"
+
+#: lib/quickslips_web/live/user_live/login.ex:55
+#, elixir-autogen, elixir-format
+msgid "Forgot it? Use the Email link tab to log in without it."
+msgstr "भूल गए? इसके बिना लॉग इन करने के लिए «ईमेल लिंक» टैब इस्तेमाल करें।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:119
+#, elixir-autogen, elixir-format
+msgid "Google account linked."
+msgstr "Google खाता लिंक हो गया।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:102
+#, elixir-autogen, elixir-format
+msgid "Log in first to link an account."
+msgstr "खाता लिंक करने के लिए पहले लॉग इन करें।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:118
+#, elixir-autogen, elixir-format
+msgid "Microsoft account linked."
+msgstr "Microsoft खाता लिंक हो गया।"
+
+#: lib/quickslips_web/live/user_live/confirmation.ex:16
+#, elixir-autogen, elixir-format
+msgid "One click, and your email address is confirmed."
+msgstr "बस एक क्लिक, और आपका ईमेल पता पक्का हो जाएगा।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:107
+#, elixir-autogen, elixir-format
+msgid "That account is already linked to another user."
+msgstr "वह खाता पहले से किसी दूसरे उपयोगकर्ता से जुड़ा है।"
+
+#: lib/quickslips_web/live/user_live/confirmation.ex:52
+#, elixir-autogen, elixir-format
+msgid "The confirmation link is invalid or it has expired."
+msgstr "पुष्टि का लिंक अमान्य है या उसकी समय-सीमा खत्म हो गई है।"
+
+#: lib/quickslips/emails/letters.ex:37
+#, elixir-autogen, elixir-format
+msgid "The link works once and for %{days} days. If you didn't create a QuickSlips account, ignore this email and nothing will happen."
+msgstr "यह लिंक एक ही बार और %{days} दिन तक चलता है। अगर आपने QuickSlips खाता नहीं बनाया था, तो इस ईमेल को अनदेखा करें, कुछ नहीं होगा।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:105
+#, elixir-autogen, elixir-format
+msgid "The provider did not share an email address, so we cannot create an account."
+msgstr "प्रदाता ने ईमेल पता साझा नहीं किया, इसलिए हम खाता नहीं बना सकते।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:113
+#, elixir-autogen, elixir-format
+msgid "The sign-in took too long or was started elsewhere. Please try again."
+msgstr "साइन-इन में बहुत देर हो गई या वह किसी और जगह से शुरू हुआ था। कृपया फिर से कोशिश करें।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:116
+#, elixir-autogen, elixir-format
+msgid "We could not sign you in with that provider. Please try again."
+msgstr "हम आपको उस प्रदाता से साइन इन नहीं करा सके। कृपया फिर से कोशिश करें।"
+
+#: lib/quickslips_web/controllers/user_oauth_controller.ex:110
+#, elixir-autogen, elixir-format
+msgid "You already linked an account from that provider."
+msgstr "आप उस प्रदाता का खाता पहले ही लिंक कर चुके हैं।"
+
+#: lib/quickslips_web/live/user_live/confirmation.ex:46
+#, elixir-autogen, elixir-format
+msgid "Your account was confirmed."
+msgstr "आपका खाता पक्का हो गया।"
+
+#: lib/quickslips_web/controllers/user_settings_controller.ex:52
+#, elixir-autogen, elixir-format
+msgid "unknown error"
+msgstr "अज्ञात त्रुटि"

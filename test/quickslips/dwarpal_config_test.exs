@@ -1,5 +1,5 @@
 defmodule QuickSlips.DwarpalConfigTest do
-  # Release 3 adds Dwarpal and nothing uses it yet: the app boots with its config, and its tables are there, empty.
+  # The app boots with Dwarpal's config, and its tables are there.
   use QuickSlips.DataCase, async: true
 
   @tables ~w(dwarpal_users dwarpal_user_tokens dwarpal_identities dwarpal_audit_events)
@@ -27,8 +27,8 @@ defmodule QuickSlips.DwarpalConfigTest do
       assert Dwarpal.Config.get([:sign_in, :registration, :quiet]) == true
     end
 
-    test "has Microsoft switched off, trusting personal accounts and reading the user name claim" do
-      assert Dwarpal.Config.get([:sign_in, :microsoft, :enabled]) == false
+    test "trusts personal Microsoft accounts and reads the user name claim (the providers answered by the fake strategy in the tests)" do
+      assert Dwarpal.Config.get([:sign_in, :microsoft, :enabled]) == true
       assert Dwarpal.Config.get([:sign_in, :microsoft, :trusted_tenants]) == [:personal]
       assert Dwarpal.Config.get([:sign_in, :microsoft, :email_claim]) == "preferred_username"
     end

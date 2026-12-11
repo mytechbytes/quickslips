@@ -44,18 +44,27 @@ if config_env() != :test do
   end
 end
 
-# Social Logins
-config :ueberauth, Ueberauth.Strategy.Google.OAuth,
-  client_id: System.get_env("GOOGLE_CLIENT_ID"),
-  client_secret: System.get_env("GOOGLE_CLIENT_SECRET")
-
-# Microsoft is optional: with no keys set there is no "Continue with Microsoft" button and /auth/microsoft is a 404
-# (`QuickSlips.SocialLogin`), so the code can be deployed before the app is registered with Microsoft. The tests have keys
-# of their own (config/test.exs) and do not read these.
+# Social logins (Dwarpal). A provider is switched on only when both of its keys are set: with none there is no button and
+# /auth/<provider> is a 404, so the code can be deployed before an app is registered with Google or Microsoft. The
+# redirect addresses are /auth/google/callback and /auth/microsoft/callback. The tests have providers of their own
+# (config/test.exs) and do not read these.
 if config_env() != :test do
-  config :ueberauth, Ueberauth.Strategy.Microsoft.OAuth,
-    client_id: System.get_env("MICROSOFT_CLIENT_ID"),
-    client_secret: System.get_env("MICROSOFT_CLIENT_SECRET")
+  keys = fn provider ->
+    id = System.get_env("#{provider}_CLIENT_ID")
+    secret = System.get_env("#{provider}_CLIENT_SECRET")
+    if id not in [nil, ""] and secret not in [nil, ""], do: [client_id: id, client_secret: secret]
+  end
+
+  for {provider, env} <- [google: "GOOGLE", microsoft: "MICROSOFT"] do
+    case keys.(env) do
+      nil ->
+        :ok
+
+      credentials ->
+        config :dwarpal, [{provider, credentials}]
+        config :dwarpal, sign_in: [{provider, [enabled: true]}]
+    end
+  end
 end
 
 # Cloudflare Turnstile. Locally the keys come from .env (Cloudflare's dummy pair); the prod block below

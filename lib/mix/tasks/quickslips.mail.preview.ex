@@ -18,8 +18,8 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
   """
   use Mix.Task
 
-  alias QuickSlips.Accounts.{User, UserNotifier}
   alias QuickSlips.Contact.{Message, Notifier}
+  alias QuickSlips.Emails.Letters
   alias QuickSlips.{Locales, Mail}
 
   @requirements ["app.start"]
@@ -59,15 +59,15 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
   end
 
   defp letter("confirm-account", locale, site),
-    do: UserNotifier.confirmation_letter(user(), site <> "/users/log-in/EXAMPLE-LINK", locale)
+    do: Letters.confirmation(email(), site <> "/users/confirm/EXAMPLE-LINK", locale)
 
   defp letter("log-in", locale, site),
-    do: UserNotifier.login_letter(user(), site <> "/users/log-in/EXAMPLE-LINK", locale)
+    do: Letters.login(email(), site <> "/users/log-in/EXAMPLE-LINK", locale)
 
   defp letter("new-address", locale, site),
     do:
-      UserNotifier.update_email_letter(
-        user(),
+      Letters.update_email(
+        email(),
         site <> "/users/settings/confirm-email/EXAMPLE-LINK",
         locale
       )
@@ -75,7 +75,7 @@ defmodule Mix.Tasks.Quickslips.Mail.Preview do
   defp letter("contact-confirmation", locale, site),
     do: Notifier.confirmation_letter(message(), context(locale, site))
 
-  defp user, do: %User{id: 1, email: "asha@example.com", hashed_password: "example"}
+  defp email, do: "asha@example.com"
 
   defp message do
     %Message{

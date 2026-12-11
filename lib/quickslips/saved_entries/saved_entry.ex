@@ -5,7 +5,7 @@ defmodule QuickSlips.SavedEntries.SavedEntry do
     field :key, :string
     field :name, :string
     field :data, :map
-    field :user_id, :id
+    belongs_to :user, Dwarpal.Accounts.User, type: :binary_id
 
     timestamps(type: :utc_datetime)
   end

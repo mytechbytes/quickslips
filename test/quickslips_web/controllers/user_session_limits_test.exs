@@ -137,7 +137,23 @@ defmodule QuickSlipsWeb.UserSessionLimitsTest do
       conn = log_in(conn, user.email, valid_user_password(), %{"turnstile_token" => "a-token"})
 
       assert get_session(conn, :user_token)
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/users/settings"
+    end
+
+    test "is asked for in the same way of an address that has no account, so that nothing is told",
+         %{
+           conn: conn
+         } do
+      put_limit(:login_captcha, 2, 900)
+      nobody = unique_user_email()
+
+      first = wrong_password(conn, nobody)
+      second = wrong_password(conn, nobody)
+      assert Phoenix.Flash.get(first.assigns.flash, :error) == "Invalid email or password"
+      assert Phoenix.Flash.get(second.assigns.flash, :error) == "Invalid email or password"
+
+      third = wrong_password(conn, nobody)
+      assert Phoenix.Flash.get(third.assigns.flash, :error) =~ "check that you are a person"
     end
 
     test "keeps a right password out when Cloudflare says the visitor is not a person", %{
@@ -176,9 +192,9 @@ defmodule QuickSlipsWeb.UserSessionLimitsTest do
       conn =
         conn
         |> log_in_user(user)
-        |> post(~p"/users/update-password", %{
+        |> post(~p"/users/settings/password", %{
+          "current_password" => valid_user_password(),
           "user" => %{
-            "email" => user.email,
             "password" => "A new pass 99",
             "password_confirmation" => "A new pass 99"
           }

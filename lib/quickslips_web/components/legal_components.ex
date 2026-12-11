@@ -343,8 +343,10 @@ defmodule QuickSlipsWeb.LegalComponents do
         <ul id="legal-cookies">
           <li>
             <code>_quickslips_key</code>
-            keeps you logged in, remembers the language of the last page you saw and protects forms from forgery. It
-            lasts until you close the browser.
+            keeps you logged in, remembers the language of the last page you saw, protects forms from forgery and,
+            when you sign in with Google<span :if={@microsoft_login}> or Microsoft</span>, holds the random code that is
+            checked when you come back, to be sure that you started the sign-in yourself. It lasts until you close the
+            browser.
           </li>
           <li>
             <code>_quick_slips_web_user_remember_me</code>
@@ -356,12 +358,6 @@ defmodule QuickSlipsWeb.LegalComponents do
           <li>
             <code>qs_locale</code>
             remembers the language and country you chose. It is set only when you choose one, and lasts one year.
-          </li>
-          <li>
-            <code>ueberauth.state_param</code> is set only when you start a sign-in with
-            Google<span :if={@microsoft_login}> or Microsoft</span>. It holds a random code
-            that is checked when you come back, to be sure that you started the sign-in yourself. It is deleted when
-            you come back, and in any case it lasts only until you close the browser.
           </li>
           <li>
             Your browser also keeps your light or dark choice, your choice about the visit statistics,

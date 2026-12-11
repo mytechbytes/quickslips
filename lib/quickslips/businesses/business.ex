@@ -10,7 +10,7 @@ defmodule QuickSlips.Businesses.Business do
 
     # The signature that is chosen on a bill when this business is: one of the user's `Signatures`.
     field :signature_id, :id
-    field :user_id, :id
+    belongs_to :user, Dwarpal.Accounts.User, type: :binary_id
 
     timestamps(type: :utc_datetime)
   end

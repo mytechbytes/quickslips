@@ -63,10 +63,18 @@ config :quickslips, :contact_email, nil
 config :quickslips, :turnstile, site_key: "test", secret_key: "test"
 config :quickslips, :turnstile_req_options, plug: {Req.Test, QuickSlips.Turnstile}
 
-# Microsoft sign-in is on in the tests, with keys that exist nowhere else (the tests never reach Microsoft)
-config :ueberauth, Ueberauth.Strategy.Microsoft.OAuth,
-  client_id: "test-microsoft-client-id",
-  client_secret: "test-microsoft-client-secret"
+# Google and Microsoft sign-in are on in the tests, answered by Dwarpal's fake strategy (no network); a test says who
+# the provider reports with `Dwarpal.TestHelpers.stub_oauth_user/1`.
+config :dwarpal,
+  sign_in: [
+    google: [enabled: true, strategy: Dwarpal.Test.FakeStrategy],
+    microsoft: [enabled: true, strategy: Dwarpal.Test.FakeStrategy]
+  ],
+  google: [client_id: "test-google-client-id", client_secret: "test-google-client-secret"],
+  microsoft: [
+    client_id: "test-microsoft-client-id",
+    client_secret: "test-microsoft-client-secret"
+  ]
 
 # Disable swoosh api client as it is only required for production adapters
 config :swoosh, :api_client, false

@@ -4,12 +4,19 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
   import Ecto.Query, only: [from: 2]
   import Phoenix.LiveViewTest
   import QuickSlips.AccountsFixtures
-  import QuickSlips.TaskHelpers
+  import QuickSlips.RateLimitHelpers
   import QuickSlips.TurnstileHelpers
   import Swoosh.TestAssertions
 
-  alias QuickSlips.Accounts.User
+  alias Dwarpal.Accounts.{User, UserToken}
   alias QuickSlips.Repo
+
+  @sent ~r/An email was sent to .*, please follow the link in it to confirm your account/
+
+  setup %{conn: conn} do
+    # Each test comes from an address of its own, so that the counters of one cannot reach another.
+    %{conn: %{conn | remote_ip: unique_ip()}}
+  end
 
   describe "Registration page" do
     test "renders registration page", %{conn: conn} do
@@ -20,13 +27,8 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
     end
 
     test "redirects if already logged in", %{conn: conn} do
-      result =
-        conn
-        |> log_in_user(user_fixture())
-        |> live(~p"/users/register")
-        |> follow_redirect(conn, ~p"/")
-
-      assert {:ok, _conn} = result
+      assert {:error, {:redirect, %{to: "/users/settings"}}} =
+               conn |> log_in_user(user_fixture()) |> live(~p"/users/register")
     end
 
     test "renders errors for invalid data", %{conn: conn} do
@@ -41,29 +43,17 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
       assert result =~ "must have the @ sign and no spaces"
     end
 
-    test "renders password fields and live password errors", %{conn: conn} do
+    test "renders the password field and live password errors", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
       assert has_element?(lv, "#registration_form input[name='user[password]'][type=password]")
 
-      assert has_element?(
-               lv,
-               "#registration_form input[name='user[password_confirmation]'][type=password]"
-             )
-
       result =
         lv
         |> element("#registration_form")
-        |> render_change(
-          user: %{
-            "email" => "me@example.com",
-            "password" => "short",
-            "password_confirmation" => "different"
-          }
-        )
+        |> render_change(user: %{"email" => "me@example.com", "password" => "short"})
 
-      assert result =~ "should be at least 6 character(s)"
-      assert result =~ "does not match password"
+      assert result =~ "should be at least 8 character(s)"
     end
   end
 
@@ -79,17 +69,15 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
         render_submit(form)
         |> follow_redirect(conn, ~p"/users/log-in")
 
-      assert html =~
-               ~r/An email was sent to .*, please access it and use the password you just chose to confirm your account/
-
+      assert html =~ @sent
       assert html =~ "check your spam folder"
       assert Repo.get_by!(User, email: email).confirmed_at == nil
 
-      wait_for_tasks()
       assert_email_sent(to: {nil, email})
     end
 
-    test "sends the confirmation in the language the visitor has chosen", %{conn: conn} do
+    test "sends the confirmation in the language the visitor has chosen, and keeps it on the account",
+         %{conn: conn} do
       conn = conn |> get(~p"/es-es") |> recycle()
 
       {:ok, lv, _html} = live(conn, ~p"/users/register")
@@ -97,21 +85,31 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
 
       email = unique_user_email()
 
-      {:ok, _lv, html} =
+      {:ok, _lv, _html} =
         lv
         |> form("#registration_form", user: valid_user_attributes(email: email))
         |> render_submit()
         |> follow_redirect(conn, ~p"/users/log-in")
 
-      assert html =~ "revisa tu carpeta de spam"
-
-      wait_for_tasks()
+      assert Repo.get_by!(User, email: email).locale == "es-es"
 
       assert_email_sent(fn sent ->
         sent.to == [{"", email}] and sent.subject == "Confirma tu cuenta de QuickSlips" and
-          sent.html_body =~ ~s(<html lang="es") and
-          sent.text_body =~ "escribe la contraseña que elegiste al registrarte"
+          sent.html_body =~ ~s(<html lang="es")
       end)
+    end
+
+    test "the link of the confirmation e-mail is the page that confirms", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/users/register")
+      pass_turnstile(lv)
+
+      email = unique_user_email()
+
+      lv
+      |> form("#registration_form", user: valid_user_attributes(email: email))
+      |> render_submit()
+
+      assert_email_sent(fn sent -> sent.text_body =~ "/users/confirm/" end)
     end
 
     test "asks for the Turnstile check", %{conn: conn} do
@@ -135,7 +133,6 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
 
       assert html =~ "couldn&#39;t check that you are a person"
       assert Repo.get_by(User, email: email) == nil
-      wait_for_tasks()
       refute_email_sent()
     end
 
@@ -154,6 +151,7 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
       assert html =~ "couldn&#39;t check that you are a person"
       assert_push_event(lv, "turnstile:reset", %{})
       assert Repo.get_by(User, email: email) == nil
+      refute_email_sent()
     end
 
     test "what is wrong with the form is told before the check, and uses no token", %{conn: conn} do
@@ -162,22 +160,16 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
       html =
         lv
         |> form("#registration_form",
-          user: %{
-            "email" => unique_user_email(),
-            "password" => "Ab1",
-            "password_confirmation" => "Ab1"
-          }
+          user: %{"email" => unique_user_email(), "password" => "Ab1"}
         )
         |> render_submit()
 
-      assert html =~ "should be at least 6 character(s)"
+      assert html =~ "should be at least 8 character(s)"
       refute html =~ "couldn&#39;t check that you are a person"
     end
 
     test "does not tell that the address has an account: the page says what it says to a new one",
-         %{
-           conn: conn
-         } do
+         %{conn: conn} do
       user = user_fixture(%{email: "test@email.com"})
       {:ok, lv, _html} = live(conn, ~p"/users/register")
       pass_turnstile(lv)
@@ -189,39 +181,63 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
         |> follow_redirect(conn, ~p"/users/log-in")
 
       refute html =~ "has already been taken"
-
-      assert html =~
-               ~r/An email was sent to .*, please access it and use the password you just chose to confirm your account/
+      assert html =~ @sent
 
       # Nothing was made, and the owner of the address is the one who is told.
       assert Repo.aggregate(from(u in User, where: u.email == ^user.email), :count) == 1
-      wait_for_tasks()
       assert_email_sent(to: {nil, user.email})
     end
 
+    test "the answer for an address that has an account is the answer for a new one, word for word",
+         %{conn: conn} do
+      user = user_fixture()
+
+      answer = fn email ->
+        {:ok, lv, _html} = live(conn, ~p"/users/register")
+        pass_turnstile(lv)
+
+        {:ok, _lv, html} =
+          lv
+          |> form("#registration_form", user: valid_user_attributes(email: email))
+          |> render_submit()
+          |> follow_redirect(conn, ~p"/users/log-in")
+
+        [sentence] =
+          Regex.run(~r/An email was sent to .*? check your spam folder\./s, html)
+
+        String.replace(sentence, email, "ADDRESS")
+      end
+
+      assert answer.(user.email) == answer.(unique_user_email())
+    end
+
     test "the e-mail of an address that has an account is the log-in link, and the account is not touched",
-         %{
-           conn: conn
-         } do
+         %{conn: conn} do
       user = user_fixture()
       {:ok, lv, _html} = live(conn, ~p"/users/register")
       pass_turnstile(lv)
 
-      attrs =
-        valid_user_attributes(
-          email: user.email,
-          password: "Another pass 99",
-          password_confirmation: "Another pass 99"
-        )
+      attrs = valid_user_attributes(email: user.email, password: "Another pass 99")
 
       lv |> form("#registration_form", user: attrs) |> render_submit()
-      wait_for_tasks()
 
       reloaded = Repo.get!(User, user.id)
       assert reloaded.hashed_password == user.hashed_password
+      assert Repo.get_by!(UserToken, user_id: user.id).context == "magic_link"
+      assert_email_sent(fn sent -> sent.text_body =~ "/users/log-in/" end)
+    end
 
-      assert QuickSlips.Repo.get_by!(QuickSlips.Accounts.UserToken, user_id: user.id).context ==
-               "login"
+    test "an address that was never confirmed is sent the confirmation again", %{conn: conn} do
+      user = unconfirmed_user_fixture()
+      {:ok, lv, _html} = live(conn, ~p"/users/register")
+      pass_turnstile(lv)
+
+      lv
+      |> form("#registration_form", user: valid_user_attributes(email: user.email))
+      |> render_submit()
+
+      assert Repo.get!(User, user.id).confirmed_at == nil
+      assert_email_sent(fn sent -> sent.text_body =~ "/users/confirm/" end)
     end
 
     test "does not tell either when the password is wrong too: only the password is told", %{
@@ -233,12 +249,10 @@ defmodule QuickSlipsWeb.UserLive.RegistrationTest do
 
       html =
         lv
-        |> form("#registration_form",
-          user: %{"email" => user.email, "password" => "Ab1", "password_confirmation" => "Ab1"}
-        )
+        |> form("#registration_form", user: %{"email" => user.email, "password" => "Ab1"})
         |> render_submit()
 
-      assert html =~ "should be at least 6 character(s)"
+      assert html =~ "should be at least 8 character(s)"
       refute html =~ "has already been taken"
     end
   end

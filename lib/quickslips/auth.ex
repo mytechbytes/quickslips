@@ -1,24 +1,40 @@
 defmodule QuickSlips.Auth do
   @moduledoc """
-  What the rest of the site may ask of the scope of a request: is somebody signed in, who, and which id owns the rows.
+  What the rest of the site may ask of the scope of a request: is somebody signed in, who, which id owns the rows, and
+  may they open the admin pages.
 
-  The scope (`current_scope`) is `nil` for a visitor who is not signed in, and a `QuickSlips.Accounts.Scope` with the
-  user otherwise. Nothing outside this module should depend on that: not `if @current_scope`, not `scope && scope.user`,
-  not `scope.user.id`, not a `%Scope{}` in a function head. A scope for an anonymous visitor may later be a struct whose
-  user is `nil` (which is truthy), and then every one of those checks would be wrong, while a call to the functions
-  here keeps its meaning. So this is the one place that knows how a scope is built and read.
+  The scope (`current_scope`) is a `Dwarpal.Scope`. A visitor who is not signed in has the scope of an anonymous
+  visitor: a struct whose `user` is `nil`. So nothing outside this module may look at the scope itself: not `if
+  @current_scope` (always true), not `scope && scope.user`, not `scope.user.id`, not a `%Scope{}` in a function head.
+  A call to the functions here keeps its meaning whatever the scope is built from, and this is the one place that knows
+  how it is built and read.
 
-    * `signed_in?/1`: whether the scope has a user;
-    * `user/1`: the user, or `nil`;
-    * `user_id/1`: the id of the user, or `nil`;
+    * `signed_in?/1`: whether the scope has a user (`nil`, which older callers still pass, is nobody);
+    * `user/1`: the user (a `Dwarpal.Accounts.User`), or `nil`;
+    * `user_id/1`: the id of the user (a UUID string), or `nil`;
     * `user_id!/1`: the id of the user, and it raises when nobody is signed in. Contexts use it for the owner of the rows
       they read and write, so that an anonymous visitor can never reach them (it fails instead of matching `nil`);
+    * `admin?/1`: whether the signed-in user may open the admin pages (a platform role, see below);
     * `scope_for/1`: the scope of a user (`nil` gives the scope of an anonymous visitor).
+
+  ## Who is an admin
+
+  The people in `ADMIN_EMAILS` get the platform role `platform_admin` of Dwarpal (`QuickSlips.Release.grant_admins/0`,
+  which runs after every migration). The role holds every platform permission, and the admin pages ask for the one
+  permission `"site:admin"`, which the other platform role of Dwarpal (`support`) does not have.
   """
 
-  alias QuickSlips.Accounts.Scope
+  alias Dwarpal.Scope
 
-  @doc "Whether somebody is signed in. `nil` (an anonymous visitor) is not."
+  # The one permission the admin pages ask for. `platform_admin` holds all of them (`:all`); `support` holds two others.
+  @admin_permission "site:admin"
+
+  @doc "The platform permission of the admin pages."
+  def admin_permission, do: @admin_permission
+
+  # Anything with a `user:` is read the same way (a scope, or the map a context such as `QuickSlips.Contact` is given).
+  @doc "Whether somebody is signed in. `nil` and the scope of an anonymous visitor are not."
+  def signed_in?(%Scope{} = scope), do: Scope.signed_in?(scope)
   def signed_in?(%{user: %{}}), do: true
   def signed_in?(_scope), do: false
 
@@ -41,6 +57,10 @@ defmodule QuickSlips.Auth do
       id -> id
     end
   end
+
+  @doc "Whether the signed-in user holds the platform permission of the admin pages."
+  def admin?(%Scope{} = scope), do: Dwarpal.platform_can?(scope, @admin_permission)
+  def admin?(_scope), do: false
 
   @doc "The scope of `user`; `nil` gives the scope of a visitor who is not signed in."
   def scope_for(user), do: Scope.for_user(user)

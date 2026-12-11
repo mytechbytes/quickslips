@@ -41,17 +41,6 @@ config :phoenix_live_view,
   # the attribute set on all root tags. Used for Phoenix.LiveView.ColocatedCSS.
   root_tag_attribute: "phx-r"
 
-# Social Logins
-config :ueberauth, Ueberauth,
-  providers: [
-    google: {Ueberauth.Strategy.Google, [default_scope: "email profile"]},
-    # Microsoft's own default scope also asks for "offline_access" (a refresh token). We never keep a token: we only
-    # sign the person in and read their name and sign-in address once, so that is all that is asked.
-    microsoft:
-      {Ueberauth.Strategy.Microsoft,
-       [default_scope: "https://graph.microsoft.com/user.read openid"]}
-  ]
-
 # Configure the mailer
 #
 # By default it uses the "Local" adapter which stores the emails
@@ -64,7 +53,9 @@ config :quickslips, QuickSlips.Mailer, adapter: Swoosh.Adapters.Local
 # The From address of every email. Production sets it from the MAIL_FROM environment variable.
 config :quickslips, :mail_from, "no-reply@mytechbytes.in"
 
-# Dwarpal (sign-in, identity tables). Release 3 only adds it: nothing of the site calls it yet.
+# Dwarpal: sign-in, accounts, sessions, mail of the accounts and the admin role (`QuickSlips.Auth` is the one place of
+# the site that reads its scope). Google and Microsoft are switched on from the environment, when their keys exist
+# (config/runtime.exs).
 # `profile.locales` is the list of `QuickSlips.Locales` (the config is read before that module exists, so it is written
 # out here; a test keeps the two equal). The e-mail sender is the one of the site (`MAIL_FROM` in production, see
 # config/runtime.exs). Cookies stay `secure` (Dwarpal's default): only config/dev.exs turns that off, for HTTP.
@@ -77,7 +68,8 @@ config :dwarpal,
   sign_in: [
     password: [min_length: 8, legacy_hasher: Dwarpal.LegacyHasher.Bcrypt],
     registration: [quiet: true],
-    # Off until the cutover release; then switched on from the environment variables, when the keys exist.
+    # Personal Microsoft accounts only are trusted for the address (its sign-in name, which is the account's own address).
+    # Switched on from the environment variables when the keys exist (config/runtime.exs).
     microsoft: [enabled: false, trusted_tenants: [:personal], email_claim: "preferred_username"]
   ],
   captcha: [module: QuickSlips.TurnstileCaptcha, param: "cf-turnstile-response"],

@@ -2,7 +2,9 @@ defmodule QuickSlipsWeb.Router do
   use QuickSlipsWeb, :router
   use ErrorTracker.Web, :router
 
-  import QuickSlipsWeb.UserAuth
+  import Dwarpal.Auth
+  import QuickSlipsWeb.DwarpalRouter
+  import QuickSlipsWeb.AdminAuth, only: [require_admin: 2]
 
   pipeline :browser do
     plug :accepts, ["html"]
@@ -93,24 +95,17 @@ defmodule QuickSlipsWeb.Router do
 
     # The dashboard has its script and its styles in the page itself, so they need the nonce of the policy.
     error_tracker_dashboard "/errors",
-      on_mount: [{QuickSlipsWeb.UserAuth, :require_admin}],
+      on_mount: [{QuickSlipsWeb.AdminAuth, :require_admin}],
       csp_nonce_assign_key: :csp_nonce
   end
 
-  scope "/auth", QuickSlipsWeb do
-    pipe_through :browser
+  ## Authentication routes (Dwarpal): the provider sign-in, log in and out, the password and address change
+  dwarpal_routes()
 
-    get "/:provider", AuthController, :request
-    get "/:provider/callback", AuthController, :callback
-  end
-
-  ## Authentication routes
-
-  # Everything that is not a LiveView and needs a login: a controller route is guarded by the plug.
+  # Everything else that is not a LiveView and needs a login: a controller route is guarded by the plug.
   scope "/", QuickSlipsWeb do
     pipe_through [:browser, :require_authenticated_user]
 
-    post "/users/update-password", UserSessionController, :update_password
     get "/uploads/:user_id/:file", UploadController, :show
     get "/history/:id/download", HistoryController, :download
   end
@@ -127,8 +122,6 @@ defmodule QuickSlipsWeb.Router do
 
     # The language and country switch: remembers the choice, then goes to the same page in the new locale.
     post "/locale", LocaleController, :update
-    post "/users/log-in", UserSessionController, :create
-    delete "/users/log-out", UserSessionController, :delete
 
     get "/source/:slug/:template", TemplateSourceController, :show
     get "/healthz", HealthController, :show
@@ -136,20 +129,18 @@ defmodule QuickSlipsWeb.Router do
     # One live session for every page of the site, so that a click on a link is a live navigation (no new
     # page) wherever it goes: the catalogue, a bill, the dashboard. A live navigation only works inside one
     # live session, and it does not run the plugs again; so each LiveView that needs a login says so with
-    # `on_mount {QuickSlipsWeb.UserAuth, :require_authenticated}`, and its first load is guarded by the plug.
+    # `on_mount {Dwarpal.Auth.LiveHooks, :require_authenticated}`, and its first load is guarded by the plug.
     live_session :current_user,
       # The visitor's address, from the request that loads the page (a LiveView cannot see it behind the proxy): the
       # log-in and sign-up pages count their brakes by it.
       session: {QuickSlipsWeb.ClientSession, :session, []},
       on_mount: [
         {QuickSlipsWeb.Plugs.Locale, :default},
-        {QuickSlipsWeb.UserAuth, :mount_current_scope}
+        {Dwarpal.Auth.LiveHooks, :mount_current_scope}
       ] do
       scope "/" do
         pipe_through [:require_authenticated_user]
 
-        live "/users/settings", UserLive.Settings, :edit
-        live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
         live "/dashboard", DashboardLive, :index
         live "/businesses", BusinessLive.Index, :index
         live "/businesses/new", BusinessLive.Form, :new
@@ -169,9 +160,8 @@ defmodule QuickSlipsWeb.Router do
         live "/messages/:id", MessageLive.Show, :show
       end
 
-      live "/users/register", UserLive.Registration, :new
-      live "/users/log-in", UserLive.Login, :new
-      live "/users/log-in/:token", UserLive.Confirmation, :new
+      # Sign up, log in, the links in e-mails and the settings page (Dwarpal's screens, in the site's look).
+      dwarpal_live_routes()
 
       # The sitemap for people; the one for search engines is /sitemap.xml (a controller, above). Like every
       # single-segment address, it comes above `/:locale`.

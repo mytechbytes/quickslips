@@ -2,7 +2,7 @@ defmodule QuickSlipsWeb.BusinessLive.Show do
   use QuickSlipsWeb, :live_view
 
   # A live navigation does not run the router's plugs, so the login is checked here too.
-  on_mount {QuickSlipsWeb.UserAuth, :require_authenticated}
+  on_mount {Dwarpal.Auth.LiveHooks, :require_authenticated}
 
   alias QuickSlips.Businesses
   alias QuickSlips.Signatures

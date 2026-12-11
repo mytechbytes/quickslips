@@ -19,7 +19,6 @@ defmodule QuickSlips.Contact do
   import Ecto.Query
   require Logger
 
-  alias QuickSlips.Accounts
   alias QuickSlips.Auth
   alias QuickSlips.Contact.{Message, Notifier}
   alias QuickSlips.{Locales, Quota, Repo, Site}
@@ -342,7 +341,7 @@ defmodule QuickSlips.Contact do
   # The pages for the owner check who is asking, and so does this: a page that forgets to is not the only thing
   # between a visitor and everybody's messages.
   defp admin!(scope) do
-    Accounts.admin?(Auth.user(scope)) ||
+    Auth.admin?(scope) ||
       raise ArgumentError, "only an admin can read the messages of the contact form"
   end
 end

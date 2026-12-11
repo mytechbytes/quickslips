@@ -1,8 +1,8 @@
 defmodule QuickSlips.Emails do
   @moduledoc """
   The wording of the e-mails Dwarpal sends (`config :dwarpal, email: [templates: QuickSlips.Emails]`), made from the
-  letters the site already has (`QuickSlips.Accounts.UserNotifier`) and printed by `QuickSlips.Mail.render/2`, so the
-  look is the one of every other e-mail of the site.
+  letters of `QuickSlips.Emails.Letters` and printed by `QuickSlips.Mail.render/2`, so the look is the one of every other
+  e-mail of the site.
 
   The language is the one of the recipient's saved locale (`assigns.locale`, in any case: Dwarpal may give `"hi-IN"`,
   the site's codes are `"hi-in"`), and the default locale when it is missing or not one of `QuickSlips.Locales`.
@@ -10,7 +10,7 @@ defmodule QuickSlips.Emails do
   """
   @behaviour Dwarpal.Email.Templates
 
-  alias QuickSlips.Accounts.{User, UserNotifier}
+  alias QuickSlips.Emails.Letters
   alias QuickSlips.{Locales, Mail, Site}
 
   @impl true
@@ -36,16 +36,11 @@ defmodule QuickSlips.Emails do
 
   defp locale(_none), do: Locales.default()
 
-  # The letters of the site take a user for the address of their foot line ("because <address> ...").
-  defp user(assigns), do: %User{email: assigns[:email] || "", hashed_password: nil}
-
-  defp letter(:confirmation, a, locale),
-    do: UserNotifier.confirmation_letter(user(a), a.url, locale)
-
-  defp letter(:magic_link, a, locale), do: UserNotifier.login_letter(user(a), a.url, locale)
+  defp letter(:confirmation, a, locale), do: Letters.confirmation(a.email, a.url, locale)
+  defp letter(:magic_link, a, locale), do: Letters.login(a.email, a.url, locale)
 
   defp letter(:change_email_instructions, a, locale),
-    do: UserNotifier.update_email_letter(user(a), a.url, locale)
+    do: Letters.update_email(a.email, a.url, locale)
 
   defp letter(_kind, _assigns, _locale), do: nil
 end

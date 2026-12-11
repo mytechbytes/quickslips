@@ -583,7 +583,7 @@ defmodule QuickSlipsWeb.Layouts do
       assigns
       |> assign(:user, QuickSlips.Auth.user(assigns.current_scope))
       |> assign(:contact?, QuickSlips.Contact.available?())
-      |> assign(:admin?, QuickSlips.Accounts.admin?(QuickSlips.Auth.user(assigns.current_scope)))
+      |> assign(:admin?, QuickSlips.Auth.admin?(assigns.current_scope))
 
     ~H"""
     <div class="flex min-h-screen flex-col">

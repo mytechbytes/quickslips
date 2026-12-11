@@ -3,7 +3,6 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
 
   import Phoenix.LiveViewTest
   import QuickSlips.AccountsFixtures
-  import QuickSlips.TaskHelpers
   import QuickSlips.TurnstileHelpers
   import Swoosh.TestAssertions
 
@@ -32,31 +31,24 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
       assert html =~ "If your email is in our system"
       assert html =~ "check your spam folder"
 
-      # The e-mail is made and sent by a task, so the page does not wait for it.
-      wait_for_tasks()
-
-      assert QuickSlips.Repo.get_by!(QuickSlips.Accounts.UserToken, user_id: user.id).context ==
-               "login"
+      assert QuickSlips.Repo.get_by!(Dwarpal.Accounts.UserToken, user_id: user.id).context ==
+               "magic_link"
 
       assert_email_sent(to: {nil, user.email})
     end
 
-    test "sends the e-mail in the language the visitor has chosen", %{conn: conn} do
+    # The e-mail is in the language saved on the account (a person who signed up on the Hindi page has Hindi saved), as
+    # the page the link is asked from does not decide it.
+    test "sends the e-mail in the language saved on the account", %{conn: conn} do
       user = user_fixture()
-      conn = conn |> get(~p"/hi-in") |> recycle()
+      {:ok, _user} = Dwarpal.Accounts.update_user_profile(user, %{locale: "hi-in"})
 
       {:ok, lv, _html} = live(conn, ~p"/users/log-in")
       pass_turnstile(lv)
 
-      {:ok, _lv, html} =
-        form(lv, "#login_form_magic", user: %{email: user.email})
-        |> render_submit()
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      # the page and the e-mail speak the same language
-      assert html =~ "स्पैम फ़ोल्डर"
-
-      wait_for_tasks()
+      lv
+      |> form("#login_form_magic", user: %{email: user.email})
+      |> render_submit()
 
       assert_email_sent(fn email ->
         email.to == [{"", user.email}] and email.subject == "आपका QuickSlips लॉग इन लिंक" and
@@ -75,7 +67,6 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
 
       assert html =~ "If your email is in our system"
 
-      wait_for_tasks()
       refute_email_sent()
     end
 
@@ -96,9 +87,8 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
 
       # The page stays, and says what is wrong
       assert html =~ "couldn&#39;t check that you are a person"
-      wait_for_tasks()
       refute_email_sent()
-      assert QuickSlips.Repo.get_by(QuickSlips.Accounts.UserToken, user_id: user.id) == nil
+      assert QuickSlips.Repo.get_by(Dwarpal.Accounts.UserToken, user_id: user.id) == nil
     end
 
     test "sends nothing when Cloudflare says the visitor is not a person, and asks for a new check",
@@ -114,14 +104,13 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
 
       assert html =~ "couldn&#39;t check that you are a person"
       assert_push_event(lv, "turnstile:reset", %{})
-      wait_for_tasks()
       refute_email_sent()
     end
   end
 
   describe "user login - password" do
     test "redirects if user logs in with valid credentials", %{conn: conn} do
-      user = user_fixture() |> set_password()
+      user = user_fixture()
 
       {:ok, lv, _html} = live(conn, ~p"/users/log-in")
 
@@ -132,7 +121,7 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
 
       conn = submit_form(form, conn)
 
-      assert redirected_to(conn) == ~p"/"
+      assert redirected_to(conn) == ~p"/users/settings"
     end
 
     test "redirects to login page with a flash error if credentials are invalid", %{
@@ -165,21 +154,21 @@ defmodule QuickSlipsWeb.UserLive.LoginTest do
     end
   end
 
-  describe "re-authentication (sudo mode)" do
+  describe "a visitor who is already logged in" do
     setup %{conn: conn} do
       user = user_fixture()
       %{user: user, conn: log_in_user(conn, user)}
     end
 
-    test "shows login page with email filled in", %{conn: conn, user: user} do
-      {:ok, _lv, html} = live(conn, ~p"/users/log-in")
+    test "is sent to the settings page, not shown the log-in page", %{conn: conn} do
+      assert {:error, {:redirect, %{to: "/users/settings"}}} = live(conn, ~p"/users/log-in")
+    end
 
-      assert html =~ "You need to reauthenticate"
-      refute html =~ "Create your account"
-      assert html =~ "Email me a link"
+    test "is sent there by a live navigation too, which does not run the plugs", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/en-in")
 
-      assert html =~
-               ~s(<input type="email" name="user[email]" id="login_form_magic_email" value="#{user.email}")
+      assert {:error, {:redirect, %{to: "/users/settings"}}} =
+               live_redirect(lv, to: ~p"/users/log-in")
     end
   end
 end

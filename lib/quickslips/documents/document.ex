@@ -11,7 +11,7 @@ defmodule QuickSlips.Documents.Document do
     # The language the document was made in, and what else shaped it: `%{"country" => "in", "currency" => "INR"}`.
     field :language, :string, default: "en"
     field :options, :map, default: %{}
-    field :user_id, :id
+    belongs_to :user, Dwarpal.Accounts.User, type: :binary_id
     field :business_id, :id
 
     # The signature that was drawn on the document (a saved one, or none: the place to sign by hand).

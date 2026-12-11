@@ -19,7 +19,7 @@ defmodule QuickSlipsWeb.LegalLive do
      assign(socket,
        page_title: Map.fetch!(@titles, socket.assigns.live_action),
        contact_email: QuickSlips.Site.contact_email(),
-       microsoft_login: QuickSlipsWeb.SocialLogin.enabled?(:microsoft)
+       microsoft_login: Dwarpal.OAuth.enabled?(:microsoft)
      )}
   end
 
