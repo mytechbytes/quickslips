@@ -32,6 +32,14 @@ defmodule QuickSlips.AuthTestHelpers do
     |> QuickSlips.Repo.update!()
   end
 
+  @doc "The id that owns the rows of a user, or of a scope or conn-like `%{user: user}` (`nil` for nobody)."
+  def owner_id(%{user: _} = scope), do: Auth.user_id(scope)
+  def owner_id(%{id: id}), do: id
+  def owner_id(nil), do: nil
+
+  @doc "The folder of a user's (or scope's) uploads inside the uploads folder."
+  def owner_dir(user_or_scope), do: QuickSlips.Uploads.owner_dir(owner_id(user_or_scope))
+
   @doc "The scope of `user`, as the site builds it for a request (`nil` is a visitor who is not signed in)."
   def scope_for(user), do: Auth.scope_for(user)
 

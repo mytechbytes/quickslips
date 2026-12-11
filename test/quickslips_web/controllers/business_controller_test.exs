@@ -99,7 +99,12 @@ defmodule QuickSlipsWeb.BusinessControllerTest do
 
     test "never saves a logo or an owner sent along", %{conn: conn, scope: scope} do
       other = QuickSlips.AccountsFixtures.user_scope_fixture()
-      params = Map.merge(@details, %{logo_path: "1/stolen.png", user_id: other.user.id})
+
+      params =
+        Map.merge(@details, %{
+          logo_path: "1/stolen.png",
+          user_id: QuickSlips.AuthTestHelpers.owner_id(other)
+        })
 
       assert %{"business" => %{"logo_url" => nil}} =
                conn |> post(~p"/api/businesses", params) |> json_response(200)

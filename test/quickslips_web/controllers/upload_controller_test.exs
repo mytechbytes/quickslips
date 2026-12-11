@@ -50,7 +50,11 @@ defmodule QuickSlipsWeb.UploadControllerTest do
       stored_image(user.id)
 
       File.write!(
-        Path.join([QuickSlips.Uploads.root(), Integer.to_string(user.id), "notes.txt"]),
+        Path.join([
+          QuickSlips.Uploads.root(),
+          QuickSlips.Uploads.owner_dir(user.id),
+          "notes.txt"
+        ]),
         "secret"
       )
 

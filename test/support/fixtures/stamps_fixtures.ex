@@ -14,7 +14,7 @@ defmodule QuickSlips.StampsFixtures do
     attrs = Enum.into(attrs, %{name: "Stamp #{System.unique_integer([:positive])}"})
 
     folder =
-      Path.join(QuickSlips.Uploads.root(), Integer.to_string(QuickSlips.Auth.user_id(scope)))
+      Path.join(QuickSlips.Uploads.root(), QuickSlips.AuthTestHelpers.owner_dir(scope))
 
     ExUnit.Callbacks.on_exit(fn -> File.rm_rf(folder) end)
 

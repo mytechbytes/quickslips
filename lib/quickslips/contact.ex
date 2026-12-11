@@ -61,7 +61,7 @@ defmodule QuickSlips.Contact do
       {:ok, %{message | reference: reference(), website: nil}}
     else
       with {:ok, owner} <- address(),
-           {:ok, claimed} <- claim(context[:user]),
+           {:ok, claimed} <- claim(Auth.user_id(context)),
            {:ok, saved} <- save(message, context, claimed) do
         broadcast({:created, saved})
         tell_later(saved, owner, context)
@@ -81,11 +81,11 @@ defmodule QuickSlips.Contact do
 
   # Takes one message from the ceiling of the user (when there is one) and one from the ceiling of the site; if
   # either is full, what was taken is given back.
-  defp claim(user) do
+  defp claim(owner_id) do
     limits = limits()
 
     slots =
-      if(user, do: [{"contact:u:#{user.id}", limits.user}], else: []) ++
+      if(owner_id, do: [{"contact:u:#{owner_id}", limits.user}], else: []) ++
         [{"contact:all", limits.all}]
 
     Enum.reduce_while(slots, {:ok, []}, fn {key, limit}, {:ok, taken} ->
@@ -108,14 +108,15 @@ defmodule QuickSlips.Contact do
   end
 
   defp save(message, context, claimed) do
-    user = context[:user]
+    # The context carries the signed-in user under `:user` (or `nil`), like a scope does.
+    owner_id = Auth.user_id(context)
 
     message = %{
       message
       | reference: reference(),
         locale: Locales.hreflang(context.locale),
         page: context[:page],
-        user_id: user && user.id,
+        user_id: owner_id,
         website: nil
     }
 

@@ -121,7 +121,11 @@ defmodule QuickSlipsWeb.GenerateControllerTest do
 
     test "is a 404 for somebody else's business, and costs no download", %{conn: conn, user: user} do
       other = QuickSlips.AccountsFixtures.user_scope_fixture()
-      business = business_fixture(other, %{}, %{logo_path: stored_image(other.user.id)})
+
+      business =
+        business_fixture(other, %{}, %{
+          logo_path: stored_image(QuickSlips.AuthTestHelpers.owner_id(other))
+        })
 
       assert {404, _headers, body} =
                assert_error_sent(404, fn -> generate(conn, %{business_id: business.id}) end)

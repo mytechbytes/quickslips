@@ -52,4 +52,14 @@ defmodule QuickSlips.AuthTest do
       assert Auth.signed_in?(user_scope_fixture())
     end
   end
+
+  describe "QuickSlips.AuthTestHelpers.owner_id/1" do
+    test "reads the id of a user, of a scope and of nobody" do
+      user = user_fixture()
+
+      assert QuickSlips.AuthTestHelpers.owner_id(user) == user.id
+      assert QuickSlips.AuthTestHelpers.owner_id(Auth.scope_for(user)) == user.id
+      assert QuickSlips.AuthTestHelpers.owner_id(nil) == nil
+    end
+  end
 end
