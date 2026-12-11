@@ -233,6 +233,9 @@ if config_env() == :prod do
   # The address the emails are sent from (an address on a domain you control).
   config :quickslips, :mail_from, System.fetch_env!("MAIL_FROM")
 
+  # Dwarpal sends from the same address (Config merges this with the `email:` keys of config/config.exs).
+  config :dwarpal, email: [from: {"QuickSlips", System.fetch_env!("MAIL_FROM")}]
+
   config :quickslips, :typst_bin, System.get_env("TYPST_BIN", "/usr/local/bin/typst")
   config :quickslips, :uploads_dir, System.get_env("UPLOADS_DIR", "/data/uploads")
 end

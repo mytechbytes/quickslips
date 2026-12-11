@@ -79,3 +79,6 @@ config :swoosh, :api_client, false
 # The policy of the pages only reports here (in the browser's console): the tools of development (live reload, the
 # debugger) put scripts into the pages that it would refuse. To try the policy as it is in production: `CSP_MODE=enforce mix phx.server`.
 config :quickslips, :csp, :report_only
+
+# Dwarpal's cookies are `secure` by default; the development server speaks plain HTTP.
+config :dwarpal, auth: [secure_cookies: false]

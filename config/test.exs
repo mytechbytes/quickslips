@@ -2,6 +2,18 @@ import Config
 
 # Only in tests, remove the complexity from the password hashing algorithm
 config :bcrypt_elixir, :log_rounds, 1
+config :argon2_elixir, t_cost: 1, m_cost: 8
+
+# Dwarpal's brakes out of reach of the tests (they all come from one address).
+config :dwarpal,
+  rate_limits: [
+    sign_in: {1_000_000, :minute},
+    magic_link: {1_000_000, :minute},
+    reset_password: {1_000_000, :minute}
+  ]
+
+# E-mails are sent in the test's own process, so a test can read them (Swoosh.TestAssertions).
+config :dwarpal, email: [async: false]
 
 # Configure your database
 #

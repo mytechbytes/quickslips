@@ -64,6 +64,41 @@ config :quickslips, QuickSlips.Mailer, adapter: Swoosh.Adapters.Local
 # The From address of every email. Production sets it from the MAIL_FROM environment variable.
 config :quickslips, :mail_from, "no-reply@mytechbytes.in"
 
+# Dwarpal (sign-in, identity tables). Release 3 only adds it: nothing of the site calls it yet.
+# `profile.locales` is the list of `QuickSlips.Locales` (the config is read before that module exists, so it is written
+# out here; a test keeps the two equal). The e-mail sender is the one of the site (`MAIL_FROM` in production, see
+# config/runtime.exs). Cookies stay `secure` (Dwarpal's default): only config/dev.exs turns that off, for HTTP.
+config :dwarpal,
+  repo: QuickSlips.Repo,
+  endpoint: QuickSlipsWeb.Endpoint,
+  mailer: QuickSlips.Mailer,
+  pubsub: QuickSlips.PubSub,
+  tenancy: :none,
+  sign_in: [
+    password: [min_length: 8, legacy_hasher: Dwarpal.LegacyHasher.Bcrypt],
+    registration: [quiet: true],
+    # Off until the cutover release; then switched on from the environment variables, when the keys exist.
+    microsoft: [enabled: false, trusted_tenants: [:personal], email_claim: "preferred_username"]
+  ],
+  captcha: [module: QuickSlips.TurnstileCaptcha, param: "cf-turnstile-response"],
+  email: [
+    from: {"QuickSlips", "no-reply@mytechbytes.in"},
+    templates: QuickSlips.Emails,
+    hook: QuickSlips.MailHeaders,
+    async: true
+  ],
+  profile: [
+    locales: ~w(en-in hi-in es-es en-us zh-cn de-de ja-jp en-gb fr-fr it-it pt-br en-ca fr-ca),
+    default_locale: "en-in"
+  ],
+  auth: [
+    remember_me_cookie: "_quick_slips_web_user_remember_me",
+    signed_in_path: "/users/settings"
+  ],
+  # Per address and per e-mail, a minute at a time. Dwarpal's own 5 and 3 are tight for people on a shared mobile
+  # network; revisit with real numbers.
+  rate_limits: [sign_in: {10, :minute}, magic_link: {5, :minute}]
+
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
