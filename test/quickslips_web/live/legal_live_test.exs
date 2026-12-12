@@ -135,18 +135,12 @@ defmodule QuickSlipsWeb.LegalLiveTest do
 
       assert remembered.resp_cookies["_quick_slips_web_user_remember_me"]
 
-      # Starting a sign-in with Google or with Microsoft sets the one that checks, when the visitor comes back,
-      # that they started it themselves (Ueberauth's `state`). It is a session cookie: no `max_age`, no `expires`.
+      # Starting a sign-in with Google or with Microsoft sets no cookie of its own: the code that is checked when the
+      # visitor comes back is kept in the session.
       for provider <- ~w(google microsoft) do
         started = get(build_conn(), "/auth/#{provider}")
 
-        header =
-          started
-          |> get_resp_header("set-cookie")
-          |> Enum.find(&String.starts_with?(&1, "ueberauth.state_param="))
-
-        assert header, provider
-        refute header =~ ~r/max-age|expires/i, provider
+        assert Map.keys(started.resp_cookies) -- ["_quickslips_key", "vid"] == [], provider
       end
 
       assert Enum.sort(listed) ==
@@ -154,38 +148,18 @@ defmodule QuickSlipsWeb.LegalLiveTest do
                  "_quickslips_key",
                  "_quick_slips_web_user_remember_me",
                  "vid",
-                 QuickSlipsWeb.Plugs.Locale.cookie_name(),
-                 "ueberauth.state_param"
+                 QuickSlipsWeb.Plugs.Locale.cookie_name()
                ])
     end
 
-    test "says that the cookie of the sign-in goes away when the visitor comes back, as it does",
-         %{
-           conn: conn
-         } do
-      # Ueberauth deletes it as soon as the state that comes back matches it. A callback with a state that does not
-      # match (a forged one) is turned away and the cookie is left, which is why the text also says it ends with the browser.
+    test "says that the session cookie holds the code of the sign-in with a provider, as it does",
+         %{conn: conn} do
       started = get(conn, ~p"/auth/microsoft")
 
-      state =
-        started
-        |> redirected_to(302)
-        |> URI.parse()
-        |> Map.fetch!(:query)
-        |> URI.decode_query()
-        |> Map.fetch!("state")
-
-      cookie = started.resp_cookies["ueberauth.state_param"].value
-
-      returned =
-        build_conn()
-        |> put_req_header("cookie", "ueberauth.state_param=#{cookie}")
-        |> get("/auth/microsoft/callback", %{"state" => state, "error" => "access_denied"})
-
-      assert returned.resp_cookies["ueberauth.state_param"].max_age == 0
+      assert started.resp_cookies["_quickslips_key"]
 
       assert words(conn, "/privacy", "legal-privacy") =~
-               "It is deleted when you come back, and in any case it lasts only until you close the browser."
+               "holds the random code that is checked when you come back"
     end
 
     test "says that Google Analytics is used, names its cookies and says how to stop it", %{
@@ -232,6 +206,36 @@ defmodule QuickSlipsWeb.LegalLiveTest do
       assert bundle_starts_it == policy_says_so
     end
 
+    test "says how long the security records are kept: the days the application keeps them for",
+         %{conn: conn} do
+      days = QuickSlips.AuditPruner.configured_retention_days()
+
+      for id <- ["legal-security-short", "legal-security-records", "legal-security-retention"] do
+        assert words(conn, "/privacy", id) =~ "#{days} days", id
+      end
+
+      assert words(conn, "/privacy", "legal-security-records") =~ "IP address"
+    end
+
+    test "says that the sessions can be seen and ended on the devices page, which exists", %{
+      conn: conn
+    } do
+      assert words(conn, "/privacy", "legal-security-records") =~ "Devices page"
+
+      {:ok, lv, _html} = conn |> log_in_user(user_fixture()) |> live(~p"/users/settings")
+      assert has_element?(lv, ~s(#devices-link[href="/users/sessions"]))
+    end
+
+    test "says how long a log-in lasts, as the configuration has it", %{conn: conn} do
+      days = Dwarpal.Config.get([:session, :ttl_days])
+
+      assert Dwarpal.Config.get([:session, :remember_me_days]) == days
+
+      cookies = words(conn, "/privacy", "legal-cookies")
+      assert cookies =~ "or after #{days} days"
+      assert cookies =~ "and lasts #{days} days"
+    end
+
     test "says what is kept for an account, and for a visitor who has none", %{conn: conn} do
       text = words(conn, "/privacy", "legal-privacy")
 
@@ -264,7 +268,7 @@ defmodule QuickSlipsWeb.LegalLiveTest do
     test "is in neither page while there is no button: the pages say only what the site does", %{
       conn: conn
     } do
-      put_microsoft_keys([])
+      put_provider_enabled(:microsoft, false)
 
       assert words(conn, "/terms", "legal-terms") =~ "or with Google."
       refute words(conn, "/terms", "legal-terms") =~ "Microsoft"

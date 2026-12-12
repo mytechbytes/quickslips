@@ -611,7 +611,7 @@
         id="bill-preview-column"
         class={[
           "lg:sticky lg:self-start lg:overflow-y-auto",
-          if(@current_scope && @current_scope.user,
+          if(signed_in?(@current_scope),
             do: "lg:top-20 lg:max-h-[calc(100vh-6rem)]",
             else: "lg:top-4 lg:max-h-[calc(100vh-2rem)]"
           )

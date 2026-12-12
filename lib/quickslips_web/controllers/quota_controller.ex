@@ -1,6 +1,7 @@
 defmodule QuickSlipsWeb.QuotaController do
   use QuickSlipsWeb, :controller
 
+  alias QuickSlips.Auth
   alias QuickSlips.Downloads
 
   def show(conn, _params) do
@@ -8,7 +9,7 @@ defmodule QuickSlipsWeb.QuotaController do
 
     status =
       Downloads.status(%{
-        user: scope && scope.user,
+        user: Auth.user(scope),
         visitor_id: conn.assigns.visitor_id,
         ip: conn.remote_ip |> :inet.ntoa() |> to_string()
       })

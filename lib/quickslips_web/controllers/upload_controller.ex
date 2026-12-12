@@ -5,6 +5,7 @@ defmodule QuickSlipsWeb.UploadController do
   """
   use QuickSlipsWeb, :controller
 
+  alias QuickSlips.Auth
   alias QuickSlips.Uploads
 
   @content_types %{".png" => "image/png", ".jpg" => "image/jpeg"}
@@ -21,7 +22,7 @@ defmodule QuickSlipsWeb.UploadController do
   end
 
   def show(conn, %{"user_id" => user_id, "file" => file}) do
-    owner? = Integer.to_string(conn.assigns.current_scope.user.id) == user_id
+    owner? = Uploads.owner_dir(Auth.user_id!(conn.assigns.current_scope)) == user_id
 
     # The name is a random 16-character hex string and one of two extensions: nothing else gets in.
     safe? = Regex.match?(~r/^[a-f0-9]{16}\.(png|jpg)$/, file)

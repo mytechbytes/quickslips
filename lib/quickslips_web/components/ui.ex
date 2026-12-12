@@ -24,11 +24,9 @@ defmodule QuickSlipsWeb.UI do
   alias Phoenix.LiveView.JS
   alias QuickSlips.Locales
   alias QuickSlips.Regions
-  alias QuickSlipsWeb.SocialLogin
 
-  @doc "True when the scope carries a logged-in user."
-  def signed_in?(%{user: %{}}), do: true
-  def signed_in?(_scope), do: false
+  @doc "True when the scope carries a logged-in user (see `QuickSlips.Auth`)."
+  defdelegate signed_in?(scope), to: QuickSlips.Auth
 
   @doc "Two letters for an avatar: from the name when there is one, else from the email."
   def initials(user) do
@@ -365,12 +363,20 @@ defmodule QuickSlipsWeb.UI do
     """
   end
 
-  @doc "The Continue with Google button. A normal link: it leaves the app for Google."
+  @doc """
+  The Continue with Google button. A normal link: it leaves the app for Google. Drawn only when this server has the keys
+  of the app registered with Google (`Dwarpal.OAuth.enabled?/1`), so it is never a way to an error page.
+  """
   attr :id, :string, default: "google-login"
 
   def google_button(assigns) do
     ~H"""
-    <.social_link id={@id} href={~p"/auth/google"} logo={~p"/images/google.svg"}>
+    <.social_link
+      :if={Dwarpal.OAuth.enabled?(:google)}
+      id={@id}
+      href={~p"/auth/google"}
+      logo={~p"/images/google.svg"}
+    >
       {gettext("Continue with Google")}
     </.social_link>
     """
@@ -378,14 +384,14 @@ defmodule QuickSlipsWeb.UI do
 
   @doc """
   The Continue with Microsoft button, for personal, work and school accounts. Drawn only when this server has the keys of
-  the app registered with Microsoft (`SocialLogin.enabled?/1`), so it is never a way to an error page.
+  the app registered with Microsoft (`Dwarpal.OAuth.enabled?/1`), so it is never a way to an error page.
   """
   attr :id, :string, default: "microsoft-login"
 
   def microsoft_button(assigns) do
     ~H"""
     <.social_link
-      :if={SocialLogin.enabled?(:microsoft)}
+      :if={Dwarpal.OAuth.enabled?(:microsoft)}
       id={@id}
       href={~p"/auth/microsoft"}
       logo={~p"/images/microsoft.svg"}

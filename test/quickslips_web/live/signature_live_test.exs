@@ -17,7 +17,9 @@ defmodule QuickSlipsWeb.SignatureLiveTest do
     setup :register_and_log_in_user
 
     setup %{user: user} do
-      on_exit(fn -> File.rm_rf(Path.join(Uploads.root(), Integer.to_string(user.id))) end)
+      on_exit(fn ->
+        File.rm_rf(Path.join(Uploads.root(), QuickSlips.Uploads.owner_dir(user.id)))
+      end)
     end
 
     defp choose(live, name, content, type \\ "image/png") do
@@ -27,7 +29,7 @@ defmodule QuickSlipsWeb.SignatureLiveTest do
     end
 
     defp stored_files(user),
-      do: Path.wildcard(Path.join([Uploads.root(), Integer.to_string(user.id), "*"]))
+      do: Path.wildcard(Path.join([Uploads.root(), QuickSlips.Uploads.owner_dir(user.id), "*"]))
 
     test "lists the user's signatures with their pictures, and nobody else's", %{
       conn: conn,

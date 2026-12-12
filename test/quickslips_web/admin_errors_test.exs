@@ -2,11 +2,7 @@ defmodule QuickSlipsWeb.AdminErrorsTest do
   use QuickSlipsWeb.ConnCase
 
   import Phoenix.LiveViewTest
-
-  setup do
-    previous = Application.get_env(:quickslips, :admin_emails)
-    on_exit(fn -> Application.put_env(:quickslips, :admin_emails, previous) end)
-  end
+  import QuickSlips.SiteHelpers
 
   test "a visitor is sent to log in", %{conn: conn} do
     assert conn |> get(~p"/admin/errors") |> redirected_to() == ~p"/users/log-in"
@@ -24,7 +20,7 @@ defmodule QuickSlipsWeb.AdminErrorsTest do
     setup :register_and_log_in_user
 
     test "opens the dashboard", %{conn: conn, user: user} do
-      Application.put_env(:quickslips, :admin_emails, [String.downcase(user.email)])
+      put_admin_emails([String.downcase(user.email)])
 
       {:ok, _view, html} = live(conn, ~p"/admin/errors")
       assert html =~ "ErrorTracker"

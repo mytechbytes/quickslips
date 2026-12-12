@@ -10,7 +10,7 @@ defmodule QuickSlipsWeb.Admin.MessageLive.Index do
   use QuickSlipsWeb, :live_view
 
   # A live navigation does not run the router's plugs, so the admin is checked here too.
-  on_mount {QuickSlipsWeb.UserAuth, :require_admin}
+  on_mount {QuickSlipsWeb.AdminAuth, :require_admin}
 
   import QuickSlipsWeb.Admin.MessageComponents
 

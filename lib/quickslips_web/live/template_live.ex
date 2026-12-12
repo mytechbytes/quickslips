@@ -9,6 +9,7 @@ defmodule QuickSlipsWeb.TemplateLive do
   """
   use QuickSlipsWeb, :live_view
 
+  alias QuickSlips.Auth
   alias QuickSlips.Businesses
   alias QuickSlips.Documents
   alias QuickSlips.Locales
@@ -104,39 +105,41 @@ defmodule QuickSlipsWeb.TemplateLive do
 
   # Only a logged-in user's own document of this template counts. Anything else is ignored, so the form
   # starts with the sample, and nobody learns whether somebody else's document exists.
-  defp find_document(%{user: %{}} = scope, id, slug) when not is_nil(id),
-    do: Documents.get_document_for_template(scope, id, slug)
+  defp find_document(scope, id, slug) when not is_nil(id) do
+    if Auth.signed_in?(scope), do: Documents.get_document_for_template(scope, id, slug)
+  end
 
   defp find_document(_scope, _id, _slug), do: nil
 
-  defp saved_businesses(%{user: %{}} = scope) do
-    scope
-    |> Businesses.list_businesses()
-    |> Enum.sort_by(&String.downcase(&1.name))
-    |> Enum.map(&BusinessController.payload/1)
+  defp saved_businesses(scope) do
+    if Auth.signed_in?(scope) do
+      scope
+      |> Businesses.list_businesses()
+      |> Enum.sort_by(&String.downcase(&1.name))
+      |> Enum.map(&BusinessController.payload/1)
+    else
+      []
+    end
   end
-
-  defp saved_businesses(_visitor), do: []
 
   # The saved details of the sections of this bill that may be saved (the employees, the drivers).
-  defp saved_entries(%{user: %{}} = scope, slug),
-    do: QuickSlips.SavedEntries.list_entries(scope, slug)
-
-  defp saved_entries(_visitor, _slug), do: %{}
+  defp saved_entries(scope, slug) do
+    if Auth.signed_in?(scope), do: QuickSlips.SavedEntries.list_entries(scope, slug), else: %{}
+  end
 
   # The signatures to choose from. Only a logged-in user has any.
-  defp saved_signatures(%{user: %{}} = scope) do
-    scope |> Signatures.list_signatures() |> Enum.map(&SignatureController.payload/1)
+  defp saved_signatures(scope) do
+    if Auth.signed_in?(scope),
+      do: scope |> Signatures.list_signatures() |> Enum.map(&SignatureController.payload/1),
+      else: []
   end
-
-  defp saved_signatures(_visitor), do: []
 
   # The revenue stamps to choose from. Only a logged-in user has any (the site's default is for everybody).
-  defp saved_stamps(%{user: %{}} = scope) do
-    scope |> Stamps.list_stamps() |> Enum.map(&StampController.payload/1)
+  defp saved_stamps(scope) do
+    if Auth.signed_in?(scope),
+      do: scope |> Stamps.list_stamps() |> Enum.map(&StampController.payload/1),
+      else: []
   end
-
-  defp saved_stamps(_visitor), do: []
 
   # What a document that is edited had: "system:<name>", the id of a saved stamp, or "" for the empty box.
   defp stamp_choice(%{stamp_system: id}) when is_binary(id), do: "system:" <> id
@@ -312,8 +315,11 @@ defmodule QuickSlipsWeb.TemplateLive do
     }
   end
 
-  defp turnstile_site_key(%{user: %{}}), do: nil
-  defp turnstile_site_key(_anonymous), do: Application.get_env(:quickslips, :turnstile)[:site_key]
+  defp turnstile_site_key(scope) do
+    if Auth.signed_in?(scope),
+      do: nil,
+      else: Application.get_env(:quickslips, :turnstile)[:site_key]
+  end
 
   attr :id, :string, required: true
 

@@ -91,8 +91,7 @@ defmodule QuickSlipsWeb.ContactLive do
 
   ## What the page knows
 
-  defp signed_in_user(%{user: %{} = user}), do: user
-  defp signed_in_user(_visitor), do: nil
+  defp signed_in_user(scope), do: QuickSlips.Auth.user(scope)
 
   defp turnstile_site_key, do: Application.get_env(:quickslips, :turnstile)[:site_key]
 

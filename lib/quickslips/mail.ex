@@ -45,21 +45,30 @@ defmodule QuickSlips.Mail do
       |> Email.subject(letter.subject)
       |> Email.text_body(text)
       |> Email.html_body(html)
-      |> Email.header("Auto-Submitted", "auto-generated")
-      |> Email.header("X-Auto-Response-Suppress", "OOF, AutoReply")
-      |> Email.header("Message-ID", message_id())
-      |> Email.header("Date", date())
+      |> put_headers()
 
     with {:ok, _metadata} <- Mailer.deliver(email) do
       {:ok, email}
     end
   end
 
+  @doc """
+  Puts on `email` the headers that every e-mail of the site carries: `Auto-Submitted`, `X-Auto-Response-Suppress`, a
+  `Message-ID` on the domain of the sender (`from`, the sender of the site by default) and a `Date` in UTC. `deliver/3`
+  uses it, and so does `QuickSlips.MailHeaders` for the e-mails that Dwarpal builds.
+  """
+  def put_headers(%Email{} = email, from \\ sender()) do
+    email
+    |> Email.header("Auto-Submitted", "auto-generated")
+    |> Email.header("X-Auto-Response-Suppress", "OOF, AutoReply")
+    |> Email.header("Message-ID", message_id(from))
+    |> Email.header("Date", date())
+  end
+
   # The mail library makes a Message-ID from the name of the server, which in a container is a string of random
   # letters with no domain, and spam filters look for exactly that. This one is on the domain of the sender and never
   # repeats.
-  defp message_id do
-    {_name, address} = sender()
+  defp message_id({_name, address}) do
     domain = address |> String.split("@") |> List.last() |> String.trim_trailing(">")
 
     "<" <> Base.encode16(:crypto.strong_rand_bytes(16), case: :lower) <> "@" <> domain <> ">"

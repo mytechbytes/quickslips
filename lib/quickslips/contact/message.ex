@@ -35,7 +35,7 @@ defmodule QuickSlips.Contact.Message do
     # It is never kept.
     field :website, :string, virtual: true
 
-    belongs_to :user, QuickSlips.Accounts.User
+    belongs_to :user, Dwarpal.Accounts.User, type: :binary_id
 
     timestamps(type: :utc_datetime)
   end

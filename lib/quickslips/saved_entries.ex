@@ -9,7 +9,7 @@ defmodule QuickSlips.SavedEntries do
 
   import Ecto.Query, warn: false
 
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
   alias QuickSlips.Repo
   alias QuickSlips.SavedEntries.SavedEntry
 
@@ -19,10 +19,10 @@ defmodule QuickSlips.SavedEntries do
   def max_per_key, do: @max_per_key
 
   @doc "The user's entries of a bill, as `%{\"customer\" => [%{id, name, data}]}` (a section that has none is not there)."
-  def list_entries(%Scope{} = scope, slug) do
+  def list_entries(scope, slug) do
     Repo.all(
       from e in SavedEntry,
-        where: e.user_id == ^scope.user.id and like(e.key, ^"#{slug}/%"),
+        where: e.user_id == ^Auth.user_id!(scope) and like(e.key, ^"#{slug}/%"),
         order_by: fragment("lower(?)", e.name)
     )
     |> Enum.group_by(&group_of(&1.key), &payload/1)
@@ -38,7 +38,7 @@ defmodule QuickSlips.SavedEntries do
   `{:error, :name_taken | :not_found | :limit_reached}`: a name is the user's own once in a section, capitals
   not counting.
   """
-  def save_entry(%Scope{} = scope, key, name, data, id \\ nil) do
+  def save_entry(scope, key, name, data, id \\ nil) do
     taken = by_name(scope, key, name)
 
     cond do
@@ -50,12 +50,17 @@ defmodule QuickSlips.SavedEntries do
 
       id == nil ->
         {:ok, entry} =
-          Repo.insert(%SavedEntry{user_id: scope.user.id, key: key, name: name, data: data})
+          Repo.insert(%SavedEntry{
+            user_id: Auth.user_id!(scope),
+            key: key,
+            name: name,
+            data: data
+          })
 
         {:ok, entry, :created}
 
       true ->
-        case Repo.get_by(SavedEntry, id: id, user_id: scope.user.id, key: key) do
+        case Repo.get_by(SavedEntry, id: id, user_id: Auth.user_id!(scope), key: key) do
           nil ->
             {:error, :not_found}
 
@@ -75,7 +80,7 @@ defmodule QuickSlips.SavedEntries do
     Repo.one(
       from e in SavedEntry,
         where:
-          e.user_id == ^scope.user.id and e.key == ^key and
+          e.user_id == ^Auth.user_id!(scope) and e.key == ^key and
             fragment("lower(?)", e.name) == ^lowered
     )
   end
@@ -83,7 +88,7 @@ defmodule QuickSlips.SavedEntries do
   defp count(scope, key),
     do:
       Repo.aggregate(
-        from(e in SavedEntry, where: e.user_id == ^scope.user.id and e.key == ^key),
+        from(e in SavedEntry, where: e.user_id == ^Auth.user_id!(scope) and e.key == ^key),
         :count
       )
 end

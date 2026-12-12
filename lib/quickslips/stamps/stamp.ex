@@ -6,7 +6,7 @@ defmodule QuickSlips.Stamps.Stamp do
     field :name, :string
     # The stored picture, a path inside the uploads folder. Only our upload code sets it.
     field :path, :string
-    field :user_id, :id
+    belongs_to :user, Dwarpal.Accounts.User, type: :binary_id
 
     timestamps(type: :utc_datetime)
   end

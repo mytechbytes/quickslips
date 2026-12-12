@@ -2,6 +2,18 @@ import Config
 
 # Only in tests, remove the complexity from the password hashing algorithm
 config :bcrypt_elixir, :log_rounds, 1
+config :argon2_elixir, t_cost: 1, m_cost: 8
+
+# Dwarpal's brakes out of reach of the tests (they all come from one address).
+config :dwarpal,
+  rate_limits: [
+    sign_in: {1_000_000, :minute},
+    magic_link: {1_000_000, :minute},
+    reset_password: {1_000_000, :minute}
+  ]
+
+# E-mails are sent in the test's own process, so a test can read them (Swoosh.TestAssertions).
+config :dwarpal, email: [async: false]
 
 # Configure your database
 #
@@ -51,10 +63,18 @@ config :quickslips, :contact_email, nil
 config :quickslips, :turnstile, site_key: "test", secret_key: "test"
 config :quickslips, :turnstile_req_options, plug: {Req.Test, QuickSlips.Turnstile}
 
-# Microsoft sign-in is on in the tests, with keys that exist nowhere else (the tests never reach Microsoft)
-config :ueberauth, Ueberauth.Strategy.Microsoft.OAuth,
-  client_id: "test-microsoft-client-id",
-  client_secret: "test-microsoft-client-secret"
+# Google and Microsoft sign-in are on in the tests, answered by Dwarpal's fake strategy (no network); a test says who
+# the provider reports with `Dwarpal.TestHelpers.stub_oauth_user/1`.
+config :dwarpal,
+  sign_in: [
+    google: [enabled: true, strategy: Dwarpal.Test.FakeStrategy],
+    microsoft: [enabled: true, strategy: Dwarpal.Test.FakeStrategy]
+  ],
+  google: [client_id: "test-google-client-id", client_secret: "test-google-client-secret"],
+  microsoft: [
+    client_id: "test-microsoft-client-id",
+    client_secret: "test-microsoft-client-secret"
+  ]
 
 # Disable swoosh api client as it is only required for production adapters
 config :swoosh, :api_client, false
@@ -76,3 +96,6 @@ config :phoenix,
 # The support link and banner are off in the tests that do not look for them.
 config :quickslips, :support_url, nil
 config :quickslips, :support_url_in, nil
+
+# No daily pruning of the audit log in the tests; a test of it starts its own process (test/quickslips/audit_pruner_test.exs).
+config :quickslips, QuickSlips.AuditPruner, enabled: false

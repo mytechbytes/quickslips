@@ -3,14 +3,15 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop, feature/dwarpal]
   workflow_dispatch:
 
-# A newer push to the same branch or pull request cancels the run that is still going. Runs on main
-# are never cancelled: a run that is already publishing or deploying must finish, and a newer one waits.
+# A newer push to the same branch or pull request cancels the run that is still going. Runs on the
+# branches that publish an image (main, develop, feature/dwarpal) are never cancelled: a run that is
+# already publishing or deploying must finish, and a newer one waits.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ !contains(fromJSON('["refs/heads/main", "refs/heads/develop", "refs/heads/feature/dwarpal"]'), github.ref) }}
 
 # Read-only by default. Only the docker job below is given more, and only to publish the image.
 permissions:
@@ -127,8 +128,9 @@ jobs:
           mix assets.deploy
 
   # The one and only build of the production image. Pull requests build it to prove the Dockerfile
-  # works; a push to main also publishes it to GitHub's container registry, and Dokploy pulls it from
-  # there (see the deploy job). Dokploy never builds anything.
+  # works; a push to main, develop or feature/dwarpal also publishes it to GitHub's container registry
+  # (`latest`, `stg-latest` and `dwarpal-latest` respectively), and Dokploy pulls it from there (see the
+  # deploy job, which only runs for main). Dokploy never builds anything.
   docker:
     name: Docker image builds
     needs: test
@@ -142,7 +144,7 @@ jobs:
       packages: write
 
     env:
-      PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      PUBLISH: ${{ github.event_name == 'push' && contains(fromJSON('["refs/heads/main", "refs/heads/develop", "refs/heads/feature/dwarpal"]'), github.ref) }}
 
     steps:
       - uses: actions/checkout@v7
@@ -157,14 +159,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Tags: `latest` (what Dokploy runs) and `sha-<commit>` (to roll back to a known build).
+      # Tags: one moving tag per branch, and `sha-<commit>` (to roll back to a known build).
+      #   main            -> latest (what production runs)
+      #   develop         -> stg-latest
+      #   feature/dwarpal -> dwarpal-latest
       # It also sets the labels that link the image to this repository.
       - id: meta
         uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}
           tags: |
-            type=raw,value=latest
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=stg-latest,enable=${{ github.ref == 'refs/heads/develop' }}
+            type=raw,value=dwarpal-latest,enable=${{ github.ref == 'refs/heads/feature/dwarpal' }}
             type=sha
 
       # `provenance: false` keeps the registry free of the extra "unknown/unknown" attestation entries

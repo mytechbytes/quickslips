@@ -36,6 +36,10 @@ mix test --warnings-as-errors
 
 CI also builds the assets and the production Docker image.
 
+## Sign-in and accounts
+
+Sign-in, accounts, sessions and the e-mails of the accounts are provided by Dwarpal (the `:dwarpal` dependency), not by code generated with `phx.gen.auth`: log in with a password or an e-mail link, sign up, "Continue with Google" or Microsoft, password reset, the confirmation e-mail and the devices page. Its settings are in `config/config.exs` (`config :dwarpal`), its screens are the LiveViews in `lib/quickslips_web/live/user_live/`, and its routes are added by `QuickSlipsWeb.DwarpalRouter`. `QuickSlips.Auth` is the one place of the site that reads the scope of a request, and `QuickSlips.Emails` gives Dwarpal's e-mails the look and the languages of the site. Its security records (the audit log: log-ins, wrong passwords, changes of password, sessions, with the IP address) are deleted after `config :quickslips, :audit_retention_days` (180) days by `QuickSlips.AuditPruner`, once a day; the privacy page says so, so change both together.
+
 ## Deploy
 
 CI builds the production image once, for arm64 (the architecture of the Dokploy server). On every push to `main`, after the checks pass, it publishes the image to `ghcr.io/mytechbytes/quickslips` as `latest` and `sha-<commit>`, then asks Dokploy to deploy. Dokploy only pulls that image; it never builds one.
@@ -78,7 +82,7 @@ The release refuses to start without `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWOR
 
 ## E-mail
 
-The site sends five e-mails: confirm an account, log in with a link, confirm a new address, and the two of the contact form (one to you, one to the visitor). They are all made the same way, by `QuickSlips.Mail`: one branded layout with an HTML and a plain-text version, in the language the visitor chose on the site (the one to you is in English), with no tracking pixel and no tracked links. To see all of them, in every language, without sending anything:
+The site sends eight e-mails: confirm an account, log in with a link, reset a password, the pause of password log-in after wrong passwords, confirm a new address and the notice of it to the old address, and the two of the contact form (one to you, one to the visitor). The first six are Dwarpal's, worded in `QuickSlips.Emails`. They are all made the same way, by `QuickSlips.Mail`: one branded layout with an HTML and a plain-text version, in the language the visitor chose on the site (the one to you is in English), with no tracking pixel and no tracked links. To see all of them, in every language, without sending anything:
 
 ```bash
 mix quickslips.mail.preview

@@ -14,6 +14,13 @@ defmodule QuickSlips.Uploads do
   @doc "The largest picture file we keep, in bytes."
   def max_file_size, do: @max_bytes
 
+  @doc """
+  The name of the folder of an owner's files inside the uploads folder, and the first part of a stored relative path.
+  `owner_id` is whatever the owner's id is (an integer today); the name is its string form. Everything that builds or
+  compares that folder name goes through here.
+  """
+  def owner_dir(owner_id), do: to_string(owner_id)
+
   @doc "Absolute path for a stored relative path like \"12/a1b2c3d4e5f60718.png\"."
   def path(relative), do: Path.join(root(), relative)
 
@@ -25,7 +32,7 @@ defmodule QuickSlips.Uploads do
   """
   def store(user_id, tmp_path) do
     with {:ok, ext} <- detect(tmp_path) do
-      relative = Path.join(Integer.to_string(user_id), random_name() <> ext)
+      relative = Path.join(owner_dir(user_id), random_name() <> ext)
       destination = path(relative)
       File.mkdir_p!(Path.dirname(destination))
       File.cp!(tmp_path, destination)

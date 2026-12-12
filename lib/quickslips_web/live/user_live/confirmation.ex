@@ -1,80 +1,29 @@
 defmodule QuickSlipsWeb.UserLive.Confirmation do
+  @moduledoc """
+  The page the link of the "confirm your account" e-mail opens. Confirming needs a click, so a mail scanner that opens
+  links cannot use up the link. It is open to anybody who has the link, signed in or not.
+  """
   use QuickSlipsWeb, :live_view
 
-  alias QuickSlips.Accounts
+  alias Dwarpal.Accounts
 
   @impl true
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} locale={@locale}>
-      <.auth_card title={gettext("Welcome")} subtitle={@user.email} icon="hero-shield-check">
-        <.form
-          :if={!@user.confirmed_at}
-          for={@form}
-          id="confirmation_form"
-          phx-mounted={JS.focus_first()}
-          phx-submit="submit"
-          action={~p"/users/log-in?_action=confirmed"}
-          phx-trigger-action={@trigger_submit}
+      <.auth_card
+        title={gettext("Confirm your account")}
+        subtitle={gettext("One click, and your email address is confirmed.")}
+        icon="hero-shield-check"
+      >
+        <.button
+          id="confirm_button"
+          phx-click="confirm"
+          phx-disable-with={gettext("Confirming...")}
+          block
         >
-          <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
-          <.input
-            :if={@user.hashed_password}
-            field={@form[:password]}
-            type="password"
-            label={gettext("Password you chose at sign-up")}
-            autocomplete="current-password"
-            required
-          />
-          <div class="mt-4 space-y-3">
-            <.button
-              name={@form[:remember_me].name}
-              value="true"
-              phx-disable-with={gettext("Confirming...")}
-              block
-            >
-              {gettext("Confirm and stay logged in")}
-            </.button>
-            <.button variant="secondary" phx-disable-with={gettext("Confirming...")} block>
-              {gettext("Confirm and log in only this time")}
-            </.button>
-          </div>
-        </.form>
-
-        <.form
-          :if={@user.confirmed_at}
-          for={@form}
-          id="login_form"
-          phx-submit="submit"
-          phx-mounted={JS.focus_first()}
-          action={~p"/users/log-in"}
-          phx-trigger-action={@trigger_submit}
-        >
-          <input type="hidden" name={@form[:token].name} value={@form[:token].value} />
-          <div class="space-y-3">
-            <%= if @current_scope do %>
-              <.button phx-disable-with={gettext("Logging in...")} block>
-                {gettext("Log in")}
-              </.button>
-            <% else %>
-              <.button
-                name={@form[:remember_me].name}
-                value="true"
-                phx-disable-with={gettext("Logging in...")}
-                block
-              >
-                {gettext("Keep me logged in on this device")}
-              </.button>
-              <.button variant="secondary" phx-disable-with={gettext("Logging in...")} block>
-                {gettext("Log me in only this time")}
-              </.button>
-            <% end %>
-          </div>
-        </.form>
-
-        <.alert :if={!@user.confirmed_at} kind={:info} class="mt-6">
-          {gettext("Tip: If you prefer passwords, you can enable them in the user settings.")}
-        </.alert>
+          {gettext("Confirm my account")}
+        </.button>
       </.auth_card>
     </Layouts.app>
     """
@@ -82,26 +31,26 @@ defmodule QuickSlipsWeb.UserLive.Confirmation do
 
   @impl true
   def mount(%{"token" => token}, _session, socket) do
-    if user = Accounts.get_user_by_magic_link_token(token) do
-      form = to_form(%{"token" => token}, as: "user")
-
-      {:ok,
-       assign(socket,
-         user: user,
-         form: form,
-         trigger_submit: false,
-         page_title: gettext("Welcome")
-       ), temporary_assigns: [form: nil]}
-    else
-      {:ok,
-       socket
-       |> put_flash(:error, gettext("Magic link is invalid or it has expired."))
-       |> push_navigate(to: ~p"/users/log-in")}
-    end
+    {:ok, assign(socket, token: token, page_title: gettext("Confirm your account"))}
   end
 
   @impl true
-  def handle_event("submit", %{"user" => params}, socket) do
-    {:noreply, assign(socket, form: to_form(params, as: "user"), trigger_submit: true)}
+  def handle_event("confirm", _params, socket) do
+    # Being signed in as the account keeps its provider identities (`Dwarpal.Accounts.confirm_user/2`).
+    signed_in_user = QuickSlips.Auth.user(socket.assigns.current_scope)
+
+    case Accounts.confirm_user(socket.assigns.token, signed_in_user: signed_in_user) do
+      {:ok, _user} ->
+        {:noreply,
+         socket
+         |> put_flash(:info, gettext("Your account was confirmed."))
+         |> push_navigate(to: ~p"/users/log-in")}
+
+      :error ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("The confirmation link is invalid or it has expired."))
+         |> redirect(to: ~p"/")}
+    end
   end
 end

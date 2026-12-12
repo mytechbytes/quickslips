@@ -47,61 +47,38 @@ custom classes must fully style the input
 <!-- phoenix-gen-auth-start -->
 ## Authentication
 
+Sign-in, accounts, sessions and the e-mails of the accounts are provided by Dwarpal (the `:dwarpal` dependency), not by code generated with `phx.gen.auth`. The old `QuickSlipsWeb.UserAuth`, `QuickSlips.Accounts` and Ueberauth code is gone. Its routes come from `QuickSlipsWeb.DwarpalRouter` (`dwarpal_routes/0` for controllers, `dwarpal_live_routes/0` for LiveViews), and its screens are in `lib/quickslips_web/live/user_live/`.
+
 - **Always** handle authentication flow at the router level with proper redirects
-- **Always** be mindful of where to place routes. `phx.gen.auth` creates multiple router plugs and `live_session` scopes:
+- **Always** be mindful of where to place routes. Dwarpal gives the router these plugs and hooks (`import Dwarpal.Auth` in the router):
   - A plug `:fetch_current_scope_for_user` that is included in the default browser pipeline
   - A plug `:require_authenticated_user` that redirects to the log in page when the user is not authenticated
-  - A `live_session :current_user` scope - for routes that need the current user but don't require authentication, similar to `:fetch_current_scope_for_user`
-  - A `live_session :require_authenticated_user` scope - for routes that require authentication, similar to the plug with the same name
-  - In both cases, a `@current_scope` is assigned to the Plug connection and LiveView socket
-  - A plug `redirect_if_user_is_authenticated` that redirects to a default path in case the user is authenticated - useful for a registration page that should only be shown to unauthenticated users
+  - A plug `:redirect_if_user_is_authenticated` that redirects to a default path in case the user is authenticated - useful for a registration page that should only be shown to unauthenticated users
+  - The LiveView hooks `{Dwarpal.Auth.LiveHooks, :mount_current_scope}`, `:require_authenticated` and `:redirect_if_authenticated`
+  - In every case a `@current_scope` is assigned to the Plug connection and LiveView socket
+- **This site has ONE `live_session :current_user`** (a click on a link must stay a live navigation wherever it goes). It uses `on_mount: [{QuickSlipsWeb.Plugs.Locale, :default}, {Dwarpal.Auth.LiveHooks, :mount_current_scope}]`. A page that needs a login is a route inside a `scope` that pipes through `[:require_authenticated_user]` (it guards the first load), and its LiveView also says `on_mount {Dwarpal.Auth.LiveHooks, :require_authenticated}` (it guards a live navigation). **Never** duplicate a `live_session` name.
 - **Always let the user know in which router scopes, `live_session`, and pipeline you are placing the route, AND SAY WHY**
-- `phx.gen.auth` assigns the `current_scope` assign - it **does not assign a `current_user` assign**
-- Always pass the assign `current_scope` to context modules as first argument. When performing queries, use `current_scope.user` to filter the query results
-- To derive/access `current_user` in templates, **always use the `@current_scope.user`**, never use **`@current_user`** in templates or LiveViews
-- **Never** duplicate `live_session` names. A `live_session :current_user` can only be defined __once__ in the router, so all routes for the `live_session :current_user`  must be grouped in a single block
-- Anytime you hit `current_scope` errors or the logged in session isn't displaying the right content, **always double check the router and ensure you are using the correct plug and `live_session` as described below**
+- Dwarpal assigns `current_scope` - it **does not assign a `current_user` assign**. Read the scope only through `QuickSlips.Auth` (`Auth.user/1`, `Auth.user_id/1`, `Auth.signed_in?/1`, `Auth.admin?/1`): its user id is a UUID, never an integer
+- Always pass the assign `current_scope` to context modules as first argument. When performing queries, use the user of the scope to filter the query results
+- To derive/access the user in templates, **always use the `@current_scope.user`**, never use **`@current_user`** in templates or LiveViews
+- Anytime you hit `current_scope` errors or the logged in session isn't displaying the right content, **always double check the router and ensure you are using the correct plug and hook as described above**
+- The e-mails of the accounts are worded by `QuickSlips.Emails` (letters in `QuickSlips.Emails.Letters`, nine languages through Gettext), and the audit log that Dwarpal keeps is pruned by `QuickSlips.AuditPruner` after `:audit_retention_days`
 
 ### Routes that require authentication
 
-LiveViews that require login should **always be placed inside the __existing__ `live_session :require_authenticated_user` block**:
+Controller routes go in a scope that sets the `:require_authenticated_user` plug:
 
-    scope "/", AppWeb do
+    scope "/", QuickSlipsWeb do
       pipe_through [:browser, :require_authenticated_user]
 
-      live_session :require_authenticated_user,
-        on_mount: [{QuickSlipsWeb.UserAuth, :require_authenticated}] do
-        # phx.gen.auth generated routes
-        live "/users/settings", UserLive.Settings, :edit
-        live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
-        # our own routes that require logged in user
-        live "/", MyLiveThatRequiresAuth, :index
-      end
+      get "/history/:id/download", HistoryController, :download
     end
 
-Controller routes must be placed in a scope that sets the `:require_authenticated_user` plug:
-
-    scope "/", AppWeb do
-      pipe_through [:browser, :require_authenticated_user]
-
-      get "/", MyControllerThatRequiresAuth, :index
-    end
+A LiveView that requires login goes inside the existing `live_session :current_user`, in a `scope "/"` that pipes through `[:require_authenticated_user]` (see `lib/quickslips_web/router.ex`).
 
 ### Routes that work with or without authentication
 
-LiveViews that can work with or without authentication, **always use the __existing__ `:current_user` scope**, ie:
-
-    scope "/", MyAppWeb do
-      pipe_through [:browser]
-
-      live_session :current_user,
-        on_mount: [{QuickSlipsWeb.UserAuth, :mount_current_scope}] do
-        # our own routes that work with or without authentication
-        live "/", PublicLive
-      end
-    end
-
-Controllers automatically have the `current_scope` available if they use the `:browser` pipeline.
+Put them in the same `live_session :current_user`, outside the `[:require_authenticated_user]` scope. Controllers automatically have the `current_scope` available if they use the `:browser` pipeline.
 
 <!-- phoenix-gen-auth-end -->
 

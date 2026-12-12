@@ -66,7 +66,7 @@ defmodule QuickSlips.UploadsFixtures do
   """
   def stored_image(user_id, bytes \\ png_bytes()) do
     ExUnit.Callbacks.on_exit(fn ->
-      File.rm_rf(Path.join(Uploads.root(), Integer.to_string(user_id)))
+      File.rm_rf(Path.join(Uploads.root(), Uploads.owner_dir(user_id)))
     end)
 
     {:ok, relative} = Uploads.store(user_id, tmp_file(bytes))
