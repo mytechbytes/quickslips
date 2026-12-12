@@ -10,7 +10,7 @@ defmodule QuickSlips.Stamps do
 
   import Ecto.Query, warn: false
 
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
   alias QuickSlips.Repo
   alias QuickSlips.Stamps.Stamp
   alias QuickSlips.Uploads
@@ -26,40 +26,40 @@ defmodule QuickSlips.Stamps do
     * {:created, %Stamp{}}
     * {:deleted, %Stamp{}}
   """
-  def subscribe_stamps(%Scope{} = scope) do
-    Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{scope.user.id}:stamps")
+  def subscribe_stamps(scope) do
+    Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{Auth.user_id!(scope)}:stamps")
   end
 
-  defp broadcast_stamp(%Scope{} = scope, message) do
-    Phoenix.PubSub.broadcast(QuickSlips.PubSub, "user:#{scope.user.id}:stamps", message)
+  defp broadcast_stamp(scope, message) do
+    Phoenix.PubSub.broadcast(QuickSlips.PubSub, "user:#{Auth.user_id!(scope)}:stamps", message)
   end
 
   @doc "The user's stamps, by name (capital letters do not count)."
-  def list_stamps(%Scope{} = scope) do
+  def list_stamps(scope) do
     Repo.all(
       from s in Stamp,
-        where: s.user_id == ^scope.user.id,
+        where: s.user_id == ^Auth.user_id!(scope),
         order_by: [asc: fragment("lower(?)", s.name), asc: s.id]
     )
   end
 
   @doc "How many stamps the user has saved."
-  def count_stamps(%Scope{} = scope) do
-    Repo.aggregate(from(s in Stamp, where: s.user_id == ^scope.user.id), :count)
+  def count_stamps(scope) do
+    Repo.aggregate(from(s in Stamp, where: s.user_id == ^Auth.user_id!(scope)), :count)
   end
 
   @doc "Gets one of the user's stamps. Raises `Ecto.NoResultsError` for one that is not there or is somebody else's."
-  def get_stamp!(%Scope{} = scope, id) do
-    Repo.get_by!(Stamp, id: id, user_id: scope.user.id)
+  def get_stamp!(scope, id) do
+    Repo.get_by!(Stamp, id: id, user_id: Auth.user_id!(scope))
   end
 
   @doc """
   The user's stamp with this id, or `nil` when there is none or it is somebody else's. The id may be a string, a
   number or `nil` (what a form or a saved document holds).
   """
-  def get_stamp(%Scope{} = scope, id) do
+  def get_stamp(scope, id) do
     case Ecto.Type.cast(:id, id) do
-      {:ok, id} when is_integer(id) -> Repo.get_by(Stamp, id: id, user_id: scope.user.id)
+      {:ok, id} when is_integer(id) -> Repo.get_by(Stamp, id: id, user_id: Auth.user_id!(scope))
       _no_id -> nil
     end
   end
@@ -71,8 +71,8 @@ defmodule QuickSlips.Stamps do
   `{:error, :limit_reached}` (the user keeps #{@max_per_user} already), or what `Uploads.store/2` refuses:
   `:unsupported_type`, `:too_large` or `:file_too_large`.
   """
-  def create_stamp(%Scope{} = scope, attrs, upload_path) do
-    changeset = Stamp.changeset(%Stamp{user_id: scope.user.id}, attrs)
+  def create_stamp(scope, attrs, upload_path) do
+    changeset = Stamp.changeset(%Stamp{user_id: Auth.user_id!(scope)}, attrs)
 
     cond do
       not changeset.valid? ->
@@ -82,7 +82,7 @@ defmodule QuickSlips.Stamps do
         {:error, :limit_reached}
 
       true ->
-        with {:ok, relative} <- Uploads.store(scope.user.id, upload_path) do
+        with {:ok, relative} <- Uploads.store(Auth.user_id!(scope), upload_path) do
           save_stored(scope, changeset, relative)
         end
     end
@@ -102,8 +102,8 @@ defmodule QuickSlips.Stamps do
   end
 
   @doc "Deletes a stamp and its file. The documents that used it stay, without the picture."
-  def delete_stamp(%Scope{} = scope, %Stamp{} = stamp) do
-    true = stamp.user_id == scope.user.id
+  def delete_stamp(scope, %Stamp{} = stamp) do
+    true = stamp.user_id == Auth.user_id!(scope)
 
     with {:ok, stamp} <- Repo.delete(stamp) do
       Uploads.delete(stamp.path)
@@ -113,8 +113,8 @@ defmodule QuickSlips.Stamps do
   end
 
   @doc "A changeset for the name form of a new stamp."
-  def change_stamp(%Scope{} = scope, %Stamp{} = stamp, attrs \\ %{}) do
-    true = stamp.user_id == scope.user.id
+  def change_stamp(scope, %Stamp{} = stamp, attrs \\ %{}) do
+    true = stamp.user_id == Auth.user_id!(scope)
     Stamp.changeset(stamp, attrs)
   end
 

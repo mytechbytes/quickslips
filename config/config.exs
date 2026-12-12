@@ -41,17 +41,6 @@ config :phoenix_live_view,
   # the attribute set on all root tags. Used for Phoenix.LiveView.ColocatedCSS.
   root_tag_attribute: "phx-r"
 
-# Social Logins
-config :ueberauth, Ueberauth,
-  providers: [
-    google: {Ueberauth.Strategy.Google, [default_scope: "email profile"]},
-    # Microsoft's own default scope also asks for "offline_access" (a refresh token). We never keep a token: we only
-    # sign the person in and read their name and sign-in address once, so that is all that is asked.
-    microsoft:
-      {Ueberauth.Strategy.Microsoft,
-       [default_scope: "https://graph.microsoft.com/user.read openid"]}
-  ]
-
 # Configure the mailer
 #
 # By default it uses the "Local" adapter which stores the emails
@@ -63,6 +52,50 @@ config :quickslips, QuickSlips.Mailer, adapter: Swoosh.Adapters.Local
 
 # The From address of every email. Production sets it from the MAIL_FROM environment variable.
 config :quickslips, :mail_from, "no-reply@mytechbytes.in"
+
+# Dwarpal: sign-in, accounts, sessions, mail of the accounts and the admin role (`QuickSlips.Auth` is the one place of
+# the site that reads its scope). Google and Microsoft are switched on from the environment, when their keys exist
+# (config/runtime.exs).
+# `profile.locales` is the list of `QuickSlips.Locales` (the config is read before that module exists, so it is written
+# out here; a test keeps the two equal). The e-mail sender is the one of the site (`MAIL_FROM` in production, see
+# config/runtime.exs). Cookies stay `secure` (Dwarpal's default): only config/dev.exs turns that off, for HTTP.
+config :dwarpal,
+  repo: QuickSlips.Repo,
+  endpoint: QuickSlipsWeb.Endpoint,
+  mailer: QuickSlips.Mailer,
+  pubsub: QuickSlips.PubSub,
+  tenancy: :none,
+  sign_in: [
+    password: [min_length: 8, legacy_hasher: Dwarpal.LegacyHasher.Bcrypt],
+    registration: [quiet: true],
+    # Personal Microsoft accounts only are trusted for the address (its sign-in name, which is the account's own address).
+    # Switched on from the environment variables when the keys exist (config/runtime.exs).
+    microsoft: [enabled: false, trusted_tenants: [:personal], email_claim: "preferred_username"]
+  ],
+  # The audit log of security events keeps the IP address of the sign-in events (the privacy page says so) and is pruned
+  # by QuickSlips.AuditPruner after `:audit_retention_days`.
+  audit: [enabled: true, store_ip: true],
+  captcha: [module: QuickSlips.TurnstileCaptcha, param: "cf-turnstile-response"],
+  email: [
+    from: {"QuickSlips", "no-reply@mytechbytes.in"},
+    templates: QuickSlips.Emails,
+    hook: QuickSlips.MailHeaders,
+    async: true
+  ],
+  profile: [
+    locales: ~w(en-in hi-in es-es en-us zh-cn de-de ja-jp en-gb fr-fr it-it pt-br en-ca fr-ca),
+    default_locale: "en-in"
+  ],
+  # How long a log-in lasts: 14 days, with or without "stay logged in" (it was 14 days before Dwarpal, whose own default
+  # for "stay logged in" is 60). The privacy page says 14 days: change it there too (a test keeps the two equal).
+  session: [ttl_days: 14, remember_me_days: 14],
+  auth: [
+    remember_me_cookie: "_quick_slips_web_user_remember_me",
+    signed_in_path: "/users/settings"
+  ],
+  # Per address and per e-mail, a minute at a time. Dwarpal's own 5 and 3 are tight for people on a shared mobile
+  # network; revisit with real numbers.
+  rate_limits: [sign_in: {10, :minute}, magic_link: {5, :minute}]
 
 # Configure esbuild (the version is required)
 config :esbuild,
@@ -101,6 +134,17 @@ config :quickslips, :support_url, "https://buymeacoffee.com/mytechbytes"
 
 # The page for India (rupees, UPI), if it has one of its own; India uses the page above until then.
 config :quickslips, :support_url_in, nil
+
+# How long the events of the audit log (sign-ins, wrong passwords, changes of password, sessions) are kept, in days, and
+# when `QuickSlips.AuditPruner` deletes the older ones: first run 5 minutes after the start, then every day, each time
+# up to 15 minutes later by chance. The privacy page says 180 days: change it there too.
+config :quickslips, :audit_retention_days, 180
+
+config :quickslips, QuickSlips.AuditPruner,
+  enabled: true,
+  first_run_seconds: 300,
+  interval_seconds: 86_400,
+  jitter_seconds: 900
 
 # limits of quota for downloads PDF
 config :quickslips, :quota, anonymous: 2, user: 10, ip: 20

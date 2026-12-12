@@ -11,6 +11,7 @@ defmodule QuickSlipsWeb.BusinessController do
   """
   use QuickSlipsWeb, :controller
 
+  alias QuickSlips.Auth
   alias QuickSlips.Businesses
   alias QuickSlips.Regions
   alias QuickSlipsWeb.UploadController
@@ -49,10 +50,9 @@ defmodule QuickSlipsWeb.BusinessController do
   end
 
   defp fetch_scope(conn) do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, scope}
-      _anonymous -> {:error, :unauthorized}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, scope}, else: {:error, :unauthorized}
   end
 
   # The registration number of the country the bill is for: its shape and its name ("GSTIN", "NIF"). A country

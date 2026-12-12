@@ -135,11 +135,13 @@ defmodule QuickSlipsWeb.BusinessLiveTest do
     alias QuickSlips.Uploads
 
     setup %{user: user} do
-      on_exit(fn -> File.rm_rf(Path.join(Uploads.root(), Integer.to_string(user.id))) end)
+      on_exit(fn ->
+        File.rm_rf(Path.join(Uploads.root(), QuickSlips.Uploads.owner_dir(user.id)))
+      end)
     end
 
     defp stored_files(user),
-      do: Path.wildcard(Path.join([Uploads.root(), Integer.to_string(user.id), "*"]))
+      do: Path.wildcard(Path.join([Uploads.root(), QuickSlips.Uploads.owner_dir(user.id), "*"]))
 
     defp choose(live, upload, name, content, type) do
       live

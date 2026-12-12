@@ -189,8 +189,7 @@ defmodule QuickSlipsWeb.TranslationTest do
         |> render_change()
 
       assert html =~ "debe tener el signo @ y no contener espacios"
-      assert html =~ "debe tener al menos 6 caracteres"
-      assert html =~ "al menos una letra mayúscula"
+      assert html =~ "debe tener al menos 8 caracteres"
     end
 
     test "a flash that a controller sets is in the language too", %{conn: conn} do

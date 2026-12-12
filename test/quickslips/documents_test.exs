@@ -46,7 +46,7 @@ defmodule QuickSlips.DocumentsTest do
       assert document.title == "some title"
       assert document.template == "some template"
       assert document.slug == "fuel-bill"
-      assert document.user_id == scope.user.id
+      assert document.user_id == QuickSlips.Auth.user_id(scope)
     end
 
     test "create_document/2 keeps the language and the options, and defaults to English" do

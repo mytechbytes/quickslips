@@ -12,7 +12,10 @@ defmodule QuickSlips.SignaturesFixtures do
   """
   def signature_fixture(scope, attrs \\ %{}, bytes \\ png_bytes()) do
     attrs = Enum.into(attrs, %{name: "Signature #{System.unique_integer([:positive])}"})
-    folder = Path.join(QuickSlips.Uploads.root(), Integer.to_string(scope.user.id))
+
+    folder =
+      Path.join(QuickSlips.Uploads.root(), QuickSlips.AuthTestHelpers.owner_dir(scope))
+
     ExUnit.Callbacks.on_exit(fn -> File.rm_rf(folder) end)
 
     {:ok, signature} = QuickSlips.Signatures.create_signature(scope, attrs, tmp_file(bytes))

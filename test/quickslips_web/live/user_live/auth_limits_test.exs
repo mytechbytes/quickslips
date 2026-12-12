@@ -9,7 +9,7 @@ defmodule QuickSlipsWeb.UserLive.AuthLimitsTest do
   import QuickSlips.TurnstileHelpers
   import Swoosh.TestAssertions
 
-  alias QuickSlips.Accounts.User
+  alias Dwarpal.Accounts.User
   alias QuickSlips.Repo
 
   setup %{conn: conn} do
@@ -136,11 +136,11 @@ defmodule QuickSlipsWeb.UserLive.AuthLimitsTest do
       html =
         lv
         |> form("#registration_form",
-          user: %{"email" => email, "password" => "Ab1", "password_confirmation" => "Ab1"}
+          user: %{"email" => email, "password" => "Ab1"}
         )
         |> render_submit()
 
-      assert html =~ "should be at least 6 character(s)"
+      assert html =~ "should be at least 8 character(s)"
 
       # The same page, the same token: a good form now goes through, and the one e-mail was not used up
       lv

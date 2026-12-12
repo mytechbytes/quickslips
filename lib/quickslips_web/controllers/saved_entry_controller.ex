@@ -13,6 +13,7 @@ defmodule QuickSlipsWeb.SavedEntryController do
   """
   use QuickSlipsWeb, :controller
 
+  alias QuickSlips.Auth
   alias QuickSlips.SavedEntries
   alias QuickSlips.Templates
 
@@ -71,9 +72,8 @@ defmodule QuickSlipsWeb.SavedEntryController do
   defp refuse(conn, code), do: conn |> put_status(:unprocessable_entity) |> json(%{code: code})
 
   defp fetch_scope(conn) do
-    case conn.assigns[:current_scope] do
-      %{user: %{}} = scope -> {:ok, scope}
-      _anonymous -> {:error, :unauthorized}
-    end
+    scope = conn.assigns[:current_scope]
+
+    if Auth.signed_in?(scope), do: {:ok, scope}, else: {:error, :unauthorized}
   end
 end

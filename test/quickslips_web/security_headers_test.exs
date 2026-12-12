@@ -2,6 +2,8 @@ defmodule QuickSlipsWeb.SecurityHeadersTest do
   # Not async: some tests change the settings of the policy, which belong to the whole application.
   use QuickSlipsWeb.ConnCase, async: false
 
+  import QuickSlips.SiteHelpers, only: [put_admin_emails: 1]
+
   alias QuickSlipsWeb.ContentSecurityPolicy
 
   # The settings put back as they were when the test ends.
@@ -253,7 +255,7 @@ defmodule QuickSlipsWeb.SecurityHeadersTest do
       conn: conn,
       user: user
     } do
-      put_setting(:admin_emails, [String.downcase(user.email)])
+      put_admin_emails([String.downcase(user.email)])
 
       conn = get(conn, ~p"/admin/errors")
       nonce = conn |> policy() |> nonce_of()

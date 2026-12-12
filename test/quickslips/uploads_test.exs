@@ -9,7 +9,26 @@ defmodule QuickSlips.UploadsTest do
   @user_id 987_654_321
 
   setup do
-    on_exit(fn -> File.rm_rf(Path.join(Uploads.root(), Integer.to_string(@user_id))) end)
+    on_exit(fn -> File.rm_rf(Path.join(Uploads.root(), Uploads.owner_dir(@user_id))) end)
+  end
+
+  describe "owner_dir/1" do
+    test "is the string form of an integer id" do
+      assert Uploads.owner_dir(12) == "12"
+    end
+
+    test "leaves a UUID id as it is" do
+      uuid = "7f0c9d3e-5b1a-4c8e-9a52-3d6e1f4b8a90"
+      assert Uploads.owner_dir(uuid) == uuid
+    end
+
+    test "is the first part of a stored path, whatever the id is" do
+      uuid = "0b9d1e52-6a4c-4f3b-8d7e-2c5a9f1e3b64"
+      on_exit(fn -> File.rm_rf(Path.join(Uploads.root(), uuid)) end)
+
+      assert {:ok, relative} = Uploads.store(uuid, tmp_file(png_bytes()))
+      assert relative =~ ~r/^#{uuid}\/[a-f0-9]{16}\.png$/
+    end
   end
 
   describe "store/2" do
@@ -62,12 +81,12 @@ defmodule QuickSlips.UploadsTest do
       big = png_bytes() <> :binary.copy(<<0>>, Uploads.max_file_size())
 
       assert {:error, :file_too_large} = Uploads.store(@user_id, tmp_file(big))
-      refute File.exists?(Path.join(Uploads.root(), Integer.to_string(@user_id)))
+      refute File.exists?(Path.join(Uploads.root(), Uploads.owner_dir(@user_id)))
     end
 
     test "stores nothing when it refuses" do
       assert {:error, :unsupported_type} = Uploads.store(@user_id, tmp_file("text"))
-      refute File.exists?(Path.join(Uploads.root(), Integer.to_string(@user_id)))
+      refute File.exists?(Path.join(Uploads.root(), Uploads.owner_dir(@user_id)))
     end
   end
 

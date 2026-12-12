@@ -7,7 +7,7 @@ defmodule QuickSlips.Signatures do
 
   import Ecto.Query, warn: false
 
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
   alias QuickSlips.Repo
   alias QuickSlips.Signatures.Signature
   alias QuickSlips.Uploads
@@ -23,49 +23,56 @@ defmodule QuickSlips.Signatures do
     * {:created, %Signature{}}
     * {:deleted, %Signature{}}
   """
-  def subscribe_signatures(%Scope{} = scope) do
-    Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{scope.user.id}:signatures")
+  def subscribe_signatures(scope) do
+    Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{Auth.user_id!(scope)}:signatures")
   end
 
-  defp broadcast_signature(%Scope{} = scope, message) do
-    Phoenix.PubSub.broadcast(QuickSlips.PubSub, "user:#{scope.user.id}:signatures", message)
+  defp broadcast_signature(scope, message) do
+    Phoenix.PubSub.broadcast(
+      QuickSlips.PubSub,
+      "user:#{Auth.user_id!(scope)}:signatures",
+      message
+    )
   end
 
   @doc "The user's signatures, by name (capital letters do not count)."
-  def list_signatures(%Scope{} = scope) do
+  def list_signatures(scope) do
     Repo.all(
       from s in Signature,
-        where: s.user_id == ^scope.user.id,
+        where: s.user_id == ^Auth.user_id!(scope),
         order_by: [asc: fragment("lower(?)", s.name), asc: s.id]
     )
   end
 
   @doc "How many signatures the user has saved."
-  def count_signatures(%Scope{} = scope) do
-    Repo.aggregate(from(s in Signature, where: s.user_id == ^scope.user.id), :count)
+  def count_signatures(scope) do
+    Repo.aggregate(from(s in Signature, where: s.user_id == ^Auth.user_id!(scope)), :count)
   end
 
   @doc """
   Gets one of the user's signatures. Raises `Ecto.NoResultsError` for a signature that does not exist or belongs to
   somebody else, which is a 404 on a page.
   """
-  def get_signature!(%Scope{} = scope, id) do
-    Repo.get_by!(Signature, id: id, user_id: scope.user.id)
+  def get_signature!(scope, id) do
+    Repo.get_by!(Signature, id: id, user_id: Auth.user_id!(scope))
   end
 
   @doc """
   The user's signature with this id, or `nil` when there is none or it is somebody else's. The id may be a
   string, a number or `nil` (what a form or a saved document holds).
   """
-  def get_signature(%Scope{} = scope, id) do
+  def get_signature(scope, id) do
     case Ecto.Type.cast(:id, id) do
-      {:ok, id} when is_integer(id) -> Repo.get_by(Signature, id: id, user_id: scope.user.id)
-      _no_id -> nil
+      {:ok, id} when is_integer(id) ->
+        Repo.get_by(Signature, id: id, user_id: Auth.user_id!(scope))
+
+      _no_id ->
+        nil
     end
   end
 
   @doc "Whether the signature with this id is one of the user's."
-  def owned?(%Scope{} = scope, id), do: get_signature(scope, id) != nil
+  def owned?(scope, id), do: get_signature(scope, id) != nil
 
   @doc """
   Saves the picture in `upload_path` (the temp file of an upload) as a new signature called `attrs.name`.
@@ -81,8 +88,8 @@ defmodule QuickSlips.Signatures do
 
   The file is stored only when the name is fine, and it is deleted again if the signature could not be saved.
   """
-  def create_signature(%Scope{} = scope, attrs, upload_path) do
-    changeset = Signature.changeset(%Signature{user_id: scope.user.id}, attrs)
+  def create_signature(scope, attrs, upload_path) do
+    changeset = Signature.changeset(%Signature{user_id: Auth.user_id!(scope)}, attrs)
 
     cond do
       not changeset.valid? ->
@@ -92,7 +99,7 @@ defmodule QuickSlips.Signatures do
         {:error, :limit_reached}
 
       true ->
-        with {:ok, relative} <- Uploads.store(scope.user.id, upload_path) do
+        with {:ok, relative} <- Uploads.store(Auth.user_id!(scope), upload_path) do
           save_stored(scope, changeset, relative)
         end
     end
@@ -115,8 +122,8 @@ defmodule QuickSlips.Signatures do
   Deletes a signature and its file. The businesses and documents that used it stay, without the picture (the
   database does that: `on_delete: :nilify_all`).
   """
-  def delete_signature(%Scope{} = scope, %Signature{} = signature) do
-    true = signature.user_id == scope.user.id
+  def delete_signature(scope, %Signature{} = signature) do
+    true = signature.user_id == Auth.user_id!(scope)
 
     with {:ok, signature} <- Repo.delete(signature) do
       Uploads.delete(signature.path)
@@ -126,8 +133,8 @@ defmodule QuickSlips.Signatures do
   end
 
   @doc "A changeset for the name form of a new signature."
-  def change_signature(%Scope{} = scope, %Signature{} = signature, attrs \\ %{}) do
-    true = signature.user_id == scope.user.id
+  def change_signature(scope, %Signature{} = signature, attrs \\ %{}) do
+    true = signature.user_id == Auth.user_id!(scope)
     Signature.changeset(signature, attrs)
   end
 

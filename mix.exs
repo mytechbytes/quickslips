@@ -41,6 +41,7 @@ defmodule QuickSlips.MixProject do
   defp deps do
     [
       {:bcrypt_elixir, "~> 3.0"},
+      {:dwarpal, "~> 0.2.1"},
       {:phoenix, "~> 1.8.15"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
@@ -68,9 +69,6 @@ defmodule QuickSlips.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.3.1"},
       {:bandit, "~> 1.5"},
-      {:ueberauth, "~> 0.10.5"},
-      {:ueberauth_google, "~> 0.12.1"},
-      {:ueberauth_microsoft, "~> 0.25.0"},
       {:error_tracker, "~> 0.9"},
       {:live_debugger, "~> 1.0.0", only: :dev}
     ]
@@ -108,7 +106,12 @@ defmodule QuickSlips.MixProject do
         "esbuild quickslips --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
+      precommit: [
+        "compile --warnings-as-errors",
+        "deps.unlock --unused",
+        "format",
+        "test --warnings-as-errors"
+      ]
     ]
   end
 end

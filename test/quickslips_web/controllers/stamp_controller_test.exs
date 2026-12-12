@@ -23,7 +23,7 @@ defmodule QuickSlipsWeb.StampControllerTest do
 
     setup %{user: user} do
       on_exit(fn ->
-        File.rm_rf(Path.join(QuickSlips.Uploads.root(), Integer.to_string(user.id)))
+        File.rm_rf(Path.join(QuickSlips.Uploads.root(), QuickSlips.Uploads.owner_dir(user.id)))
       end)
     end
 

@@ -6,7 +6,8 @@ defmodule QuickSlipsWeb.LegalComponents do
   cookie that is added, a service provider that is used, a thing that is kept longer or shorter, is a change of the
   text (and of its date). The wording itself is a legal matter, and a lawyer should read it before the pages are
   relied on. Left out on purpose, because they are the owner's to decide: the law that governs the terms, a
-  company name, named contacts that some countries ask for, and how long logs are kept.
+  company name, named contacts that some countries ask for, and how long the technical logs are kept. How long the
+  security records are kept is `config :quickslips, :audit_retention_days` (180), and the page says so: change both together.
 
   The pages are in English only. The contact address is the owner's (`QuickSlips.Site.contact_email/0`), and a
   sentence that needs one is left out when there is none.
@@ -216,7 +217,7 @@ defmodule QuickSlipsWeb.LegalComponents do
 
   def privacy(assigns) do
     ~H"""
-    <.legal_page id="legal-privacy" title="Privacy policy" updated={~D[2026-11-17]}>
+    <.legal_page id="legal-privacy" title="Privacy policy" updated={~D[2026-12-12]}>
       <p>
         This page says what QuickSlips does with information about you. We have tried to keep it short and to say
         only what is true.
@@ -230,6 +231,10 @@ defmodule QuickSlipsWeb.LegalComponents do
           <li>
             With an account we keep your e-mail address, the businesses and signatures you save and a history of your
             documents, so that you can use them again.
+          </li>
+          <li id="legal-security-short">
+            With an account we also keep a record of log-ins and other security events, with your IP address, for 180
+            days, to keep accounts safe.
           </li>
           <li>
             We use Google Analytics to count visits and to see which pages are used. It uses cookies. It
@@ -299,14 +304,28 @@ defmodule QuickSlipsWeb.LegalComponents do
         </p>
         <p>
           <strong>Your account.</strong>
-          If you sign up we keep your e-mail address and when you confirmed it. We keep your password only in a
-          scrambled form that cannot be turned back into the password. If you sign in with Google, we keep your
+          If you sign up we keep your e-mail address, when you confirmed it and the language you chose on the site, so
+          that our e-mails reach you in it. We keep your password only in a scrambled form (hashed with Argon2) that
+          cannot be turned back into the password; a password that was scrambled in an older way is replaced by an
+          Argon2 one the next time you log in. If you sign in with Google, we keep your
           Google account identifier, your name and the link to your picture.
           <span :if={@microsoft_login}>
             If you sign in with Microsoft, we keep your Microsoft account identifier and your name, and your e-mail
             address with us is the sign-in address of that account.
           </span>
-          We send you e-mails with log-in links and account messages, through an e-mail provider.
+          We send you e-mails with log-in links, account messages and security notices (a password reset, a pause of
+          password log-in after wrong passwords, a change of your e-mail address), through an e-mail provider.
+        </p>
+        <p id="legal-security-records">
+          <strong>Log-ins and security records.</strong>
+          For each device where you are logged in we keep a session: a random code (stored scrambled), when it
+          started, whether you chose to stay logged in, your browser and system, and your IP address. You can see your
+          sessions, and log out of any of them, on the Devices page in your settings. We also keep a security record of
+          what happens on your account: log-ins, wrong passwords (with the address that was typed, if no account has
+          it), a pause of password log-in, a password reset or change, a change of e-mail address and a session that
+          was ended, each with the time and your IP address. After several wrong passwords in a row, password log-in
+          for that account is paused for a few minutes. We use these records only to keep accounts and the site
+          secure, and we delete them after 180 days.
         </p>
         <p>
           <strong>What you save.</strong>
@@ -343,12 +362,16 @@ defmodule QuickSlipsWeb.LegalComponents do
         <ul id="legal-cookies">
           <li>
             <code>_quickslips_key</code>
-            keeps you logged in, remembers the language of the last page you saw and protects forms from forgery. It
-            lasts until you close the browser.
+            keeps you logged in, remembers the language of the last page you saw, protects forms from forgery and,
+            when you sign in with Google<span :if={@microsoft_login}> or Microsoft</span>, holds the random code that is
+            checked when you come back, to be sure that you started the sign-in yourself. The cookie lasts until you
+            close the browser; the log-in itself ends when you log out, when you end it on the Devices page, or after 14
+            days.
           </li>
           <li>
             <code>_quick_slips_web_user_remember_me</code>
-            is set only if you choose to stay logged in, and lasts 14 days.
+            is set only if you choose to stay logged in. It holds a signed code that identifies that log-in, and
+            lasts 14 days.
           </li>
           <li>
             <code>vid</code> is the random identifier for the daily download limit. It lasts one year.
@@ -356,12 +379,6 @@ defmodule QuickSlipsWeb.LegalComponents do
           <li>
             <code>qs_locale</code>
             remembers the language and country you chose. It is set only when you choose one, and lasts one year.
-          </li>
-          <li>
-            <code>ueberauth.state_param</code> is set only when you start a sign-in with
-            Google<span :if={@microsoft_login}> or Microsoft</span>. It holds a random code
-            that is checked when you come back, to be sure that you started the sign-in yourself. It is deleted when
-            you come back, and in any case it lasts only until you close the browser.
           </li>
           <li>
             Your browser also keeps your light or dark choice, your choice about the visit statistics,
@@ -414,6 +431,11 @@ defmodule QuickSlipsWeb.LegalComponents do
             Messages from the contact form, in our database and in our mailbox: for as long as we need them to deal
             with your request and to keep a record of it. You can ask us to delete one.
           </li>
+          <li id="legal-security-retention">
+            Log-in sessions: until you log out or end them, and in any case 14 days. Security records (log-ins, wrong
+            passwords, changes of password or e-mail address, and the IP address with each): 180 days, then they are
+            deleted automatically.
+          </li>
           <li>
             The daily counters and the technical logs: for as long as we need them to enforce the limits and to keep
             the service secure and working.
@@ -430,8 +452,8 @@ defmodule QuickSlipsWeb.LegalComponents do
 
       <.legal_section title="Your choices and rights">
         <p>
-          In the app you can see, change and delete your saved businesses, signatures and documents, and you can log
-          out at any time. Depending on where you live, you may also have the right to ask us for a copy of your
+          In the app you can see, change and delete your saved businesses, signatures and documents, see where you are
+          logged in and log out of any device (the Devices page in your settings), and you can log out at any time. Depending on where you live, you may also have the right to ask us for a copy of your
           data, to correct it, to delete it, or to object to how we use it, and to complain to your local data
           protection authority.
         </p>

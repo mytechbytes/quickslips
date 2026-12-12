@@ -7,7 +7,7 @@ defmodule QuickSlips.Businesses do
   alias QuickSlips.Repo
 
   alias QuickSlips.Businesses.Business
-  alias QuickSlips.Accounts.Scope
+  alias QuickSlips.Auth
   alias QuickSlips.Signatures
   alias QuickSlips.Uploads
 
@@ -25,14 +25,14 @@ defmodule QuickSlips.Businesses do
     * {:deleted, %Business{}}
 
   """
-  def subscribe_businesses(%Scope{} = scope) do
-    key = scope.user.id
+  def subscribe_businesses(scope) do
+    key = Auth.user_id!(scope)
 
     Phoenix.PubSub.subscribe(QuickSlips.PubSub, "user:#{key}:businesses")
   end
 
-  defp broadcast_business(%Scope{} = scope, message) do
-    key = scope.user.id
+  defp broadcast_business(scope, message) do
+    key = Auth.user_id!(scope)
 
     Phoenix.PubSub.broadcast(QuickSlips.PubSub, "user:#{key}:businesses", message)
   end
@@ -46,13 +46,13 @@ defmodule QuickSlips.Businesses do
       [%Business{}, ...]
 
   """
-  def list_businesses(%Scope{} = scope) do
-    Repo.all_by(Business, user_id: scope.user.id)
+  def list_businesses(scope) do
+    Repo.all_by(Business, user_id: Auth.user_id!(scope))
   end
 
   @doc "How many businesses the user has saved."
-  def count_businesses(%Scope{} = scope) do
-    Repo.aggregate(from(b in Business, where: b.user_id == ^scope.user.id), :count)
+  def count_businesses(scope) do
+    Repo.aggregate(from(b in Business, where: b.user_id == ^Auth.user_id!(scope)), :count)
   end
 
   @doc """
@@ -69,8 +69,8 @@ defmodule QuickSlips.Businesses do
       ** (Ecto.NoResultsError)
 
   """
-  def get_business!(%Scope{} = scope, id) do
-    Repo.get_by!(Business, id: id, user_id: scope.user.id)
+  def get_business!(scope, id) do
+    Repo.get_by!(Business, id: id, user_id: Auth.user_id!(scope))
   end
 
   @doc """
@@ -92,7 +92,7 @@ defmodule QuickSlips.Businesses do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_business(%Scope{} = scope, attrs, images \\ %{}, opts \\ []) do
+  def create_business(scope, attrs, images \\ %{}, opts \\ []) do
     with {:ok, business = %Business{}} <-
            %Business{}
            |> Business.changeset(attrs, scope, opts)
@@ -116,8 +116,8 @@ defmodule QuickSlips.Businesses do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_business(%Scope{} = scope, %Business{} = business, attrs, images \\ %{}, opts \\ []) do
-    true = business.user_id == scope.user.id
+  def update_business(scope, %Business{} = business, attrs, images \\ %{}, opts \\ []) do
+    true = business.user_id == Auth.user_id!(scope)
 
     with {:ok, updated = %Business{}} <-
            business
@@ -135,8 +135,8 @@ defmodule QuickSlips.Businesses do
   Removes the logo (`kind` is `:logo`) and deletes its file. A signature is not removed here: it belongs to the
   library of `QuickSlips.Signatures`, and the business only stops using it (`signature_id: nil` in `update_business/4`).
   """
-  def remove_image(%Scope{} = scope, %Business{} = business, :logo) do
-    true = business.user_id == scope.user.id
+  def remove_image(scope, %Business{} = business, :logo) do
+    true = business.user_id == Auth.user_id!(scope)
 
     with {:ok, updated = %Business{}} <-
            business
@@ -170,8 +170,8 @@ defmodule QuickSlips.Businesses do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_business(%Scope{} = scope, %Business{} = business) do
-    true = business.user_id == scope.user.id
+  def delete_business(scope, %Business{} = business) do
+    true = business.user_id == Auth.user_id!(scope)
 
     with {:ok, business = %Business{}} <-
            Repo.delete(business) do
@@ -190,8 +190,8 @@ defmodule QuickSlips.Businesses do
       %Ecto.Changeset{data: %Business{}}
 
   """
-  def change_business(%Scope{} = scope, %Business{} = business, attrs \\ %{}) do
-    true = business.user_id == scope.user.id
+  def change_business(scope, %Business{} = business, attrs \\ %{}) do
+    true = business.user_id == Auth.user_id!(scope)
 
     business
     |> Business.changeset(attrs, scope)
@@ -220,7 +220,7 @@ defmodule QuickSlips.Businesses do
 
   Returns `{:ok, business, :created | :updated}` or `{:error, changeset}`. `opts` as in `create_business/4`.
   """
-  def save_details(%Scope{} = scope, attrs, opts \\ []) do
+  def save_details(scope, attrs, opts \\ []) do
     # With an "id" (even an empty one) the page says which it means: "Update" sends the id of the business, "Create new"
     # sends none and may not take a name that is saved. Without the key, a saved name is updated, as it always was.
     explicit? = Map.has_key?(attrs, "id")
@@ -257,8 +257,11 @@ defmodule QuickSlips.Businesses do
 
   defp get_owned(scope, id) do
     case Ecto.Type.cast(:id, id) do
-      {:ok, id} when is_integer(id) -> Repo.get_by(Business, id: id, user_id: scope.user.id)
-      _no_id -> nil
+      {:ok, id} when is_integer(id) ->
+        Repo.get_by(Business, id: id, user_id: Auth.user_id!(scope))
+
+      _no_id ->
+        nil
     end
   end
 
@@ -267,7 +270,7 @@ defmodule QuickSlips.Businesses do
 
     Repo.one(
       from b in Business,
-        where: b.user_id == ^scope.user.id and fragment("lower(?)", b.name) == ^wanted,
+        where: b.user_id == ^Auth.user_id!(scope) and fragment("lower(?)", b.name) == ^wanted,
         order_by: b.id,
         limit: 1
     )

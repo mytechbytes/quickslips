@@ -6,10 +6,11 @@ defmodule QuickSlipsWeb.SignatureLive.Index do
   use QuickSlipsWeb, :live_view
 
   # A live navigation does not run the router's plugs, so the login is checked here too.
-  on_mount {QuickSlipsWeb.UserAuth, :require_authenticated}
+  on_mount {Dwarpal.Auth.LiveHooks, :require_authenticated}
 
   import QuickSlipsWeb.ImageComponents
 
+  alias QuickSlips.Auth
   alias QuickSlips.Signatures
   alias QuickSlips.Signatures.Signature
   alias QuickSlips.Uploads
@@ -100,7 +101,7 @@ defmodule QuickSlipsWeb.SignatureLive.Index do
      |> load_signatures()}
   end
 
-  defp new_signature(scope), do: %Signature{user_id: scope.user.id}
+  defp new_signature(scope), do: %Signature{user_id: Auth.user_id!(scope)}
 
   defp assign_form(socket, params) do
     scope = socket.assigns.current_scope

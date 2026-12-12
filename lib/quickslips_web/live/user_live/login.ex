@@ -1,7 +1,10 @@
 defmodule QuickSlipsWeb.UserLive.Login do
   use QuickSlipsWeb, :live_view
 
-  alias QuickSlips.Accounts
+  # A live navigation does not run the router's plugs, so a signed-in visitor is sent away here too.
+  on_mount {Dwarpal.Auth.LiveHooks, :redirect_if_authenticated}
+
+  alias Dwarpal.Accounts
   alias QuickSlips.AuthLimits
   alias QuickSlipsWeb.AuthMessages
   alias QuickSlipsWeb.ClientSession
@@ -12,14 +15,8 @@ defmodule QuickSlipsWeb.UserLive.Login do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} locale={@locale}>
       <.auth_card
-        title={
-          if @current_scope, do: gettext("Confirm it is you"), else: gettext("Log in to QuickSlips")
-        }
-        subtitle={
-          if @current_scope,
-            do: gettext("You need to reauthenticate to perform sensitive actions on your account."),
-            else: gettext("Welcome back.")
-        }
+        title={gettext("Log in to QuickSlips")}
+        subtitle={gettext("Welcome back.")}
       >
         <.alert
           :if={local_mail_adapter?()}
@@ -41,7 +38,6 @@ defmodule QuickSlipsWeb.UserLive.Login do
               phx-trigger-action={@trigger_submit}
             >
               <.input
-                readonly={!!@current_scope}
                 field={f[:email]}
                 type="email"
                 label={gettext("Email address")}
@@ -56,10 +52,16 @@ defmodule QuickSlipsWeb.UserLive.Login do
                 label={gettext("Password")}
                 autocomplete="current-password"
                 spellcheck="false"
-                help={
-                  gettext("Forgot it? Use the Email link tab, then set a new password in Settings.")
-                }
               />
+              <p class="-mt-2 text-sm/6">
+                <.link
+                  id="forgot-password-link"
+                  navigate={~p"/users/reset-password"}
+                  class="font-semibold text-primary hover:text-primary-hover hover:underline"
+                >
+                  {gettext("Forgot your password?")}
+                </.link>
+              </p>
               <%!-- The token of the Turnstile check goes with the form: the browser sends it, not the LiveView. It is only asked for after several wrong passwords. --%>
               <div id="login-turnstile-token" phx-update="ignore">
                 <input type="hidden" name={@form[:turnstile_token].name} value="" />
@@ -81,7 +83,6 @@ defmodule QuickSlipsWeb.UserLive.Login do
               phx-submit="submit_magic"
             >
               <.input
-                readonly={!!@current_scope}
                 field={f[:email]}
                 type="email"
                 label={gettext("Email address")}
@@ -111,7 +112,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
           </div>
         </div>
 
-        <:footer :if={!@current_scope}>
+        <:footer>
           {gettext("New here?")}
           <.link
             navigate={~p"/users/register"}
@@ -127,10 +128,7 @@ defmodule QuickSlipsWeb.UserLive.Login do
 
   @impl true
   def mount(_params, session, socket) do
-    email =
-      Phoenix.Flash.get(socket.assigns.flash, :email) ||
-        get_in(socket.assigns, [:current_scope, Access.key(:user), Access.key(:email)])
-
+    email = Phoenix.Flash.get(socket.assigns.flash, :email)
     form = to_form(%{"email" => email}, as: "user")
 
     {:ok,
@@ -152,16 +150,19 @@ defmodule QuickSlipsWeb.UserLive.Login do
   end
 
   # An e-mail goes to whatever address is typed, so the check comes first and every address is counted. The answer is
-  # the same whether the address has an account or not, and it comes as quickly: the sending is in a task.
+  # the same whether the address has an account or not, and it comes as quickly: Dwarpal sends in a task.
+  #
+  # The check (Turnstile) is given to Dwarpal, which verifies it before it does anything (`QuickSlips.TurnstileCaptcha`);
+  # a form with no token at all is turned away here, before it uses a count.
   def handle_event("submit_magic", %{"user" => %{"email" => email}}, socket)
       when is_binary(email) do
-    with :ok <- TurnstileCheck.verify(socket),
-         :ok <- AuthLimits.check_mail(socket.assigns.client_ip, email) do
-      # The e-mail is in the language the visitor has chosen, which this page is showing.
-      Accounts.send_login_instructions_later(email, &url(~p"/users/log-in/#{&1}"),
-        locale: socket.assigns.locale
-      )
-
+    with :ok <- token_given(socket),
+         :ok <- AuthLimits.check_mail(socket.assigns.client_ip, email),
+         :ok <-
+           Accounts.request_login_link(email, &url(~p"/users/log-in/#{&1}"),
+             ip: socket.assigns.client_ip,
+             captcha: socket.assigns.turnstile_token
+           ) do
       info =
         gettext(
           "If your email is in our system, you will receive instructions for logging in shortly. If it does not arrive, check your spam folder."
@@ -172,15 +173,18 @@ defmodule QuickSlipsWeb.UserLive.Login do
        |> put_flash(:info, info)
        |> push_navigate(to: ~p"/users/log-in")}
     else
-      {:error, :check_failed} ->
-        {:noreply,
-         socket |> put_flash(:error, AuthMessages.check_failed()) |> TurnstileCheck.renew()}
-
-      {:error, {:slow_down, _seconds}} ->
-        {:noreply,
-         socket |> put_flash(:error, AuthMessages.too_many_mails()) |> TurnstileCheck.renew()}
+      {:error, :check_failed} -> refuse(socket, AuthMessages.check_failed())
+      {:error, :captcha} -> refuse(socket, AuthMessages.check_failed())
+      {:error, {:slow_down, _seconds}} -> refuse(socket, AuthMessages.too_many_mails())
+      {:error, {:rate_limited, _seconds}} -> refuse(socket, AuthMessages.too_many_mails())
     end
   end
+
+  defp token_given(%{assigns: %{turnstile_token: token}}) when is_binary(token), do: :ok
+  defp token_given(_socket), do: {:error, :check_failed}
+
+  defp refuse(socket, message),
+    do: {:noreply, socket |> put_flash(:error, message) |> TurnstileCheck.renew()}
 
   defp local_mail_adapter? do
     Application.get_env(:quickslips, QuickSlips.Mailer)[:adapter] == Swoosh.Adapters.Local
