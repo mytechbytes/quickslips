@@ -65,18 +65,21 @@ const BillApp = {
   destroyed() { this.stop?.() },
 }
 
-// The Turnstile check of the contact form (`ContactLive`): each token goes to the server, which asks for a new one
-// (`turnstile:reset`) after it has used one.
-const ContactTurnstile = {
+// The contact form (`ContactLive`) is the web component of Pratham Desk: its script is added once, when the page
+// that holds the form is there.
+const PrathamForm = {
   mounted() {
-    this.check = mountContactCheck(this.el, token => this.pushEvent("turnstile", {token}))
-    this.handleEvent("turnstile:reset", () => this.check.reset())
+    if (document.getElementById("pratham-embed")) return
+    const script = document.createElement("script")
+    script.id = "pratham-embed"
+    script.src = "https://prathamdesk.mytechbytes.in/assets/js/embed.js"
+    script.async = true
+    document.head.appendChild(script)
   },
-  destroyed() { this.check?.stop() },
 }
 
-// The Turnstile check of the log-in and sign-up pages (`turnstile_check/1` in `QuickSlipsWeb.UI`): like the one of the
-// contact form, and it also copies each token into the hidden inputs `data-fill` names, for the form that the browser
+// The Turnstile check of the log-in and sign-up pages (`turnstile_check/1` in `QuickSlipsWeb.UI`): it tells the server each token
+// it gets, and it also copies each token into the hidden inputs `data-fill` names, for the form that the browser
 // sends (the log-in with a password) and not the LiveView.
 const AuthTurnstile = {
   mounted() {
@@ -95,7 +98,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   // The locale of the page the visitor is on goes along when a LiveView connects (see `Plugs.Locale.on_mount/4`).
   params: () => ({_csrf_token: csrfToken, locale: document.documentElement.dataset.locale}),
-  hooks: {...colocatedHooks, BillApp, ContactTurnstile, AuthTurnstile},
+  hooks: {...colocatedHooks, BillApp, PrathamForm, AuthTurnstile},
 })
 
 // Show progress bar on live navigation and form submits

@@ -30,6 +30,8 @@ defmodule QuickSlipsWeb.ContentSecurityPolicy do
   """
 
   @turnstile "https://challenges.cloudflare.com"
+  # The contact form: its script, and where it sends a message.
+  @pratham_desk "https://prathamdesk.mytechbytes.in"
   @tag_manager "https://www.googletagmanager.com"
   @tag_assistant "https://tagassistant.google.com"
 
@@ -54,11 +56,18 @@ defmodule QuickSlipsWeb.ContentSecurityPolicy do
     [
       {"default-src", ["'self'"]},
       {"script-src",
-       ["'self'", "'nonce-#{nonce}'", "'wasm-unsafe-eval'", @turnstile, @tag_manager]},
+       [
+         "'self'",
+         "'nonce-#{nonce}'",
+         "'wasm-unsafe-eval'",
+         @turnstile,
+         @tag_manager,
+         @pratham_desk
+       ]},
       {"style-src", ["'self'", "'unsafe-inline'"]},
       {"img-src", ["'self'", "data:", "blob:" | @analytics]},
       {"font-src", ["'self'"]},
-      {"connect-src", ["'self'", socket_origin(site), @turnstile | @analytics]},
+      {"connect-src", ["'self'", socket_origin(site), @turnstile, @pratham_desk | @analytics]},
       {"frame-src", ["'self'", @turnstile, @tag_assistant]},
       {"worker-src", ["'self'"]},
       {"manifest-src", ["'self'"]},

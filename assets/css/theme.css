@@ -182,3 +182,12 @@
 
 /* 4. Theme-specific tweaks (use rarely: the tokens already follow the theme) */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* The pop-ups of the contact form (the Pratham Desk web component) wear the colours of the theme. */
+:root {
+  --pd-accent: var(--primary);
+  --pd-accent-text: var(--on-primary);
+  --pd-modal-bg: var(--surface);
+  --pd-modal-color: var(--ink);
+  --pd-modal-muted: var(--ink-muted);
+}

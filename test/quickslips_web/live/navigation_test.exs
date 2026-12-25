@@ -54,8 +54,7 @@ defmodule QuickSlipsWeb.NavigationTest do
              }
 
       {:ok, contact, _html} = live(conn, to)
-      assert has_element?(contact, "#contact-topic-change input[checked]")
-      assert has_element?(contact, "#contact-about", "/en-in/fuel-bill-generator")
+      assert has_element?(contact, "#contact-form pratham-form")
     end
 
     test "goes from the catalogue footer to the contact form, and back to the templates", %{
